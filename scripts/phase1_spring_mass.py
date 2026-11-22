@@ -4,7 +4,10 @@ Data points are frame pairs (frame k, frame k + lag), grayscale, block-averaged 
 (src/preprocess.make_point_set). True state (x, v), so the expected intrinsic dimension is 2.
 
 Run from the project root (all seeds fixed, reproduces every number and figure):
-    python scripts/phase1_spring_mass.py
+    python scripts/phase1_spring_mass.py                                   # lab data, res 32 + 64
+    python scripts/phase1_spring_mass.py --dataset spring_mass_randphase --res 32
+The second form runs the same analysis on our random-phase spring set (outputs go to
+results/phase1/spring_mass_randphase/ and figures/phase1/spring_mass_randphase/).
 
 Outputs
     results/phase1/spring_mass/summary.json
@@ -64,6 +67,16 @@ DT = INFO.dt
 
 OUT_RES = RESULTS / "phase1" / NAME
 OUT_FIG = FIGURES / "phase1" / NAME
+
+
+def configure(name: str, resolutions: tuple):
+    """Point the script at another spring dataset (same physics) and/or resolutions."""
+    global NAME, RESOLUTIONS, INFO, OMEGA, DT, OUT_RES, OUT_FIG
+    NAME, RESOLUTIONS = name, tuple(resolutions)
+    INFO = data.get_info(NAME)
+    OMEGA, DT = INFO.params["omega"], INFO.dt
+    OUT_RES = RESULTS / "phase1" / NAME
+    OUT_FIG = FIGURES / "phase1" / NAME
 
 
 def _clean(obj):
@@ -210,6 +223,23 @@ def main():
     S = all_states[index[:, 0], index[:, 1]]
     C = np.column_stack([S[:, 0], S[:, 1] / OMEGA])
     control = {"true_states": id_estimates(C)}
+    starts_at_rest = bool(np.all(all_states[:, 0, 1] == 0))
+    control["all_clips_start_at_rest"] = starts_at_rest
+    if starts_at_rest:
+        _ray_controls(control, all_states, index)
+    keep_for_figs["control_diag"] = control["true_states"]["_twonn_diag"]
+    for v in control.values():
+        if isinstance(v, dict):
+            for k_ in [k_ for k_ in v if k_.startswith("_")]:
+                v.pop(k_)
+    print("control:", {k_: (round(v["twonn"], 2), round(v["levina_bickel_k20"], 2),
+                            {kk: round(vv, 2) for kk, vv in v["mle_vs_k"].items()})
+                       for k_, v in control.items() if isinstance(v, dict) and "twonn" in v}, flush=True)
+    _figures_and_summary(runs, control, keep_for_figs, timings, t_start)
+
+
+def _ray_controls(control, all_states, index):
+    """Lab data only: every clip starts at rest on one time grid, so the states lie on lines."""
     # Same radii |x0| but a continuous random phase: removes the ray structure (all clips start
     # at rest and share one time grid, so (x, v/omega) = x0 (cos wt_k, -sin wt_k) lies on 52 lines).
     x0 = all_states[index[:, 0], 0, 0]
@@ -226,14 +256,9 @@ def main():
         "note": "lines at frames k, k+21, k+42 nearly coincide (21 frames ~ half a period), so the "
                 "52 lines form 21 bundles of 2-3 lines ~0.011 rad apart; bundles are ~0.149 rad apart",
     }
-    keep_for_figs["control_diag"] = control["true_states"]["_twonn_diag"]
-    for v in control.values():
-        for k_ in [k_ for k_ in v if k_.startswith("_")]:
-            v.pop(k_)
-    print("control:", {k_: (round(v["twonn"], 2), round(v["levina_bickel_k20"], 2),
-                            {kk: round(vv, 2) for kk, vv in v["mle_vs_k"].items()})
-                       for k_, v in control.items() if "twonn" in v}, flush=True)
 
+
+def _figures_and_summary(runs, control, keep_for_figs, timings, t_start):
     # --- figures --------------------------------------------------------------------------------
     fig_pca_scatter(keep_for_figs)
     fig_spectrum(keep_for_figs, runs)
@@ -245,7 +270,7 @@ def main():
         "dataset": NAME,
         "description": "Phase 1: PCA, classical MDS, intrinsic dimension of frame-pair point clouds",
         "settings": {"lags": LAGS, "resolutions": RESOLUTIONS, "main_res": MAIN_RES, "n_points": N_POINTS,
-                     "seed": SEED, "split": "train clips of lab split seed 1",
+                     "seed": SEED, "split": "train clips of (lab-style) split seed 1",
                      "k_range": [0, INFO.n_frames - 1 - preprocess.MAX_LAG],
                      "ds": DS, "ds_check_res": DS_CHECK, "mle_ks": KS, "levina_bickel_k": LB_K,
                      "trustworthiness_k": TRUST_K, "r2": "5-fold CV, linear and kNN (k=10, z-scored axes)",
@@ -281,7 +306,7 @@ def fig_pca_scatter(kf):
         ax.set_title(f"lag {lag}: PC1-PC3, colour = {label}")
         ax.view_init(elev=22, azim=-55)
         fig.colorbar(sc, ax=ax, fraction=0.03, pad=0.08, shrink=0.7)
-    fig.suptitle(f"spring_mass, res {MAIN_RES}, n = {N_POINTS}: PCA scores of frame pairs (frame k, k + lag)",
+    fig.suptitle(f"{NAME}, res {MAIN_RES}, n = {N_POINTS}: PCA scores of frame pairs (frame k, k + lag)",
                  y=1.0)
     fig.tight_layout()
     fig.savefig(OUT_FIG / "pca_scatter_res32.png")
@@ -375,11 +400,12 @@ def fig_intrinsic_dim(runs, control, kf):
                     mfc=col if res == MAIN_RES else "white")
             ax.plot(2, idr["twonn"], marker="*" if res == MAIN_RES else "P", ms=11 if res == MAIN_RES else 8,
                     color=col, mfc=col if res == MAIN_RES else "white", ls="none")
-    ct, cn = control["true_states"], control["same_radii_random_phase"]
+    ct, cn = control["true_states"], control.get("same_radii_random_phase")
     ax.plot(xs, [ct["mle_vs_k"][k] for k in KS], "-D", color="k", ms=4, lw=1.4)
     ax.plot(2, ct["twonn"], "*", color="k", ms=11)
-    ax.plot(xs, [cn["mle_vs_k"][k] for k in KS], ":D", color="0.55", ms=4, lw=1.4)
-    ax.plot(2, cn["twonn"], "*", color="0.55", ms=11)
+    if cn is not None:
+        ax.plot(xs, [cn["mle_vs_k"][k] for k in KS], ":D", color="0.55", ms=4, lw=1.4)
+        ax.plot(2, cn["twonn"], "*", color="0.55", ms=11)
     ax.axhline(2, color="k", lw=0.8, ls=":")
     ax.set_xscale("log")
     ax.set_xticks([2, *KS])
@@ -388,10 +414,11 @@ def fig_intrinsic_dim(runs, control, kf):
            ylabel="intrinsic-dimension estimate",
            title="Dimension estimate vs scale (duplicates removed)")
     handles = [Line2D([], [], color=plotting.LAG_COLORS[l], lw=2, label=f"lag {l}") for l in LAGS]
-    handles += [Line2D([], [], color="0.3", ls="-", marker="o", label=f"res {RESOLUTIONS[0]}"),
-                Line2D([], [], color="0.3", ls="--", marker="o", mfc="white", label=f"res {RESOLUTIONS[1]}"),
-                Line2D([], [], color="k", marker="D", ms=4, label="true states (x, v/$\\omega$)"),
-                Line2D([], [], color="0.55", ls=":", marker="D", ms=4, label="same radii, random phase")]
+    handles += [Line2D([], [], color="0.3", ls=ls, marker="o", mfc="0.3" if i == 0 else "white", label=f"res {r}")
+                for i, (r, ls) in enumerate(zip(RESOLUTIONS, ("-", "--")))]
+    handles += [Line2D([], [], color="k", marker="D", ms=4, label="true states (x, v/$\\omega$)")]
+    if cn is not None:
+        handles += [Line2D([], [], color="0.55", ls=":", marker="D", ms=4, label="same radii, random phase")]
     ax.legend(handles=handles, ncol=2, loc="upper left", fontsize=8)
 
     ax = axes[1]
@@ -414,4 +441,10 @@ def fig_intrinsic_dim(runs, control, kf):
 
 
 if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dataset", default="spring_mass")
+    ap.add_argument("--res", default="32,64", help="comma-separated resolutions; the first must be 32")
+    a = ap.parse_args()
+    configure(a.dataset, tuple(int(r) for r in a.res.split(",")))
     main()

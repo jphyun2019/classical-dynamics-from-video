@@ -60,6 +60,17 @@ _REGISTRY = {
         # x'' = -k x with unit mass; x0 ~ U(-1, 1), v0 = 0 for every trajectory
         params={"k_over_m": 80.0, "omega": float(np.sqrt(80.0))},
     ),
+    "spring_mass_randphase": DatasetInfo(
+        name="spring_mass_randphase",
+        root=GENERATED / "spring_mass_randphase",
+        # OUR replacement for the lab's spring set (scripts/generate_spring_random_phase.py): the lab's
+        # exact ODE and renderer, only the initial conditions changed from "start at rest" to a
+        # random phase, amplitude A = sqrt(U(0,1)) (uniform on the unit disk of (x, v/omega)).
+        # The main spring dataset from Phase 2 on.
+        n_traj=1200, n_frames=60, fps=60.0, image_shape=(128, 128, 3),
+        state_names=("x", "v"), angle_cols=(),
+        params={"k_over_m": 80.0, "omega": float(np.sqrt(80.0))},
+    ),
     "single_pendulum": DatasetInfo(
         name="single_pendulum",
         root=RAW / "single_pendulum" / "single_pendulum",

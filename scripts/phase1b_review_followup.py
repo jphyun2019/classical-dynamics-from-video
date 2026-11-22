@@ -26,7 +26,7 @@ from src.preprocess import states_mid  # noqa: E402
 
 import matplotlib.pyplot as plt  # noqa: E402
 
-SYSTEMS = ("spring_mass", "single_pendulum")
+SYSTEMS = ("spring_mass", "single_pendulum", "spring_mass_randphase")
 LAGS = (1, 4, 8)
 DIMS = {32: (2, 3, 5, 10), 64: (3,)}
 SEED = 0
@@ -38,7 +38,10 @@ def relabel(name: str) -> dict:
            "runs": {}}
     for res, dims in DIMS.items():
         for lag in LAGS:
-            z = np.load(RESULTS / "phase1" / name / f"pca_lag{lag}_res{res}.npz", allow_pickle=False)
+            path = RESULTS / "phase1" / name / f"pca_lag{lag}_res{res}.npz"
+            if not path.exists():          # spring_mass_randphase was run at res 32 only
+                continue
+            z = np.load(path, allow_pickle=False)
             scores, index = z["scores"], z["index"]
             if "dedupe_kept_rows" in z.files:
                 # spring_mass saved scores for the de-duplicated rows only; index/states follow them
@@ -55,7 +58,7 @@ def relabel(name: str) -> dict:
 
 
 def _old_r2(name: str, old: dict) -> dict:
-    if name == "spring_mass":
+    if name.startswith("spring_mass"):
         return {k: v["r2"] for k, v in old["runs"].items()}
     return {k: v["r2"] for k, v in old["per_setting"].items()}
 
