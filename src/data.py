@@ -25,7 +25,7 @@ import numpy as np
 from numpy._core import multiarray as np_multiarray
 from PIL import Image
 
-from .paths import PROCESSED, RAW
+from .paths import GENERATED, PROCESSED, RAW
 
 
 @dataclass(frozen=True)
@@ -68,6 +68,17 @@ _REGISTRY = {
         # rigid rod (compound) pendulum: theta'' = -(3g / 2l) sin(theta)
         # theta0 ~ U(0, 2pi), omega0 ~ U(-10, 10); theta is NOT wrapped in states.npy
         params={"l": 0.5, "g": _G, "omega0_small_angle": float(np.sqrt(3 * _G / (2 * 0.5)))},
+    ),
+    "single_pendulum_small": DatasetInfo(
+        name="single_pendulum_small",
+        root=GENERATED / "single_pendulum_small",
+        # OUR supplementary set (scripts/generate_small_angle_pendulum.py): the lab's exact ODE and
+        # renderer, only the initial conditions changed to amplitude <= 20 deg (random phase).
+        # Used for the Phase 3 test of the small-angle frequency sqrt(3g / 2l).
+        n_traj=1200, n_frames=60, fps=60.0, image_shape=(128, 128, 3),
+        state_names=("theta", "omega"), angle_cols=(0,),
+        params={"l": 0.5, "g": _G, "omega0_small_angle": float(np.sqrt(3 * _G / (2 * 0.5))),
+                "max_amplitude_deg": 20.0},   # linearised bound; true max 20.1 deg
     ),
     "double_pendulum": DatasetInfo(
         name="double_pendulum",
@@ -150,18 +161,32 @@ def load_states(name: str) -> Optional[np.ndarray]:
     return states
 
 
+class _NoDirectConstruction(np.ndarray):
+    """Stands in for numpy.ndarray inside the restricted unpickler.
+
+    Legitimate array pickles only pass the class to _reconstruct (which allocates the array
+    itself, without calling __new__) and then fill it from the pickled state. Calling
+    ndarray(shape, dtype, buffer=...) directly is refused: with dtype=object that call wraps
+    attacker-chosen bytes as raw object pointers, and touching an element then crashes the
+    interpreter (found by the Phase 1 review).
+    """
+    def __new__(cls, *args, **kwargs):
+        raise pickle.UnpicklingError("direct numpy.ndarray(...) construction is not allowed")
+
+
 class _NumpyOnlyUnpickler(pickle.Unpickler):
     """Unpickler that can only rebuild numpy arrays.
 
     A normal pickle can name any Python function and make the unpickler call it,
     which is how a malicious pickle runs code. The lab's phys_vars.npy only refers
     to these three numpy names (checked with pickletools, which parses without
-    executing). Any other name raises instead of being imported.
+    executing). Any other name raises instead of being imported, and numpy.ndarray
+    itself cannot be called directly (see _NoDirectConstruction).
     """
     _ALLOWED = {
         ("numpy.core.multiarray", "_reconstruct"): np_multiarray._reconstruct,
         ("numpy._core.multiarray", "_reconstruct"): np_multiarray._reconstruct,
-        ("numpy", "ndarray"): np.ndarray,
+        ("numpy", "ndarray"): _NoDirectConstruction,
         ("numpy", "dtype"): np.dtype,
     }
 
@@ -182,7 +207,12 @@ def _read_object_npy(path: Path):
         if dtype != np.dtype("O"):
             raise ValueError(f"{path} is not an object array")
         obj = _NumpyOnlyUnpickler(f).load()
-    return obj.item() if isinstance(obj, np.ndarray) and obj.shape == () else obj
+    if not (isinstance(obj, np.ndarray) and obj.shape == () and obj.dtype == np.dtype("O")
+            and obj.base is None and obj.flags.owndata):
+        # Only a 0-d object array that owns its memory (filled from a pickled list) is safe to
+        # dereference with .item(); anything else is not what the lab's file contains.
+        raise ValueError(f"{path}: unexpected payload {type(obj).__name__}")
+    return obj.item()
 
 
 def load_reference_states(name: str = "double_pendulum") -> dict:

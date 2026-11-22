@@ -1,0 +1,41 @@
+{
+ "n_points": 4000,
+ "seed": 0,
+ "shapes": {
+  "circle (d=1)": {
+   "true": 1,
+   "twonn": 1.050395281463744,
+   "levina_bickel_k20": 1.000571730013983
+  },
+  "square (d=2)": {
+   "true": 2,
+   "twonn": 2.007192083088538,
+   "levina_bickel_k20": 1.9899149190650196
+  },
+  "sphere S2 (d=2)": {
+   "true": 2,
+   "twonn": 2.0268151127407026,
+   "levina_bickel_k20": 1.9984190764287613
+  },
+  "swiss roll (d=2)": {
+   "true": 2,
+   "twonn": 1.9830864242417041,
+   "levina_bickel_k20": 1.9571400295951933
+  },
+  "torus in R3 (d=2)": {
+   "true": 2,
+   "twonn": 2.00802294631909,
+   "levina_bickel_k20": 1.9961406106371702
+  },
+  "cube (d=3)": {
+   "true": 3,
+   "twonn": 2.956249171234054,
+   "levina_bickel_k20": 2.867771060260496
+  },
+  "5-cube in R10 (d=5)": {
+   "true": 5,
+   "twonn": 4.614012159898859,
+   "levina_bickel_k20": 4.568737131027076
+  }
+ }
+}
