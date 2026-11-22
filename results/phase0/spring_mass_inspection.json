@@ -1,0 +1,372 @@
+{
+  "dataset": "spring_mass",
+  "source": "download",
+  "archive_name": "spring_mass.tar.gz",
+  "archive_size_mb": 210.176951,
+  "download_seconds": 9.0,
+  "extract_seconds": 14.7,
+  "extracted_root": "/Users/jonathanhyun/Documents/Fall 2026/Math 465/classical-dynamics-from-video/data/raw/spring_mass/spring_mass",
+  "layout_description": "/Users/jonathanhyun/Documents/Fall 2026/Math 465/classical-dynamics-from-video/data/raw/spring_mass/spring_mass/<seq>/<frame>.png with <seq> = 0..1199 and <frame> = 0..59 (no zero padding); plus states.npy, phys_vars.npy, gt_phys_vars.npy and datainfo/data_split_dict_{1,2,3,4}.json at the top level; macOS ._/.DS_Store metadata files.",
+  "file_format": "PNG (8-bit RGB, lossless) per frame; ground truth as .npy",
+  "image_shape": [
+    128,
+    128,
+    3
+  ],
+  "image_mode": "RGB",
+  "image_dtype": "uint8",
+  "image_pixel_range": [
+    8,
+    233
+  ],
+  "n_trajectories": 1200,
+  "frames_per_trajectory": {
+    "min": 60,
+    "max": 60
+  },
+  "frame_filename_pattern": "{seq}/{frame}.png  (e.g. 17/0.png ... 17/59.png; integers, no padding)",
+  "fps": 60,
+  "dt": 0.016666666666666666,
+  "dt_check": {
+    "source": "make_data.py: engine(fps=60), t_eval = arange(60)/60",
+    "omega_from_energy": 8.944252162666057,
+    "omega_expected_sqrt80": 8.94427190999916,
+    "theta_per_frame_fit": 0.14907122044920101,
+    "dt_estimated_from_data": 0.016666705917732828,
+    "central_diff_v_rel_err_with_dt_1_60": 0.0036991734963350304,
+    "contradiction_found": false
+  },
+  "physics": {
+    "equation": "x'' = -k x with k = 80 (no mass in script => k/m = 80)",
+    "omega_rad_per_s": 8.94427190999916,
+    "period_s": 0.7024814731040726,
+    "period_frames": 42.14888838624436,
+    "x0_distribution": "U(-1, 1) from np.random.default_rng(0), one draw per sequence",
+    "v0": 0.0,
+    "integrator": "scipy solve_ivp RK45, rtol=1e-6, atol=1e-6 (default)"
+  },
+  "ground_truth": {
+    "present": true,
+    "file": "/Users/jonathanhyun/Documents/Fall 2026/Math 465/classical-dynamics-from-video/data/raw/spring_mass/spring_mass/states.npy",
+    "shape": [
+      1200,
+      60,
+      2
+    ],
+    "dtype": "float64",
+    "columns": [
+      "x (position; rendered mass center column = int(400 + 250 x) on 800-px canvas)",
+      "v (velocity dx/dt)"
+    ],
+    "ode_recheck_max_abs_diff": 1.0658141036401503e-14,
+    "ode_recheck_max_abs_diff_x": 1.2212453270876722e-15,
+    "ode_recheck_max_abs_diff_v": 1.0658141036401503e-14,
+    "ode_recheck_x0_bitwise_equal": true,
+    "ode_recheck_n_seqs_bitwise_identical": 0,
+    "analytic_max_abs_diff": {
+      "x": 1.8211129819700744e-06,
+      "v": 2.0523080340950628e-05
+    },
+    "render_recheck_max_pixel_diff": 0,
+    "render_recheck_frames": [
+      {
+        "seq": 0,
+        "frame": 0,
+        "x": 0.2739233746429086,
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "n_pixels_differing": 0
+      },
+      {
+        "seq": 0,
+        "frame": 29,
+        "x": -0.10397084113402197,
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "n_pixels_differing": 0
+      },
+      {
+        "seq": 0,
+        "frame": 59,
+        "x": -0.22140528067495185,
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "n_pixels_differing": 0
+      },
+      {
+        "seq": 1,
+        "frame": 0,
+        "x": -0.4604265724722594,
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "n_pixels_differing": 0
+      },
+      {
+        "seq": 1,
+        "frame": 29,
+        "x": 0.17476046891521876,
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "n_pixels_differing": 0
+      },
+      {
+        "seq": 1,
+        "frame": 59,
+        "x": 0.37215122201812917,
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "n_pixels_differing": 0
+      },
+      {
+        "seq": 400,
+        "frame": 0,
+        "x": -0.5956638120490307,
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "n_pixels_differing": 0
+      },
+      {
+        "seq": 400,
+        "frame": 29,
+        "x": 0.22609140486133966,
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "n_pixels_differing": 0
+      },
+      {
+        "seq": 400,
+        "frame": 59,
+        "x": 0.48146018119985284,
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "n_pixels_differing": 0
+      },
+      {
+        "seq": 777,
+        "frame": 0,
+        "x": -0.9718818297021763,
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "n_pixels_differing": 0
+      },
+      {
+        "seq": 777,
+        "frame": 29,
+        "x": 0.36888985472291647,
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "n_pixels_differing": 0
+      },
+      {
+        "seq": 777,
+        "frame": 59,
+        "x": 0.7855480746286188,
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "n_pixels_differing": 0
+      },
+      {
+        "seq": 1199,
+        "frame": 0,
+        "x": -0.7374347776024279,
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "n_pixels_differing": 0
+      },
+      {
+        "seq": 1199,
+        "frame": 29,
+        "x": 0.2799023571225965,
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "n_pixels_differing": 0
+      },
+      {
+        "seq": 1199,
+        "frame": 59,
+        "x": 0.5960502069761772,
+        "max_abs_diff": 0,
+        "mean_abs_diff": 0.0,
+        "n_pixels_differing": 0
+      }
+    ],
+    "image_vs_states_check": {
+      "method": "sub-pixel right edge of the dark mass (rows 52-75) in every frame, linear fit x_states ~ a*edge_px + b over all frames",
+      "n_frames_used": 72000,
+      "slope_x_per_px": 0.02500032584967983,
+      "expected_slope_x_per_px": 0.025,
+      "intercept": -2.002217684828801,
+      "r2": 0.9999891935540682,
+      "max_abs_residual_x": 0.0037466200771225644,
+      "rms_residual_x": 0.0013054177896794248,
+      "worst_trajectory": 124
+    }
+  },
+  "extra_files": {
+    ".DS_Store": 6148,
+    "._.DS_Store": 120,
+    "datainfo/data_split_dict_1.json": 15752,
+    "datainfo/data_split_dict_2.json": 15752,
+    "datainfo/data_split_dict_3.json": 15752,
+    "datainfo/data_split_dict_4.json": 15752,
+    "gt_phys_vars.npy": 2952718,
+    "phys_vars.npy": 2952718,
+    "states.npy": 1152128,
+    "../._spring_mass": 220
+  },
+  "datainfo_splits": {
+    "data_split_dict_1.json": {
+      "sizes": {
+        "test": 120,
+        "val": 120,
+        "train": 960
+      },
+      "partition_of_0_to_1199": true,
+      "matches_create_seed_py": true
+    },
+    "data_split_dict_2.json": {
+      "sizes": {
+        "test": 120,
+        "val": 120,
+        "train": 960
+      },
+      "partition_of_0_to_1199": true,
+      "matches_create_seed_py": true
+    },
+    "data_split_dict_3.json": {
+      "sizes": {
+        "test": 120,
+        "val": 120,
+        "train": 960
+      },
+      "partition_of_0_to_1199": true,
+      "matches_create_seed_py": true
+    },
+    "data_split_dict_4.json": {
+      "sizes": {
+        "test": 120,
+        "val": 120,
+        "train": 960
+      },
+      "partition_of_0_to_1199": true,
+      "matches_create_seed_py": true
+    }
+  },
+  "pickled_files_not_loaded": {
+    "phys_vars.npy": {
+      "header": {
+        "version": [
+          1,
+          0
+        ],
+        "shape": [],
+        "fortran_order": false,
+        "dtype": "object",
+        "data_offset": 128
+      },
+      "loadable_with_allow_pickle_False": false,
+      "load_error": "Object arrays cannot be loaded when allow_pickle=False",
+      "global_refs": [
+        "numpy dtype",
+        "numpy ndarray",
+        "numpy.core.multiarray _reconstruct"
+      ],
+      "short_strings": [
+        "O8",
+        "|",
+        "reject",
+        "b1",
+        "x",
+        "f8",
+        "<",
+        "vel_x",
+        "kinetic energy",
+        "potential energy",
+        "total energy"
+      ]
+    },
+    "gt_phys_vars.npy": {
+      "header": {
+        "version": [
+          1,
+          0
+        ],
+        "shape": [],
+        "fortran_order": false,
+        "dtype": "object",
+        "data_offset": 128
+      },
+      "loadable_with_allow_pickle_False": false,
+      "load_error": "Object arrays cannot be loaded when allow_pickle=False",
+      "global_refs": [
+        "numpy dtype",
+        "numpy ndarray",
+        "numpy.core.multiarray _reconstruct"
+      ],
+      "short_strings": [
+        "O8",
+        "|",
+        "reject",
+        "b1",
+        "x",
+        "f8",
+        "<",
+        "vel_x",
+        "kinetic energy",
+        "potential energy",
+        "total energy"
+      ]
+    }
+  },
+  "state_ranges": {
+    "x": {
+      "min": -0.999619996785313,
+      "max": 0.9995576853326601
+    },
+    "v": {
+      "min": -8.925886428296367,
+      "max": 8.931070397225923
+    },
+    "x0": {
+      "min": -0.999619996785313,
+      "max": 0.9990027045140537
+    }
+  },
+  "static_trajectories": [],
+  "anomalies": [
+    "phys_vars.npy and gt_phys_vars.npy are pickled 0-d object arrays (dicts); not loaded (allow_pickle=False). From key names they are the lab's OpenCV-based image estimates (reject, x, vel_x, energies) - not needed: states.npy is the ground truth.",
+    "macOS metadata files in archive (harmless, ignore): ['.DS_Store', '._.DS_Store', '._spring_mass']",
+    "make_data.py comment says x in [-1,1] -> pos in [100,600], but the code computes pos = int(400 + 250 x) in [150,650] (800-px canvas); mass position is truncated to an integer 800-px column, i.e. x quantised to 0.004 before the 128-px resize (1 px at 128 = 0.025 in x).",
+    "60 frames at 60 fps = 1 s = 1.42 periods (period 2*pi/sqrt(80) = 0.7025 s = 42.15 frames); all trajectories start at rest (v0 = 0), so phase at t=0 is the same for all.",
+    "Because every trajectory starts at rest (v0 = 0), all trajectories share the same phase sqrt(80)*k/60 at frame k: the (x, v) cloud is 60 rays through the origin, not a filled disk, so phase and frame index are perfectly confounded across trajectories; the only per-trajectory parameter is x0 (min |x0| = 5.435e-05).",
+    "27 trajectories have |x0| < 0.025, i.e. oscillation amplitude below one 128-px pixel: their videos are nearly static (only antialiasing / 1-column flips change): [74, 81, 162, 169, 208, 226, 232, 238, 280, 332, 468, 518, 537, 542, 650, 689, 704, 848, 862, 890, 947, 954, 1002, 1033, 1050, 1051, 1117]",
+    "states are RK45 numerical solutions (rtol=1e-6, default atol=1e-6), not exact cosines: max deviation from analytic x0 cos(sqrt(80) t) is 1.82e-06 in x and 2.05e-05 in v.",
+    "datainfo has split seeds [1, 2, 3, 4]; the lab code uses seeds [1,3,4] for spring_mass."
+  ],
+  "disk_size_mb": 341.581824,
+  "apparent_size_mb": 245.302329,
+  "n_files_extracted": 72009,
+  "sample_figure": "/Users/jonathanhyun/Documents/Fall 2026/Math 465/classical-dynamics-from-video/figures/phase0/spring_mass_sample_frames.png",
+  "sample_figure_trajectories": [
+    672,
+    285,
+    563
+  ],
+  "sample_figure_frames": [
+    0,
+    8,
+    17,
+    25,
+    34,
+    42,
+    51,
+    59
+  ],
+  "software": {
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "pillow": "12.3.0",
+    "python": "3.13.15"
+  },
+  "inspection_seconds": 18.9859881401062
+}

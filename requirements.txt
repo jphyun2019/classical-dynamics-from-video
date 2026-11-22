@@ -1,0 +1,10 @@
+# Python 3.13 (conda env: math465)
+numpy>=2.0
+scipy>=1.13
+scikit-learn>=1.5
+matplotlib>=3.9
+pillow>=10.0
+scikit-dimension==0.6.1   # TwoNN, Levina-Bickel MLE
+pydmd>=2025.8             # optional cross-check for our own DMD
+gdown>=5.0                # Google Drive downloads
+tqdm>=4.66

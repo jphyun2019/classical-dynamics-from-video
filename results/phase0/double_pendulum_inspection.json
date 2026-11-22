@@ -1,0 +1,500 @@
+{
+  "dataset": "double_pendulum",
+  "source": "Google Drive file id 1zC-XsMLocUIQvG9O9Q0PUUvlU8fwavoT (link in external/lab_repo/README.md 'Downloading Data'), downloaded with gdown",
+  "archive_name": "double_pendulum.tar.gz",
+  "archive_size_mb": 116.33,
+  "archive_check": {
+    "name": "double_pendulum.tar.gz",
+    "size_mb": 116.33,
+    "n_members": 67106,
+    "member_kinds": {
+      "dir": 1102,
+      "file": 66004
+    },
+    "unsafe_members": []
+  },
+  "download_time_s": 8.0,
+  "extracted_root": "/Users/jonathanhyun/Documents/Fall 2026/Math 465/classical-dynamics-from-video/data/raw/double_pendulum/double_pendulum",
+  "layout_description": "double_pendulum/<traj_id>/<frame>.png with traj_id = 0..1099 (1100 folders, each one 60-frame clip; ids 11k..11k+10 are consecutive 1-s pieces of one continuous recording, see clip_boundary_continuity); plus double_pendulum/datainfo/data_split_dict_{1,2,3}.json (lab train/val/test splits) and double_pendulum/phys_vars.npy (lab's image-derived physical variables, pickled)",
+  "file_format": "PNG (8-bit RGB, no alpha, no embedded metadata)",
+  "image_shape": [
+    128,
+    128,
+    3
+  ],
+  "image_shapes_all": {
+    "(128, 128, 3)": 66000
+  },
+  "image_modes_all": {
+    "RGB": 66000
+  },
+  "image_dtype": "uint8",
+  "pixel_channel_min_rgb": [
+    0,
+    2,
+    4
+  ],
+  "pixel_channel_max_rgb": [
+    215,
+    205,
+    255
+  ],
+  "n_trajectories": 1100,
+  "n_frames_total": 66000,
+  "frames_per_trajectory": {
+    "min": 60,
+    "max": 60,
+    "distribution": {
+      "60": 1100
+    }
+  },
+  "frame_filename_pattern": "<k>.png, k = 0..59, no zero padding (sort numerically, not lexicographically)",
+  "background": {
+    "rgb": [
+      215,
+      205,
+      192
+    ],
+    "fraction_of_pixels_exactly_bg_min_median_max": [
+      0.9592,
+      0.9712,
+      0.9853
+    ],
+    "foreground_pixels_per_frame_min_median_max": [
+      241,
+      472,
+      669
+    ],
+    "unique_colours_per_frame_median_subsample": 438
+  },
+  "within_clip_motion": {
+    "median_consecutive_frame_mean_abs_diff_quantiles_5_50_95": [
+      1.047,
+      1.869,
+      2.619
+    ],
+    "pixel_identical_consecutive_pairs": 0
+  },
+  "clip_boundary_continuity": {
+    "description": "ratio = mean|last(clip n) - first(clip n+1)| / median within-clip consecutive-frame mean-abs-diff of clip n. ratio ~1 means clip n+1 starts one frame-step after clip n ends. ratio < 2 counted as 'continuous'.",
+    "n_boundaries": 1099,
+    "n_continuous": 1007,
+    "ratio_quantiles_5_50_95": [
+      0.28,
+      1.06,
+      3.02
+    ],
+    "discontinuity_after_clip_ids_first_20": [
+      10,
+      21,
+      32,
+      43,
+      54,
+      76,
+      87,
+      98,
+      120,
+      131,
+      142,
+      153,
+      175,
+      186,
+      197,
+      208,
+      230,
+      238,
+      241,
+      252
+    ],
+    "gap_between_discontinuities_counts": {
+      "3": 1,
+      "8": 1,
+      "11": 82,
+      "22": 8
+    },
+    "hypothesis_11_clips_per_recording": {
+      "ratio_quantiles_0_5_50_95_100_at_n_mod_11_eq_10": [
+        0.71,
+        1.89,
+        3.15,
+        6.99,
+        10.76
+      ],
+      "ratio_quantiles_0_5_50_95_100_elsewhere": [
+        0.03,
+        0.28,
+        1.01,
+        1.49,
+        2.05
+      ],
+      "elsewhere_ratio_ge_2": [
+        [
+          238,
+          2.05
+        ]
+      ],
+      "at_group_end_ratio_lt_2": [
+        [
+          65,
+          1.85
+        ],
+        [
+          109,
+          1.48
+        ],
+        [
+          164,
+          1.9
+        ],
+        [
+          219,
+          1.91
+        ],
+        [
+          483,
+          1.05
+        ],
+        [
+          703,
+          0.95
+        ],
+        [
+          780,
+          1.94
+        ],
+        [
+          1011,
+          0.71
+        ]
+      ]
+    }
+  },
+  "frame_artifacts": {
+    "stray_pixel_radius_px": 70,
+    "per_frame_99pct_foreground_radius_px_quantiles_50_99_999_max": [
+      53.8,
+      60.1,
+      86.7,
+      88.6
+    ],
+    "n_frames_with_stray_pixels": 414,
+    "clips_with_stray_pixels": [
+      594,
+      595,
+      596,
+      597,
+      598,
+      599,
+      600,
+      601,
+      602,
+      603,
+      604,
+      616,
+      671,
+      693,
+      862,
+      863
+    ],
+    "worst_stray_frames_(clip,frame,n_px)": [
+      [
+        863,
+        3,
+        112
+      ],
+      [
+        863,
+        1,
+        93
+      ],
+      [
+        863,
+        2,
+        92
+      ],
+      [
+        863,
+        6,
+        79
+      ],
+      [
+        862,
+        59,
+        66
+      ],
+      [
+        863,
+        5,
+        66
+      ],
+      [
+        863,
+        0,
+        64
+      ],
+      [
+        863,
+        4,
+        64
+      ],
+      [
+        862,
+        58,
+        61
+      ],
+      [
+        863,
+        8,
+        36
+      ]
+    ],
+    "blue_pixels_per_frame_min_5pct_median": [
+      0,
+      145,
+      189
+    ],
+    "n_frames_blue_lt_20px": 352
+  },
+  "fps": 60,
+  "dt": 0.016666666666666666,
+  "fps_confidence": "stated (not measurable from the PNGs, which carry no timestamps): lab code hard-codes fps=60 for this dataset in double-pendulum-specific files, and the paper says the recordings were sub-sampled to 60 fps. Camera capture rate was 240 fps per the paper.",
+  "fps_evidence": [
+    "external/lab_repo/utils/analysis/eval_physics_double_pendulum/physics_estimator.py:10: fps = 60 # frames per second",
+    "external/lab_repo/utils/double_pendulum_analysis.py:10: fps = 60 # frames per second",
+    "external/lab_repo/utils/double_pendulum_analysis.py:85: t_grid = np.arange(fps) / fps   (60 frames per clip = 1 s)",
+    "external/lab_repo/summarize.py:25: dt = 1/60 if args.dataset != 'cylindrical_flow' else .02",
+    "external/lab_repo/utils/pred.py:72: dt = 1/60 if dataset != 'cylindrical_flow' else .02",
+    "external/lab_repo/downstream.py:791: dt = 1/60   (inside the chaos task, double-pendulum only)",
+    "external/lab_repo/utils/analysis/__init__.py:76: eval_phys_data_double_pendulum(data_filepath, 1100, 60, save_path)",
+    "arXiv 2410.11894 (paper for the lab repo), as relayed by a web-fetch summary - verify in the PDF: 'We used an iPhone7 to record videos at 720p and 240fps'; dataset section: 'we collected a total of 100 videos, with an approximate length of 15 seconds for each video', 'we trimmed each video to 11s', 'we sub-sampled the video to construct a video dataset with 60 fps', 'the images are resized to 128 x 128'. 100 x 11 s x 60 fps = 66000 = 1100 clips x 60 frames."
+  ],
+  "real_or_simulated": "real camera footage (background colour-filtered to a uniform colour)",
+  "real_or_simulated_evidence": [
+    "No generator: external/lab_repo/utils/data_collect/ has only cylindrical_flow, single_pendulum, spring_mass.",
+    "external/lab_repo/utils/analysis/eval_physics_double_pendulum/angle_estimator.py:1-7: angles are *estimated from images* by HSV segmentation + rectangle fitting, and frames are rejected if 'any pendulum does not exist, is hidden, or has a wrong shape' - unnecessary for a simulation with known state.",
+    "external/lab_repo/utils/analysis/eval_physics_double_pendulum/angle_estimator.py:28: '# background color in HSV (RGB: [215, 205, 192])' - matches the constant background found here.",
+    "external/lab_repo/utils/analysis/eval_physics_double_pendulum/physics_estimator.py:11-13: measured hardware parameters L1, L2 = 0.205, 0.179 m; w = 0.038 m; m1, m2 = 0.262, 0.110 kg.",
+    "Frames: arms show photographic texture (mottled grey first arm, shaded blue second arm, visible screw heads at pivot and joint, ragged edges); unique colours per frame ~ hundreds. Background is exactly RGB (215,205,192) on ~97% of pixels with zero variance and no shadows -> real footage whose background was replaced by colour filtering.",
+    "arXiv 2410.11894 (via web-fetch summary, verify): double pendulum data 'was collected from real experiments' using 'a two colored chaotic pendulum from 3D scientific'; 'we further equalized the background of the pendulum system with a simple color filtering ... only to the double pendulum, for the sake of evaluation alone'."
+  ],
+  "ground_truth": {
+    "present": "partial - image-derived estimates only, stored as a pickle (not loaded)",
+    "file": "/Users/jonathanhyun/Documents/Fall 2026/Math 465/classical-dynamics-from-video/data/raw/double_pendulum/double_pendulum/phys_vars.npy",
+    "shape": "dict of 8 arrays, each (1100, 60) = (trajectory, frame)",
+    "columns": [
+      "total energy",
+      "kinetic energy",
+      "theta_2",
+      "potential energy",
+      "vel_theta_1",
+      "reject",
+      "theta_1",
+      "vel_theta_2"
+    ],
+    "static_description": {
+      "phys_vars.npy": {
+        "loads_without_pickle": false,
+        "np_load_error": "Object arrays cannot be loaded when allow_pickle=False",
+        "npy_header": "{'descr': '|O', 'fortran_order': False, 'shape': (), }",
+        "pickle_globals_referenced": [
+          "numpy.core.multiarray _reconstruct",
+          "numpy ndarray",
+          "numpy dtype"
+        ],
+        "dtype_strings_declared": [
+          "O8",
+          "|",
+          "f8",
+          "<",
+          "b1"
+        ],
+        "dict_keys_in_file_order": [
+          "total energy",
+          "kinetic energy",
+          "theta_2",
+          "potential energy",
+          "vel_theta_1",
+          "reject",
+          "theta_1",
+          "vel_theta_2"
+        ],
+        "arrays": {
+          "total energy": {
+            "shape": [
+              1100,
+              60
+            ],
+            "payload_bytes": 528000,
+            "itemsize": 8,
+            "dtype_inferred": "float64 (<f8 declared)"
+          },
+          "kinetic energy": {
+            "shape": [
+              1100,
+              60
+            ],
+            "payload_bytes": 528000,
+            "itemsize": 8,
+            "dtype_inferred": "float64 (<f8 declared)"
+          },
+          "theta_2": {
+            "shape": [
+              1100,
+              60
+            ],
+            "payload_bytes": 528000,
+            "itemsize": 8,
+            "dtype_inferred": "float64 (<f8 declared)"
+          },
+          "potential energy": {
+            "shape": [
+              1100,
+              60
+            ],
+            "payload_bytes": 528000,
+            "itemsize": 8,
+            "dtype_inferred": "float64 (<f8 declared)"
+          },
+          "vel_theta_1": {
+            "shape": [
+              1100,
+              60
+            ],
+            "payload_bytes": 528000,
+            "itemsize": 8,
+            "dtype_inferred": "float64 (<f8 declared)"
+          },
+          "reject": {
+            "shape": [
+              1100,
+              60
+            ],
+            "payload_bytes": 66000,
+            "itemsize": 1,
+            "dtype_inferred": "bool (b1 declared)"
+          },
+          "theta_1": {
+            "shape": [
+              1100,
+              60
+            ],
+            "payload_bytes": 528000,
+            "itemsize": 8,
+            "dtype_inferred": "float64 (<f8 declared)"
+          },
+          "vel_theta_2": {
+            "shape": [
+              1100,
+              60
+            ],
+            "payload_bytes": 528000,
+            "itemsize": 8,
+            "dtype_inferred": "float64 (<f8 declared)"
+          }
+        }
+      }
+    },
+    "notes": [
+      "Not simulator ground truth: there is no simulator. Key names exactly match phys_vars_list in external/lab_repo/utils/analysis/eval_physics_double_pendulum/__init__.py:11-12 and :56-57, and external/lab_repo/utils/analysis/__init__.py:67,76 writes data/<dataset>/phys_vars.npy with 1100 videos x 60 frames -> almost certainly produced by that code: theta_1/theta_2 from HSV segmentation + minAreaRect (angle_estimator.py), velocities by cubic spline at fps=60 (physics_estimator.py:44-78), NaN where frame rejected, plus velocities >= 98th percentile set to NaN (__init__.py:82-92).",
+      "Angle convention per angle_estimator.py:101-104 (angle = arctan2(-v_y, v_x) + pi/2, wrapped to [0, 2pi)): 0 = arm pointing straight down, pi/2 = pointing to the image's right, i.e. counter-clockwise as seen in the image; pivot assumed at pixel (64,64) (line 134). theta_2 is the absolute direction of arm 2 (direction from the end of arm 1), not relative to arm 1. Read from code only; not verified against the stored values.",
+      "Key order in the file (total energy, kinetic energy, theta_2, ...) differs from the code's insertion order (reject, theta_1, ...), so the file may come from a different code version.",
+      "File is a 0-d object array (npy header descr '|O'); np.load(allow_pickle=False) refuses it. Opcode walk shows it references only numpy.core.multiarray._reconstruct, numpy.ndarray and numpy.dtype, and holds raw little-endian array payloads. Values were NOT decoded."
+    ],
+    "options_if_needed": [
+      "(a) decode phys_vars.npy safely without executing pickle code: either a restricted Unpickler that whitelists only the 3 numpy globals above, or read the raw float64/bool payloads directly from the opcode stream (shapes/dtypes already known). Requires the user's OK since it is a pickle.",
+      "(b) recompute angles ourselves from frames: arm 1 is dark grey/near-black (low HSV value), arm 2 is saturated blue, background is a single constant colour, pivot fixed at image centre (64,64) -> simple colour thresholding + line/PCA fit per arm would give theta_1, theta_2 (the lab's angle_estimator.py does exactly this with OpenCV). Velocities would come from finite differences at 60 fps.",
+      "(c) proceed without ground truth (intrinsic-dimension/diffusion-map/DMD analysis only)."
+    ]
+  },
+  "data_splits": {
+    "data_split_dict_1.json": {
+      "sizes": {
+        "test": 110,
+        "val": 110,
+        "train": 879
+      },
+      "n_unique_ids": 1099,
+      "min_id": 0,
+      "max_id": 1098,
+      "ids_on_disk_not_in_split": [
+        1099
+      ],
+      "pairwise_overlap": {
+        "test&val": 0,
+        "test&train": 0,
+        "val&train": 0
+      }
+    },
+    "data_split_dict_2.json": {
+      "sizes": {
+        "test": 110,
+        "val": 110,
+        "train": 879
+      },
+      "n_unique_ids": 1099,
+      "min_id": 0,
+      "max_id": 1098,
+      "ids_on_disk_not_in_split": [
+        1099
+      ],
+      "pairwise_overlap": {
+        "test&val": 0,
+        "test&train": 0,
+        "val&train": 0
+      }
+    },
+    "data_split_dict_3.json": {
+      "sizes": {
+        "test": 110,
+        "val": 110,
+        "train": 879
+      },
+      "n_unique_ids": 1099,
+      "min_id": 0,
+      "max_id": 1098,
+      "ids_on_disk_not_in_split": [
+        1099
+      ],
+      "pairwise_overlap": {
+        "test&val": 0,
+        "test&train": 0,
+        "val&train": 0
+      }
+    }
+  },
+  "extra_files": [
+    {
+      "path": "datainfo/data_split_dict_1.json",
+      "size_bytes": 14338
+    },
+    {
+      "path": "datainfo/data_split_dict_2.json",
+      "size_bytes": 14338
+    },
+    {
+      "path": "datainfo/data_split_dict_3.json",
+      "size_bytes": 14338
+    },
+    {
+      "path": "phys_vars.npy",
+      "size_bytes": 3762846
+    }
+  ],
+  "anomalies": [
+    "10 frames have a non-background image corner",
+    "414 frames in 16 clips contain non-background pixels farther than 70px from the pivot (outside the pendulum's reach) = residual background-filtering speckle (e.g. brown wall specks along the top edge); clips: [594, 595, 596, 597, 598, 599, 600, 601, 602, 603, 604, 616, 671, 693, 862, 863]",
+    "352 frames have < 20 strongly-blue pixels: arm 2 hidden behind arm 1 (a random sample of 8 was checked by eye: arm 2 folded fully back behind the grey arm, i.e. theta_2 ~ theta_1 + pi). Real occlusion; colour-based angle extraction cannot see arm 2 there (the lab's estimator rejects such frames)",
+    "Clips are NOT independent: consecutive ids within each block 11k..11k+10 are temporally contiguous (boundary ratio median 1.01 vs 3.15 at block ends), i.e. 100 recordings x 11 s x 60 fps chopped into 1100 one-second clips. The lab's random train/val/test splits therefore mix clips of the same recording (leakage), and 660-frame trajectories can be rebuilt by concatenating each block.",
+    "trajectory ids on disk but in no train/val/test split (any seed): [1099]; lab create_seed.py:40 uses num_vids=1099 for double_pendulum"
+  ],
+  "disk_size_mb": 390.48,
+  "disk_size_detail": {
+    "raw_dir_allocated_mb_including_archive": 390.48,
+    "raw_dir_apparent_mb_including_archive": 260.52,
+    "extracted_allocated_mb": 274.15,
+    "extracted_apparent_mb": 144.19,
+    "extracted_n_files": 66004,
+    "note": "allocated >> apparent because 66k small PNGs (~2.2 KB each) each occupy >= one 4 KB block"
+  },
+  "figure": "/Users/jonathanhyun/Documents/Fall 2026/Math 465/classical-dynamics-from-video/figures/phase0/double_pendulum_sample_frames.png"
+}

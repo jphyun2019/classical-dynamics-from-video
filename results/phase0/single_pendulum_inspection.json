@@ -1,0 +1,343 @@
+{
+  "dataset": "single_pendulum",
+  "source": "download",
+  "archive_name": "single_pendulum.tar.gz",
+  "archive_size_mb": 148.892,
+  "extracted_root": "/Users/jonathanhyun/Documents/Fall 2026/Math 465/classical-dynamics-from-video/data/raw/single_pendulum/single_pendulum",
+  "layout_description": "single_pendulum/<seq>/<k>.png for seq in 0..1199 and k in 0..59 (no zero padding: sort frames numerically, not lexicographically); single_pendulum/states.npy (ground truth); single_pendulum/phys_vars.npy (pickled, image-estimated variables); single_pendulum/datainfo/data_split_dict_{1,2,3}.json (train/val/test id lists). No '-1' stationary folder.",
+  "file_format": "PNG (lossless), one file per frame",
+  "image_shape": [
+    128,
+    128,
+    3
+  ],
+  "image_mode": "RGB",
+  "image_dtype": "uint8",
+  "image_pixel_stats": {
+    "min": 0,
+    "max": 225,
+    "mean_per_channel": [
+      209.36,
+      199.77,
+      190.71
+    ],
+    "background_rgb": [
+      215,
+      205,
+      192
+    ],
+    "corners_all_background": true,
+    "n_consecutive_identical_frame_pairs": 0,
+    "n_duplicate_first_frames": 1
+  },
+  "n_trajectories": 1200,
+  "frames_per_trajectory": {
+    "min": 60,
+    "max": 60
+  },
+  "n_frames_total": 72000,
+  "frame_filename_pattern": "{seq}/{k}.png  (seq, k plain decimal integers, k = 0..59)",
+  "fps": 60,
+  "dt": 0.016666666666666666,
+  "dt_checks": {
+    "script": "make_data.engine(fps=60): t_eval = arange(60)/60, solve_ivp span [0, 59/60]",
+    "dt_estimated_from_states_dtheta_over_omega": 0.016666681611897327,
+    "contradiction_found": false
+  },
+  "ground_truth": {
+    "present": true,
+    "file": "/Users/jonathanhyun/Documents/Fall 2026/Math 465/classical-dynamics-from-video/data/raw/single_pendulum/single_pendulum/states.npy",
+    "shape": [
+      1200,
+      60,
+      2
+    ],
+    "dtype": "float64",
+    "columns": [
+      "theta (rad, unwrapped, theta=0 hanging straight down, positive = counter-clockwise on screen)",
+      "omega = dtheta/dt (rad/s)"
+    ],
+    "ode_recheck_max_abs_diff": 5.133671265866724e-13,
+    "ode_recheck_max_abs_diff_initial_states": 1.7763568394002505e-15,
+    "ode_recheck_note": "re-integrated all 1200 sequences with default_rng(0), same call order, solve_ivp(RK45, rtol=1e-6), l=0.5, g=9.81, fps=60",
+    "render_recheck_max_pixel_diff": 0,
+    "render_recheck_frames": [
+      {
+        "seq": 0,
+        "frame": 0,
+        "max_abs": 0,
+        "n_pixels_differing": 0
+      },
+      {
+        "seq": 0,
+        "frame": 29,
+        "max_abs": 0,
+        "n_pixels_differing": 0
+      },
+      {
+        "seq": 0,
+        "frame": 59,
+        "max_abs": 0,
+        "n_pixels_differing": 0
+      },
+      {
+        "seq": 1,
+        "frame": 0,
+        "max_abs": 0,
+        "n_pixels_differing": 0
+      },
+      {
+        "seq": 1,
+        "frame": 29,
+        "max_abs": 0,
+        "n_pixels_differing": 0
+      },
+      {
+        "seq": 1,
+        "frame": 59,
+        "max_abs": 0,
+        "n_pixels_differing": 0
+      },
+      {
+        "seq": 417,
+        "frame": 0,
+        "max_abs": 0,
+        "n_pixels_differing": 0
+      },
+      {
+        "seq": 417,
+        "frame": 29,
+        "max_abs": 0,
+        "n_pixels_differing": 0
+      },
+      {
+        "seq": 417,
+        "frame": 59,
+        "max_abs": 0,
+        "n_pixels_differing": 0
+      },
+      {
+        "seq": 873,
+        "frame": 0,
+        "max_abs": 0,
+        "n_pixels_differing": 0
+      },
+      {
+        "seq": 873,
+        "frame": 29,
+        "max_abs": 0,
+        "n_pixels_differing": 0
+      },
+      {
+        "seq": 873,
+        "frame": 59,
+        "max_abs": 0,
+        "n_pixels_differing": 0
+      },
+      {
+        "seq": 1199,
+        "frame": 0,
+        "max_abs": 0,
+        "n_pixels_differing": 0
+      },
+      {
+        "seq": 1199,
+        "frame": 29,
+        "max_abs": 0,
+        "n_pixels_differing": 0
+      },
+      {
+        "seq": 1199,
+        "frame": 59,
+        "max_abs": 0,
+        "n_pixels_differing": 0
+      }
+    ],
+    "image_state_alignment_all_frames": {
+      "method": "angle of non-background-pixel centroid about image centre (63.5,63.5), CCW on screen from straight down; circular difference to theta, all 72000 frames",
+      "median_abs_err_deg": 0.209,
+      "p99_abs_err_deg": 0.513,
+      "max_abs_err_deg": 1.166,
+      "median_err_if_sign_flipped_deg": 92.34,
+      "median_err_frame_shift_minus1_deg": 4.854,
+      "median_err_frame_shift_plus1_deg": 4.856,
+      "rod_pixel_count_min_max": [
+        668,
+        722
+      ],
+      "centroid_radius_px_min_max": [
+        25.28,
+        26.07
+      ]
+    }
+  },
+  "physics": {
+    "omega0_small_angle": 5.424942396007538,
+    "period_small_angle": 1.1582031381206312,
+    "frac_librating": 0.6941666666666667,
+    "frac_rotating": 0.3058333333333333,
+    "n_librating": 833,
+    "n_rotating": 367,
+    "energy_definition": "E = 0.5*omega^2 - (3g/(2l))*cos(theta); separatrix E_s = 3g/(2l)",
+    "separatrix_energy": 29.43,
+    "trajectory_duration_s": 0.9833333333333333,
+    "trajectory_duration_frames_inclusive": 60,
+    "small_angle_periods_per_trajectory": 0.8490162916748335,
+    "full_small_angle_periods_per_trajectory": 0,
+    "exact_period_s_librating_min_median_max": [
+      1.158522984575449,
+      1.4182107082490651,
+      5.13356663845541
+    ],
+    "exact_revolution_time_s_rotating_min_median_max": [
+      0.5192454231635222,
+      0.7434003162180788,
+      2.1067193012924617
+    ],
+    "n_librating_completing_full_period_in_window": 0,
+    "n_rotating_completing_full_revolution_in_window": 281,
+    "libration_amplitude_deg_min_median_max": [
+      3.8080799795527573,
+      98.62600026560993,
+      179.5659664929859
+    ],
+    "n_within_1pct_of_separatrix": 20,
+    "n_energy_crossing_separatrix_within_trajectory": 0,
+    "max_energy_drift_abs": 0.0027630742497564142,
+    "max_energy_drift_rel_to_Es": 9.38863149764327e-05,
+    "fitted_3g_over_2l_from_states_finite_diff": 29.429721269543066
+  },
+  "extra_files": [
+    {
+      "path": "datainfo/data_split_dict_1.json",
+      "size_bytes": 15752,
+      "keys": {
+        "test": 120,
+        "val": 120,
+        "train": 960
+      },
+      "disjoint": true,
+      "covers_0_to_n_minus_1": true
+    },
+    {
+      "path": "datainfo/data_split_dict_2.json",
+      "size_bytes": 15752,
+      "keys": {
+        "test": 120,
+        "val": 120,
+        "train": 960
+      },
+      "disjoint": true,
+      "covers_0_to_n_minus_1": true
+    },
+    {
+      "path": "datainfo/data_split_dict_3.json",
+      "size_bytes": 15752,
+      "keys": {
+        "test": 120,
+        "val": 120,
+        "train": 960
+      },
+      "disjoint": true,
+      "covers_0_to_n_minus_1": true
+    },
+    {
+      "path": "phys_vars.npy",
+      "size_bytes": 2952726,
+      "npy_header": {
+        "shape": [],
+        "fortran_order": false,
+        "dtype": "object"
+      },
+      "pickle_globals_referenced": [
+        "numpy dtype",
+        "numpy ndarray",
+        "numpy.core.multiarray _reconstruct"
+      ],
+      "short_strings_in_pickle": [
+        "O8",
+        "|",
+        "theta",
+        "f8",
+        "<",
+        "potential energy",
+        "reject",
+        "b1",
+        "total energy",
+        "vel_theta",
+        "kinetic energy"
+      ],
+      "description": "object-dtype (pickled) npy, NOT loaded (would require allow_pickle=True). Per the lab repo (utils/analysis/eval_physics_single_pendulum) it is a dict of IMAGE-ESTIMATED variables (reject, theta, vel_theta, kinetic/potential/total energy) from a cv2 rectangle-fit angle estimator -- not ground truth"
+    },
+    {
+      "path": "states.npy",
+      "size_bytes": 1152128,
+      "description": "ground truth [theta, omega] per frame"
+    }
+  ],
+  "data_splits": {
+    "data_split_dict_1.json": {
+      "test": 120,
+      "val": 120,
+      "train": 960
+    },
+    "data_split_dict_2.json": {
+      "test": 120,
+      "val": 120,
+      "train": 960
+    },
+    "data_split_dict_3.json": {
+      "test": 120,
+      "val": 120,
+      "train": 960
+    }
+  },
+  "state_ranges": {
+    "theta_min": -9.246196632616877,
+    "theta_max": 15.460815760538955,
+    "omega_min": -14.52478249595676,
+    "omega_max": 14.62758059077931,
+    "theta0_min": 0.0023755773763941756,
+    "theta0_max": 6.2800522110074795,
+    "omega0_min": -9.99619996785313,
+    "omega0_max": 9.991144979836555,
+    "theta_wrapped_into_0_2pi": false,
+    "n_trajectories_leaving_0_2pi": 1168,
+    "max_theta_span_within_trajectory": 11.992658961024485
+  },
+  "figure_trajectories": [
+    {
+      "label": "A",
+      "seq": 8,
+      "kind": "librating, moderate amplitude",
+      "E_over_Es": -0.6410036854284583
+    },
+    {
+      "label": "B",
+      "seq": 2,
+      "kind": "librating, large amplitude",
+      "E_over_Es": 0.7706288099398017
+    },
+    {
+      "label": "C",
+      "seq": 4,
+      "kind": "rotating (over the top)",
+      "E_over_Es": 2.2490290939386304
+    }
+  ],
+  "anomalies": [
+    "no '-1' stationary-sequence folder in the download (make_stationary_data output absent; not needed for our analysis)",
+    "trajectories [37, 104] have pixel-identical first frames although theta0 differs (3.14094, 3.14142 rad; omega0 -1.495, +4.882): rendering quantization makes the image->angle map many-to-one below ~0.05 deg (benign; single frames carry no velocity)",
+    "theta is NOT wrapped: range [-9.246, 15.461] rad, 1168 trajectories leave [0, 2pi); wrap with mod 2pi before comparing with image angles",
+    "each trajectory spans only 0.9833 s = 0.849 small-angle periods; only 0/833 librating trajectories complete a full swing in the 60-frame window (longer for large amplitude)",
+    "phys_vars.npy is a pickled object array (image-estimated physics from the lab's cv2 estimator); left unloaded"
+  ],
+  "disk_size_mb": 166.813,
+  "disk_size_on_disk_blocks_mb": 299.069,
+  "software": {
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "pillow": "12.3.0"
+  },
+  "runtime_s": 40.0
+}

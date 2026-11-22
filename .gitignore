@@ -1,0 +1,10 @@
+# raw / generated data and the cloned lab repo are not tracked
+data/
+external/
+# large intermediate arrays
+results/**/*.npy
+results/**/*.npz
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/

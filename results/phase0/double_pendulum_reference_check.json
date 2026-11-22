@@ -1,0 +1,34 @@
+{
+  "method": "independent PCA-axis measurement vs lab phys_vars (accepted frames only)",
+  "n_frames_checked": 600,
+  "seed": 0,
+  "theta_1_error": {
+    "n": 600,
+    "median_abs_deg": 0.6780126794551006,
+    "p95_abs_deg": 3.076543086770603,
+    "max_abs_deg": 6.947918584374163,
+    "frac_over_10deg": 0.0,
+    "frac_over_90deg": 0.0
+  },
+  "theta_2_error": {
+    "n": 600,
+    "median_abs_deg": 0.5212567907950608,
+    "p95_abs_deg": 2.7635567282362428,
+    "max_abs_deg": 6.147418665286462,
+    "frac_over_10deg": 0.0,
+    "frac_over_90deg": 0.0
+  },
+  "arm_length_px_estimate": {
+    "L1": 29.664723484016797,
+    "L2": 32.78032128147
+  },
+  "reject_fraction": 0.10533333333333333,
+  "clips_with_any_reject": 642,
+  "clips_fully_accepted": 458,
+  "reject_run_length": {
+    "median": 2.0,
+    "max": 32,
+    "n_runs": 2116
+  },
+  "frac_frames_with_finite_velocity": 0.8557727272727272
+}
