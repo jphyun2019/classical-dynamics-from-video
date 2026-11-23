@@ -1,0 +1,2416 @@
+{
+ "description": "Phase 2 Isomap / t-SNE sweep at lag 8 (scripts/phase2_isomap_tsne.py)",
+ "settings": {
+  "systems": [
+   "spring_mass_randphase",
+   "single_pendulum"
+  ],
+  "lag": 8,
+  "res": 32,
+  "n_points": 4000,
+  "seed": 0,
+  "split_seed": 1,
+  "labels": "states_mid (state at k + lag/2)",
+  "isomap_k": [
+   5,
+   10,
+   20,
+   40
+  ],
+  "isomap_k_supplementary": [
+   3,
+   4,
+   80,
+   160,
+   320
+  ],
+  "isomap_n_components_fit": 5,
+  "eval_dims": [
+   2,
+   3
+  ],
+  "residual_variance_dims": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "residual_variance_pairs": "all n(n-1)/2 pairs (no subsampling)",
+  "tsne_perplexities": [
+   10,
+   30,
+   100
+  ],
+  "tsne_seed_study": {
+   "perplexity": 30,
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  "tsne_settings": "sklearn TSNE, 2-D, learning_rate='auto', max_iter default (1000), barnes_hut; init='pca' (shared wrapper) and, for the seed study only, init='random'",
+  "trustworthiness_k": 10,
+  "r2": "evaluate.r2_scores: 5-fold CV (shuffle, seed 0), LinearRegression and kNN(10) on standardised coords",
+  "distance_pairs": 20000,
+  "distance_metric": "Spearman rank correlation",
+  "n_test_pairs_out_of_sample": 1000,
+  "best_k_rule": "among k in (5, 10, 20, 40) with a connected kNN graph, maximise trustworthiness (10 NN) at the system's faithful dimension (spring 2, pendulum 3); within 0.001 = tie -> smallest k",
+  "elbow_rule": "smallest d with RV(d) - RV(d+1) < 0.02",
+  "shortcut_edge_threshold": "kNN edge whose endpoints differ by > 0.5 in the physical coordinates used for distances"
+ },
+ "software": {
+  "python": "3.13.15",
+  "numpy": "2.5.2",
+  "scipy": "1.18.1",
+  "sklearn": "1.9.0",
+  "matplotlib": "3.11.0",
+  "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O"
+ },
+ "systems": {
+  "spring_mass_randphase": {
+   "n_points": 4000,
+   "n_features": 2048,
+   "targets": [
+    "x",
+    "v"
+   ],
+   "n_duplicate_rows": 55,
+   "physical_coords_for_distances": "(x, v/omega), omega = sqrt(80)",
+   "distance_spearman_pixel_space": {
+    "all": 0.8407169527933711,
+    "closest_quartile": 0.7275683541137355
+   },
+   "connectivity_scan": {
+    "1": 1242,
+    "2": 223,
+    "3": 20,
+    "4": 2,
+    "5": 1,
+    "6": 1,
+    "7": 1,
+    "8": 1,
+    "9": 1,
+    "10": 1
+   },
+   "isomap": {
+    "5": {
+     "n_graph_components": 1,
+     "sklearn_warnings": [],
+     "reconstruction_error": 14.067193984985352,
+     "r2": {
+      "2": {
+       "linear": {
+        "x": 0.9928787235504178,
+        "v": 0.980993610907315
+       },
+       "linear_mean": 0.9869361672288663,
+       "knn": {
+        "x": 0.9989104086652904,
+        "v": 0.9983239509059503
+       },
+       "knn_mean": 0.9986171797856203
+      },
+      "3": {
+       "linear": {
+        "x": 0.9929164360339382,
+        "v": 0.9874933897061334
+       },
+       "linear_mean": 0.9902049128700359,
+       "knn": {
+        "x": 0.9966193351633673,
+        "v": 0.9963267618114628
+       },
+       "knn_mean": 0.9964730484874151
+      }
+     },
+     "trustworthiness": {
+      "2": 0.9996523089471703,
+      "3": 0.9996321056594303
+     },
+     "residual_variance": {
+      "1": 0.283152905994149,
+      "2": 0.0030532928765438783,
+      "3": 0.0028001093852995096,
+      "4": 0.003018551429027627,
+      "5": 0.0028919994431130247
+     },
+     "residual_variance_elbow_d": 2,
+     "distance_spearman": {
+      "geodesic": {
+       "all": 0.937351446858516,
+       "closest_quartile": 0.8497856239045581
+      },
+      "embedding_d2": {
+       "all": 0.9383687659453681,
+       "closest_quartile": 0.8553716414097418
+      },
+      "embedding_d3": {
+       "all": 0.938526291702265,
+       "closest_quartile": 0.8550180633154882
+      }
+     },
+     "knn_edge_state_length": {
+      "median": 0.02585539719344002,
+      "q99": 0.06226555300727436,
+      "max": 0.09675488090634428,
+      "frac_gt_0.5": 0.0,
+      "n_gt_0.5": 0,
+      "n_edges": 20000
+     },
+     "seconds": 14.710727214813232
+    },
+    "10": {
+     "n_graph_components": 1,
+     "sklearn_warnings": [],
+     "reconstruction_error": 9.028310775756836,
+     "r2": {
+      "2": {
+       "linear": {
+        "x": 0.9925425333740189,
+        "v": 0.9791471616052563
+       },
+       "linear_mean": 0.9858448474896375,
+       "knn": {
+        "x": 0.9992981762067281,
+        "v": 0.9990037640638428
+       },
+       "knn_mean": 0.9991509701352854
+      },
+      "3": {
+       "linear": {
+        "x": 0.9926161664255743,
+        "v": 0.9903579373758449
+       },
+       "linear_mean": 0.9914870519007095,
+       "knn": {
+        "x": 0.997780990366692,
+        "v": 0.9975419730939444
+       },
+       "knn_mean": 0.9976614817303182
+      }
+     },
+     "trustworthiness": {
+      "2": 0.9999054586522775,
+      "3": 0.9998935060860836
+     },
+     "residual_variance": {
+      "1": 0.2828326963737807,
+      "2": 0.002204551332729676,
+      "3": 0.0014600619364388834,
+      "4": 0.00155230148710217,
+      "5": 0.001534015767013508
+     },
+     "residual_variance_elbow_d": 2,
+     "distance_spearman": {
+      "geodesic": {
+       "all": 0.9356305264502772,
+       "closest_quartile": 0.8570221374328452
+      },
+      "embedding_d2": {
+       "all": 0.9336982244341024,
+       "closest_quartile": 0.8522132145944191
+      },
+      "embedding_d3": {
+       "all": 0.9350018894163866,
+       "closest_quartile": 0.8532812175174724
+      }
+     },
+     "knn_edge_state_length": {
+      "median": 0.03618785266453328,
+      "q99": 0.08209705494117774,
+      "max": 0.13171059290733267,
+      "frac_gt_0.5": 0.0,
+      "n_gt_0.5": 0,
+      "n_edges": 40000
+     },
+     "seconds": 13.944899082183838
+    },
+    "20": {
+     "n_graph_components": 1,
+     "sklearn_warnings": [],
+     "reconstruction_error": 11.175653457641602,
+     "r2": {
+      "2": {
+       "linear": {
+        "x": 0.9909815072611121,
+        "v": 0.9710166137729127
+       },
+       "linear_mean": 0.9809990605170125,
+       "knn": {
+        "x": 0.9993025996531483,
+        "v": 0.9990571889413227
+       },
+       "knn_mean": 0.9991798942972354
+      },
+      "3": {
+       "linear": {
+        "x": 0.9909817804347638,
+        "v": 0.9874185573358507
+       },
+       "linear_mean": 0.9892001688853073,
+       "knn": {
+        "x": 0.9986686268425007,
+        "v": 0.9985655657276763
+       },
+       "knn_mean": 0.9986170962850884
+      }
+     },
+     "trustworthiness": {
+      "2": 0.999896806374702,
+      "3": 0.9999234408332288
+     },
+     "residual_variance": {
+      "1": 0.2821330452382028,
+      "2": 0.00620450179626264,
+      "3": 0.0032518676131282342,
+      "4": 0.003079329939721265,
+      "5": 0.0032509476101018064
+     },
+     "residual_variance_elbow_d": 2,
+     "distance_spearman": {
+      "geodesic": {
+       "all": 0.9293735136459963,
+       "closest_quartile": 0.8456686118025931
+      },
+      "embedding_d2": {
+       "all": 0.924342387380034,
+       "closest_quartile": 0.8314484213413488
+      },
+      "embedding_d3": {
+       "all": 0.929261160959425,
+       "closest_quartile": 0.8444506756894956
+      }
+     },
+     "knn_edge_state_length": {
+      "median": 0.05154967260643731,
+      "q99": 0.11092839694949864,
+      "max": 0.1827265033677643,
+      "frac_gt_0.5": 0.0,
+      "n_gt_0.5": 0,
+      "n_edges": 80000
+     },
+     "seconds": 10.714674949645996
+    },
+    "40": {
+     "n_graph_components": 1,
+     "sklearn_warnings": [],
+     "reconstruction_error": 13.489812850952148,
+     "r2": {
+      "2": {
+       "linear": {
+        "x": 0.98829185557774,
+        "v": 0.9533109488197968
+       },
+       "linear_mean": 0.9708014021987684,
+       "knn": {
+        "x": 0.9991965674104516,
+        "v": 0.9987872165291941
+       },
+       "knn_mean": 0.9989918919698229
+      },
+      "3": {
+       "linear": {
+        "x": 0.9883083015525993,
+        "v": 0.9771206156000546
+       },
+       "linear_mean": 0.982714458576327,
+       "knn": {
+        "x": 0.9989473518023121,
+        "v": 0.9987748058344965
+       },
+       "knn_mean": 0.9988610788184042
+      }
+     },
+     "trustworthiness": {
+      "2": 0.9997645124858828,
+      "3": 0.9998883235035764
+     },
+     "residual_variance": {
+      "1": 0.2841464245580476,
+      "2": 0.01690865618552151,
+      "3": 0.008302686716029406,
+      "4": 0.007413904325238696,
+      "5": 0.008054894567020354
+     },
+     "residual_variance_elbow_d": 2,
+     "distance_spearman": {
+      "geodesic": {
+       "all": 0.919843783177306,
+       "closest_quartile": 0.8288041146747515
+      },
+      "embedding_d2": {
+       "all": 0.9081503951822444,
+       "closest_quartile": 0.797097835508608
+      },
+      "embedding_d3": {
+       "all": 0.9187426178249275,
+       "closest_quartile": 0.8260030944338369
+      }
+     },
+     "knn_edge_state_length": {
+      "median": 0.07301262469153401,
+      "q99": 0.1649990267301181,
+      "max": 0.28566275450043394,
+      "frac_gt_0.5": 0.0,
+      "n_gt_0.5": 0,
+      "n_edges": 160000
+     },
+     "seconds": 21.999212980270386
+    }
+   },
+   "isomap_supplementary": {
+    "3": {
+     "n_graph_components": 20,
+     "sklearn_warnings": [
+      "The number of connected components of the neighbors graph is 20 > 1. Completing the graph to fit Isomap might be slow. Increase the number of neighbors to avoid this issue."
+     ],
+     "reconstruction_error": 47.27265548706055,
+     "r2": {
+      "2": {
+       "linear": {
+        "x": 0.6501724236208755,
+        "v": 0.1656695209791329
+       },
+       "linear_mean": 0.4079209723000042,
+       "knn": {
+        "x": 0.9268984392343997,
+        "v": 0.7929335583599213
+       },
+       "knn_mean": 0.8599159987971605
+      },
+      "3": {
+       "linear": {
+        "x": 0.6500089006642196,
+        "v": 0.4454581996577973
+       },
+       "linear_mean": 0.5477335501610084,
+       "knn": {
+        "x": 0.9926577132962424,
+        "v": 0.9619268922351116
+       },
+       "knn_mean": 0.977292302765677
+      }
+     },
+     "trustworthiness": {
+      "2": 0.9285327770109173,
+      "3": 0.9914751098004768
+     },
+     "residual_variance": {
+      "1": 0.4279208882509501,
+      "2": 0.284335071592008,
+      "3": 0.18996400442059347,
+      "4": 0.1253614962046421,
+      "5": 0.09449262956128246
+     },
+     "residual_variance_elbow_d": 5,
+     "distance_spearman": {
+      "geodesic": {
+       "all": 0.4480263719931465,
+       "closest_quartile": 0.6642093539916076
+      },
+      "embedding_d2": {
+       "all": 0.3235586828457135,
+       "closest_quartile": 0.45371040887108505
+      },
+      "embedding_d3": {
+       "all": 0.3437661950681111,
+       "closest_quartile": 0.49415652378057806
+      }
+     },
+     "knn_edge_state_length": {
+      "median": 0.02065094306289927,
+      "q99": 0.052619504557334454,
+      "max": 0.0873599084959121,
+      "frac_gt_0.5": 0.0,
+      "n_gt_0.5": 0,
+      "n_edges": 12000
+     },
+     "seconds": 10.381924152374268
+    },
+    "4": {
+     "n_graph_components": 2,
+     "sklearn_warnings": [
+      "The number of connected components of the neighbors graph is 2 > 1. Completing the graph to fit Isomap might be slow. Increase the number of neighbors to avoid this issue."
+     ],
+     "reconstruction_error": 19.347909927368164,
+     "r2": {
+      "2": {
+       "linear": {
+        "x": 0.9899782408878561,
+        "v": 0.9787325293962889
+       },
+       "linear_mean": 0.9843553851420725,
+       "knn": {
+        "x": 0.9984901455376821,
+        "v": 0.9977130079198391
+       },
+       "knn_mean": 0.9981015767287607
+      },
+      "3": {
+       "linear": {
+        "x": 0.9906103599590053,
+        "v": 0.9859628608771244
+       },
+       "linear_mean": 0.9882866104180648,
+       "knn": {
+        "x": 0.9965467944284807,
+        "v": 0.9961328942927853
+       },
+       "knn_mean": 0.996339844360633
+      }
+     },
+     "trustworthiness": {
+      "2": 0.9992822876145062,
+      "3": 0.999285700840758
+     },
+     "residual_variance": {
+      "1": 0.27702087433296585,
+      "2": 0.0057762421425607835,
+      "3": 0.004705513799791228,
+      "4": 0.004306330510786105,
+      "5": 0.004274412570380859
+     },
+     "residual_variance_elbow_d": 2,
+     "distance_spearman": {
+      "geodesic": {
+       "all": 0.9330038638309024,
+       "closest_quartile": 0.8277410715918982
+      },
+      "embedding_d2": {
+       "all": 0.9336037902898647,
+       "closest_quartile": 0.8354916839363409
+      },
+      "embedding_d3": {
+       "all": 0.9349899737628566,
+       "closest_quartile": 0.8368615551275632
+      }
+     },
+     "knn_edge_state_length": {
+      "median": 0.02342234337943647,
+      "q99": 0.05711753272553722,
+      "max": 0.09043624598679018,
+      "frac_gt_0.5": 0.0,
+      "n_gt_0.5": 0,
+      "n_edges": 16000
+     },
+     "seconds": 4.987568140029907
+    },
+    "80": {
+     "n_graph_components": 1,
+     "sklearn_warnings": [],
+     "reconstruction_error": 12.47803020477295,
+     "r2": {
+      "2": {
+       "linear": {
+        "x": 0.9850907379251503,
+        "v": 0.9552622831312048
+       },
+       "linear_mean": 0.9701765105281775,
+       "knn": {
+        "x": 0.9991093788643137,
+        "v": 0.9985614244229025
+       },
+       "knn_mean": 0.9988354016436081
+      },
+      "3": {
+       "linear": {
+        "x": 0.9851085763267842,
+        "v": 0.9767725210820775
+       },
+       "linear_mean": 0.9809405487044308,
+       "knn": {
+        "x": 0.9988366059599809,
+        "v": 0.9985506084531752
+       },
+       "knn_mean": 0.9986936072065781
+      }
+     },
+     "trustworthiness": {
+      "2": 0.9996586334546367,
+      "3": 0.9998143619023717
+     },
+     "residual_variance": {
+      "1": 0.2723058020192859,
+      "2": 0.02362581253686835,
+      "3": 0.01451661164378093,
+      "4": 0.012824566971993301,
+      "5": 0.013557063665804003
+     },
+     "residual_variance_elbow_d": 2,
+     "distance_spearman": {
+      "geodesic": {
+       "all": 0.9096827532195837,
+       "closest_quartile": 0.8106844471603115
+      },
+      "embedding_d2": {
+       "all": 0.8997758675926478,
+       "closest_quartile": 0.7824938233038911
+      },
+      "embedding_d3": {
+       "all": 0.9102141736599433,
+       "closest_quartile": 0.8103780376119595
+      }
+     },
+     "knn_edge_state_length": {
+      "median": 0.1039521544042292,
+      "q99": 0.2503494264746379,
+      "max": 0.3914912271929982,
+      "frac_gt_0.5": 0.0,
+      "n_gt_0.5": 0,
+      "n_edges": 320000
+     },
+     "seconds": 8.60358190536499
+    },
+    "160": {
+     "n_graph_components": 1,
+     "sklearn_warnings": [],
+     "reconstruction_error": 9.993329048156738,
+     "r2": {
+      "2": {
+       "linear": {
+        "x": 0.9878144214220854,
+        "v": 0.9764997531599053
+       },
+       "linear_mean": 0.9821570872909954,
+       "knn": {
+        "x": 0.999058173655665,
+        "v": 0.9973462982136103
+       },
+       "knn_mean": 0.9982022359346376
+      },
+      "3": {
+       "linear": {
+        "x": 0.9878075910550961,
+        "v": 0.9779153247594092
+       },
+       "linear_mean": 0.9828614579072527,
+       "knn": {
+        "x": 0.9983839681116098,
+        "v": 0.9977667648622526
+       },
+       "knn_mean": 0.9980753664869312
+      }
+     },
+     "trustworthiness": {
+      "2": 0.9992001505835111,
+      "3": 0.9996122411845902
+     },
+     "residual_variance": {
+      "1": 0.27980149608063354,
+      "2": 0.032015159948154626,
+      "3": 0.023410924077638562,
+      "4": 0.024844008028176434,
+      "5": 0.021450262135587206
+     },
+     "residual_variance_elbow_d": 2,
+     "distance_spearman": {
+      "geodesic": {
+       "all": 0.9169037517224521,
+       "closest_quartile": 0.8050276047882727
+      },
+      "embedding_d2": {
+       "all": 0.9186496529291933,
+       "closest_quartile": 0.8197965809996398
+      },
+      "embedding_d3": {
+       "all": 0.92489656978693,
+       "closest_quartile": 0.8334881305435735
+      }
+     },
+     "knn_edge_state_length": {
+      "median": 0.1494533730571982,
+      "q99": 0.3658035593742173,
+      "max": 0.5656104964886309,
+      "frac_gt_0.5": 0.0001,
+      "n_gt_0.5": 64,
+      "n_edges": 640000
+     },
+     "seconds": 9.018823146820068
+    },
+    "320": {
+     "n_graph_components": 1,
+     "sklearn_warnings": [],
+     "reconstruction_error": 7.657634258270264,
+     "r2": {
+      "2": {
+       "linear": {
+        "x": 0.9928532849762259,
+        "v": 0.9632444028849176
+       },
+       "linear_mean": 0.9780488439305718,
+       "knn": {
+        "x": 0.9984619977851418,
+        "v": 0.990731488577273
+       },
+       "knn_mean": 0.9945967431812074
+      },
+      "3": {
+       "linear": {
+        "x": 0.9928542442065106,
+        "v": 0.9633103642141528
+       },
+       "linear_mean": 0.9780823042103317,
+       "knn": {
+        "x": 0.9986721349057534,
+        "v": 0.9979904015456729
+       },
+       "knn_mean": 0.998331268225713
+      }
+     },
+     "trustworthiness": {
+      "2": 0.9967161751788179,
+      "3": 0.999585525159995
+     },
+     "residual_variance": {
+      "1": 0.3056035302261805,
+      "2": 0.052125422886275974,
+      "3": 0.036377153138473006,
+      "4": 0.03790369987740927,
+      "5": 0.03426469486123318
+     },
+     "residual_variance_elbow_d": 2,
+     "distance_spearman": {
+      "geodesic": {
+       "all": 0.9195020748841596,
+       "closest_quartile": 0.7816783119297764
+      },
+      "embedding_d2": {
+       "all": 0.9250352990212795,
+       "closest_quartile": 0.8248741639563273
+      },
+      "embedding_d3": {
+       "all": 0.9371537234878073,
+       "closest_quartile": 0.8591764649551217
+      }
+     },
+     "knn_edge_state_length": {
+      "median": 0.21565442699372936,
+      "q99": 0.5278962897470522,
+      "max": 0.9300766142148875,
+      "frac_gt_0.5": 0.01566484375,
+      "n_gt_0.5": 20051,
+      "n_edges": 1280000
+     },
+     "seconds": 14.809750080108643
+    }
+   },
+   "isomap_best": {
+    "k": 5,
+    "d_faithful": 2,
+    "rule": "among k in (5, 10, 20, 40) with a connected kNN graph, maximise trustworthiness (k=10) at d = 2; values within 0.001 of the best are ties, smallest k wins; R^2 is not used",
+    "connected_k": [
+     5,
+     10,
+     20,
+     40
+    ],
+    "trustworthiness_at_d_faithful": {
+     "5": 0.9996523089471703,
+     "10": 0.9999054586522775,
+     "20": 0.999896806374702,
+     "40": 0.9997645124858828
+    },
+    "sensitivity_over_main_k": {
+     "knn_r2_mean_range": 0.0005627145116151588,
+     "linear_r2_mean_range": 0.01613476503009792,
+     "trustworthiness_range": 0.0002531497051072584
+    }
+   },
+   "isomap_nesting_check_max_rel_diff": {
+    "2": 2.077570570691023e-06,
+    "3": 1.3835934623784851e-05
+   },
+   "tsne": {
+    "perp10_seed0": {
+     "r2": {
+      "linear": {
+       "x": 0.9879627680856088,
+       "v": 0.9891023776934545
+      },
+      "linear_mean": 0.9885325728895317,
+      "knn": {
+       "x": 0.998418245032772,
+       "v": 0.9970886837348463
+      },
+      "knn_mean": 0.9977534643838091
+     },
+     "trustworthiness": 0.9996344020579746,
+     "kl_divergence": 0.6191805601119995,
+     "n_iter": 999,
+     "distance_spearman": {
+      "all": 0.9802617234229019,
+      "closest_quartile": 0.9175492368762449
+     },
+     "seconds": 4.881788015365601
+    },
+    "perp30_seed0": {
+     "r2": {
+      "linear": {
+       "x": 0.9807186924382241,
+       "v": 0.9869106086239101
+      },
+      "linear_mean": 0.9838146505310671,
+      "knn": {
+       "x": 0.9985692814185819,
+       "v": 0.9977465525125119
+      },
+      "knn_mean": 0.9981579169655469
+     },
+     "trustworthiness": 0.9997994164888945,
+     "kl_divergence": 0.5505701303482056,
+     "n_iter": 999,
+     "distance_spearman": {
+      "all": 0.9560220493403391,
+      "closest_quartile": 0.8728148784969135
+     },
+     "seconds": 5.0834901332855225
+    },
+    "perp30_seed1": {
+     "r2": {
+      "linear": {
+       "x": 0.980596189700658,
+       "v": 0.9865692224397878
+      },
+      "linear_mean": 0.9835827060702229,
+      "knn": {
+       "x": 0.9985731172547498,
+       "v": 0.9977434847662505
+      },
+      "knn_mean": 0.9981583010105002
+     },
+     "trustworthiness": 0.999798826703476,
+     "kl_divergence": 0.5500410795211792,
+     "n_iter": 999,
+     "distance_spearman": {
+      "all": 0.955680700300479,
+      "closest_quartile": 0.8715001857079155
+     },
+     "seconds": 5.070235013961792
+    },
+    "perp30_seed2": {
+     "r2": {
+      "linear": {
+       "x": 0.9804325416583437,
+       "v": 0.9869352982551362
+      },
+      "linear_mean": 0.98368391995674,
+      "knn": {
+       "x": 0.9985742119564098,
+       "v": 0.9977441158451502
+      },
+      "knn_mean": 0.9981591639007801
+     },
+     "trustworthiness": 0.9998003388129,
+     "kl_divergence": 0.5505661964416504,
+     "n_iter": 999,
+     "distance_spearman": {
+      "all": 0.9555692989496986,
+      "closest_quartile": 0.8717545384861691
+     },
+     "seconds": 8.677341938018799
+    },
+    "perp100_seed0": {
+     "r2": {
+      "linear": {
+       "x": 0.9789543364900472,
+       "v": 0.9931163142296566
+      },
+      "linear_mean": 0.9860353253598519,
+      "knn": {
+       "x": 0.9990229728914101,
+       "v": 0.9988407622347077
+      },
+      "knn_mean": 0.998931867563059
+     },
+     "trustworthiness": 0.9998926653281466,
+     "kl_divergence": 0.3996621370315552,
+     "n_iter": 999,
+     "distance_spearman": {
+      "all": 0.933220042215798,
+      "closest_quartile": 0.8570453428486429
+     },
+     "seconds": 9.946396827697754
+    }
+   },
+   "tsne_random_init": {
+    "perp30_seed0": {
+     "r2": {
+      "linear": {
+       "x": 0.9820165126396545,
+       "v": 0.9846980169853012
+      },
+      "linear_mean": 0.9833572648124779,
+      "knn": {
+       "x": 0.9987211671438145,
+       "v": 0.9974578339698706
+      },
+      "knn_mean": 0.9980895005568426
+     },
+     "trustworthiness": 0.9997986761199649,
+     "kl_divergence": 0.5524393320083618,
+     "n_iter": 999,
+     "distance_spearman": {
+      "all": 0.9592955248759757,
+      "closest_quartile": 0.8774011380687371
+     },
+     "seconds": 9.81136417388916
+    },
+    "perp30_seed1": {
+     "r2": {
+      "linear": {
+       "x": 0.9820505044479529,
+       "v": 0.9899315929949606
+      },
+      "linear_mean": 0.9859910487214567,
+      "knn": {
+       "x": 0.9987615262950983,
+       "v": 0.9973769613264845
+      },
+      "knn_mean": 0.9980692438107914
+     },
+     "trustworthiness": 0.9997968942150834,
+     "kl_divergence": 0.5560678243637085,
+     "n_iter": 999,
+     "distance_spearman": {
+      "all": 0.9611358023852212,
+      "closest_quartile": 0.8839422218574788
+     },
+     "seconds": 17.8068790435791
+    },
+    "perp30_seed2": {
+     "r2": {
+      "linear": {
+       "x": 0.9824166686495367,
+       "v": 0.9882290017412972
+      },
+      "linear_mean": 0.985322835195417,
+      "knn": {
+       "x": 0.9987598356576716,
+       "v": 0.9973947484113849
+      },
+      "knn_mean": 0.9980772920345282
+     },
+     "trustworthiness": 0.9997976032124483,
+     "kl_divergence": 0.5548135638237,
+     "n_iter": 999,
+     "distance_spearman": {
+      "all": 0.9630275705063758,
+      "closest_quartile": 0.8840309738878399
+     },
+     "seconds": 20.035753965377808
+    }
+   },
+   "tsne_seed_variability": {
+    "perplexity": 30,
+    "pca_init (shared wrapper)": {
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "procrustes_disparity": {
+      "0-1": 2.5460565023420938e-05,
+      "0-2": 2.1511489566914732e-05,
+      "1-2": 2.9368603715547484e-05
+     },
+     "procrustes_disparity_max": 2.9368603715547484e-05,
+     "max_abs_coord_diff_seed0_vs_others": {
+      "1": 0.708648681640625,
+      "2": 0.6076126098632812
+     },
+     "r2_linear": {
+      "x": {
+       "min": 0.9804325416583437,
+       "max": 0.9807186924382241,
+       "range": 0.0002861507798803675,
+       "std": 0.00014356756324150694
+      },
+      "v": {
+       "min": 0.9865692224397878,
+       "max": 0.9869352982551362,
+       "range": 0.00036607581534831013,
+       "std": 0.00020459944899835125
+      }
+     },
+     "r2_linear_mean": {
+      "min": 0.9835827060702229,
+      "max": 0.9838146505310671,
+      "range": 0.00023194446084418008,
+      "std": 0.00011628482761742373
+     },
+     "r2_knn": {
+      "x": {
+       "min": 0.9985692814185819,
+       "max": 0.9985742119564098,
+       "range": 4.930537827907422e-06,
+       "std": 2.5891508937593784e-06
+      },
+      "v": {
+       "min": 0.9977434847662505,
+       "max": 0.9977465525125119,
+       "range": 3.0677462613537543e-06,
+       "std": 1.6200141734498018e-06
+      }
+     },
+     "r2_knn_mean": {
+      "min": 0.9981579169655469,
+      "max": 0.9981591639007801,
+      "range": 1.2469352331789807e-06,
+      "std": 6.386075525474647e-07
+     },
+     "trustworthiness": {
+      "min": 0.999798826703476,
+      "max": 0.9998003388129,
+      "range": 1.5121094240067023e-06,
+      "std": 7.621245874939386e-07
+     },
+     "kl_divergence": {
+      "min": 0.5500410795211792,
+      "max": 0.5505701303482056,
+      "range": 0.0005290508270263672,
+      "std": 0.00030431837313445696
+     },
+     "distance_spearman_all": {
+      "min": 0.9555692989496986,
+      "max": 0.9560220493403391,
+      "range": 0.0004527503906405217,
+      "std": 0.00023590688282817471
+     }
+    },
+    "random_init (supplementary)": {
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "procrustes_disparity": {
+      "0-1": 0.0011780745186465678,
+      "0-2": 0.0007077167391189014,
+      "1-2": 0.000315324402647452
+     },
+     "procrustes_disparity_max": 0.0011780745186465678,
+     "max_abs_coord_diff_seed0_vs_others": {
+      "1": 82.4566421508789,
+      "2": 85.59120178222656
+     },
+     "r2_linear": {
+      "x": {
+       "min": 0.9820165126396545,
+       "max": 0.9824166686495367,
+       "range": 0.000400156009882191,
+       "std": 0.00022186951788446155
+      },
+      "v": {
+       "min": 0.9846980169853012,
+       "max": 0.9899315929949606,
+       "range": 0.0052335760096593464,
+       "std": 0.002669487721549115
+      }
+     },
+     "r2_linear_mean": {
+      "min": 0.9833572648124779,
+      "max": 0.9859910487214567,
+      "range": 0.0026337839089788373,
+      "std": 0.001369111264401452
+     },
+     "r2_knn": {
+      "x": {
+       "min": 0.9987211671438145,
+       "max": 0.9987615262950983,
+       "range": 4.0359151283753114e-05,
+       "std": 2.2828977605830176e-05
+      },
+      "v": {
+       "min": 0.9973769613264845,
+       "max": 0.9974578339698706,
+       "range": 8.087264338618727e-05,
+       "std": 4.2498142169170396e-05
+      }
+     },
+     "r2_knn_mean": {
+      "min": 0.9980692438107914,
+      "max": 0.9980895005568426,
+      "range": 2.0256746051217078e-05,
+      "std": 1.0199327453340537e-05
+     },
+     "trustworthiness": {
+      "min": 0.9997968942150834,
+      "max": 0.9997986761199649,
+      "range": 1.781904881426044e-06,
+      "std": 8.971243697655151e-07
+     },
+     "kl_divergence": {
+      "min": 0.5524393320083618,
+      "max": 0.5560678243637085,
+      "range": 0.0036284923553466797,
+      "std": 0.0018428285771242912
+     },
+     "distance_spearman_all": {
+      "min": 0.9592955248759757,
+      "max": 0.9630275705063758,
+      "range": 0.0037320456304000826,
+      "std": 0.0018660820151072276
+     }
+    },
+    "reference_disparities": {
+     "perp10_vs_perp30": 0.009984145485565164,
+     "perp100_vs_perp30": 0.006834604439571481,
+     "pca_init_vs_random_init_seed0": 0.001803790893154735,
+     "tsne_vs_isomap_best_d2": 0.022809663898319184
+    },
+    "note": "scipy.spatial.procrustes disparity: 0 = identical up to translation/rotation/reflection/scale; ~1 = unrelated"
+   },
+   "distance_spearman_comparison": {
+    "n_pairs": 20000,
+    "pair_seed": 0,
+    "values": {
+     "pixel_space": {
+      "all": 0.8407169527933711,
+      "closest_quartile": 0.7275683541137355
+     },
+     "isomap_k5_geodesic": {
+      "all": 0.937351446858516,
+      "closest_quartile": 0.8497856239045581
+     },
+     "isomap_k5_d2": {
+      "all": 0.9383687659453681,
+      "closest_quartile": 0.8553716414097418
+     },
+     "isomap_k5_d3": {
+      "all": 0.938526291702265,
+      "closest_quartile": 0.8550180633154882
+     },
+     "tsne_perp10_seed0": {
+      "all": 0.9802617234229019,
+      "closest_quartile": 0.9175492368762449
+     },
+     "tsne_perp30_seed0": {
+      "all": 0.9560220493403391,
+      "closest_quartile": 0.8728148784969135
+     },
+     "tsne_perp30_seed1": {
+      "all": 0.955680700300479,
+      "closest_quartile": 0.8715001857079155
+     },
+     "tsne_perp30_seed2": {
+      "all": 0.9555692989496986,
+      "closest_quartile": 0.8717545384861691
+     },
+     "tsne_perp100_seed0": {
+      "all": 0.933220042215798,
+      "closest_quartile": 0.8570453428486429
+     },
+     "tsne_random_init_perp30_seed0": {
+      "all": 0.9592955248759757,
+      "closest_quartile": 0.8774011380687371
+     },
+     "tsne_random_init_perp30_seed1": {
+      "all": 0.9611358023852212,
+      "closest_quartile": 0.8839422218574788
+     },
+     "tsne_random_init_perp30_seed2": {
+      "all": 0.9630275705063758,
+      "closest_quartile": 0.8840309738878399
+     }
+    }
+   },
+   "out_of_sample": {
+    "n_test": 1000,
+    "isomap_k": 5,
+    "isomap_transform_test_r2": {
+     "2": {
+      "linear": {
+       "x": 0.9923680380994697,
+       "v": 0.98324781059194
+      },
+      "linear_mean": 0.9878079243457049,
+      "knn": {
+       "x": 0.998981237705664,
+       "v": 0.9982862318197249
+      },
+      "knn_mean": 0.9986337347626945
+     },
+     "3": {
+      "linear": {
+       "x": 0.9924537762590048,
+       "v": 0.9883708465877283
+      },
+      "linear_mean": 0.9904123114233665,
+      "knn": {
+       "x": 0.9968669380019713,
+       "v": 0.9963955991136062
+      },
+      "knn_mean": 0.9966312685577887
+     }
+    },
+    "isomap_train_cv_r2_for_comparison": {
+     "2": {
+      "linear": {
+       "x": 0.9928787235504178,
+       "v": 0.980993610907315
+      },
+      "linear_mean": 0.9869361672288663,
+      "knn": {
+       "x": 0.9989104086652904,
+       "v": 0.9983239509059503
+      },
+      "knn_mean": 0.9986171797856203
+     },
+     "3": {
+      "linear": {
+       "x": 0.9929164360339382,
+       "v": 0.9874933897061334
+      },
+      "linear_mean": 0.9902049128700359,
+      "knn": {
+       "x": 0.9966193351633673,
+       "v": 0.9963267618114628
+      },
+      "knn_mean": 0.9964730484874151
+     }
+    },
+    "tsne_has_transform": false,
+    "tsne_refit_train_plus_test": {
+     "perplexity": 30,
+     "seed": 0,
+     "procrustes_disparity_train_rows_vs_train_only_fit": 0.001819736780715411,
+     "test_r2_fit_on_train_rows": {
+      "linear": {
+       "x": 0.9829917900043887,
+       "v": 0.9870217951929623
+      },
+      "linear_mean": 0.9850067925986755,
+      "knn": {
+       "x": 0.9988024758925181,
+       "v": 0.9981630953780819
+      },
+      "knn_mean": 0.9984827856353
+     },
+     "note": "transductive: the test frames shaped the embedding they are scored in"
+    }
+   }
+  },
+  "single_pendulum": {
+   "n_points": 4000,
+   "n_features": 2048,
+   "targets": [
+    "sin theta",
+    "cos theta",
+    "omega"
+   ],
+   "n_duplicate_rows": 0,
+   "physical_coords_for_distances": "(cos theta, sin theta, omega/omega0), omega0 = sqrt(3g/2L)",
+   "fraction_points_rotating": 0.312,
+   "distance_spearman_pixel_space": {
+    "all": 0.3897785235465047,
+    "closest_quartile": 0.6097047990012553
+   },
+   "connectivity_scan": {
+    "1": 1256,
+    "2": 206,
+    "3": 6,
+    "4": 1,
+    "5": 1,
+    "6": 1,
+    "7": 1,
+    "8": 1,
+    "9": 1,
+    "10": 1
+   },
+   "isomap": {
+    "5": {
+     "n_graph_components": 1,
+     "sklearn_warnings": [],
+     "reconstruction_error": 238.2598114013672,
+     "r2": {
+      "2": {
+       "linear": {
+        "sin theta": 0.9962991190733431,
+        "cos theta": 0.9934250662874957,
+        "omega": 0.0015389971412774761
+       },
+       "linear_mean": 0.6637543941673721,
+       "knn": {
+        "sin theta": 0.9994047603629758,
+        "cos theta": 0.9992126600005823,
+        "omega": 0.34194070875126414
+       },
+       "knn_mean": 0.780186043038274
+      },
+      "3": {
+       "linear": {
+        "sin theta": 0.9963017304782407,
+        "cos theta": 0.9941984883999057,
+        "omega": 0.9857632818568007
+       },
+       "linear_mean": 0.9920878335783158,
+       "knn": {
+        "sin theta": 0.9992339148489545,
+        "cos theta": 0.9990125654446413,
+        "omega": 0.9947223849908777
+       },
+       "knn_mean": 0.9976562884281579
+      }
+     },
+     "trustworthiness": {
+      "2": 0.8871033253858702,
+      "3": 0.999532996611871
+     },
+     "residual_variance": {
+      "1": 0.5564690610058993,
+      "2": 0.11506242951709211,
+      "3": 0.045568086355329496,
+      "4": 0.0544820977863284,
+      "5": 0.05911576230212556
+     },
+     "residual_variance_elbow_d": 3,
+     "distance_spearman": {
+      "geodesic": {
+       "all": 0.646444704454634,
+       "closest_quartile": 0.7365152887413752
+      },
+      "embedding_d2": {
+       "all": 0.45985533173951065,
+       "closest_quartile": 0.5989385383445378
+      },
+      "embedding_d3": {
+       "all": 0.6138201790098097,
+       "closest_quartile": 0.690932944153977
+      }
+     },
+     "knn_edge_state_length": {
+      "median": 0.0818911683078271,
+      "q99": 0.2533393761931944,
+      "max": 0.5370048236429984,
+      "frac_gt_0.5": 0.0001,
+      "n_gt_0.5": 2,
+      "n_edges": 20000
+     },
+     "seconds": 20.233171939849854
+    },
+    "10": {
+     "n_graph_components": 1,
+     "sklearn_warnings": [],
+     "reconstruction_error": 177.18824768066406,
+     "r2": {
+      "2": {
+       "linear": {
+        "sin theta": 0.9967821527865638,
+        "cos theta": 0.9949007227892982,
+        "omega": -7.188793671719651e-05
+       },
+       "linear_mean": 0.6638703292130482,
+       "knn": {
+        "sin theta": 0.9998727096020665,
+        "cos theta": 0.9998803175458151,
+        "omega": 0.015903399943262175
+       },
+       "knn_mean": 0.6718854756970479
+      },
+      "3": {
+       "linear": {
+        "sin theta": 0.9968130867827734,
+        "cos theta": 0.9949061146355128,
+        "omega": 0.9904255626541729
+       },
+       "linear_mean": 0.9940482546908198,
+       "knn": {
+        "sin theta": 0.9995168000932196,
+        "cos theta": 0.9994581225808786,
+        "omega": 0.9966820151346631
+       },
+       "knn_mean": 0.9985523126029205
+      }
+     },
+     "trustworthiness": {
+      "2": 0.8660179319864475,
+      "3": 0.999760095369557
+     },
+     "residual_variance": {
+      "1": 0.5599785438085794,
+      "2": 0.11447043028545001,
+      "3": 0.045190295858525076,
+      "4": 0.05392854628211996,
+      "5": 0.058833766508669005
+     },
+     "residual_variance_elbow_d": 3,
+     "distance_spearman": {
+      "geodesic": {
+       "all": 0.636240775537656,
+       "closest_quartile": 0.7365227547223228
+      },
+      "embedding_d2": {
+       "all": 0.44540149919310507,
+       "closest_quartile": 0.6040096543563561
+      },
+      "embedding_d3": {
+       "all": 0.6012816499952283,
+       "closest_quartile": 0.6959185961623603
+      }
+     },
+     "knn_edge_state_length": {
+      "median": 0.1134187436353934,
+      "q99": 0.33981340838076285,
+      "max": 0.6506626717024471,
+      "frac_gt_0.5": 0.000525,
+      "n_gt_0.5": 21,
+      "n_edges": 40000
+     },
+     "seconds": 22.0933198928833
+    },
+    "20": {
+     "n_graph_components": 1,
+     "sklearn_warnings": [],
+     "reconstruction_error": 123.87602996826172,
+     "r2": {
+      "2": {
+       "linear": {
+        "sin theta": 0.9955008320125966,
+        "cos theta": 0.9951075311756361,
+        "omega": -0.0009337128485311652
+       },
+       "linear_mean": 0.6632248834465672,
+       "knn": {
+        "sin theta": 0.9995776312813985,
+        "cos theta": 0.9994085111929022,
+        "omega": 0.1319069563461296
+       },
+       "knn_mean": 0.7102976996068101
+      },
+      "3": {
+       "linear": {
+        "sin theta": 0.9954961297005981,
+        "cos theta": 0.9952253128311194,
+        "omega": 0.9824653122620919
+       },
+       "linear_mean": 0.9910622515979365,
+       "knn": {
+        "sin theta": 0.9995079516305884,
+        "cos theta": 0.9994927996323093,
+        "omega": 0.9952005339362888
+       },
+       "knn_mean": 0.9980670950663955
+      }
+     },
+     "trustworthiness": {
+      "2": 0.8783414983059354,
+      "3": 0.999536190237169
+     },
+     "residual_variance": {
+      "1": 0.5814596262640466,
+      "2": 0.11943433566315997,
+      "3": 0.043559650987272325,
+      "4": 0.05087609183502173,
+      "5": 0.054797149102373655
+     },
+     "residual_variance_elbow_d": 3,
+     "distance_spearman": {
+      "geodesic": {
+       "all": 0.638340659949475,
+       "closest_quartile": 0.7267825868602885
+      },
+      "embedding_d2": {
+       "all": 0.44483181569917013,
+       "closest_quartile": 0.6108805369685106
+      },
+      "embedding_d3": {
+       "all": 0.611092030653938,
+       "closest_quartile": 0.7058145685920992
+      }
+     },
+     "knn_edge_state_length": {
+      "median": 0.1608090487787158,
+      "q99": 0.46307230121370446,
+      "max": 1.0461113156833899,
+      "frac_gt_0.5": 0.00615,
+      "n_gt_0.5": 492,
+      "n_edges": 80000
+     },
+     "seconds": 14.618057012557983
+    },
+    "40": {
+     "n_graph_components": 1,
+     "sklearn_warnings": [],
+     "reconstruction_error": 62.57321548461914,
+     "r2": {
+      "2": {
+       "linear": {
+        "sin theta": 0.9819674525202184,
+        "cos theta": 0.9828462207173599,
+        "omega": 0.000331818363738301
+       },
+       "linear_mean": 0.6550484972004389,
+       "knn": {
+        "sin theta": 0.9986724085048738,
+        "cos theta": 0.9977669151948233,
+        "omega": 0.2030437935102931
+       },
+       "knn_mean": 0.7331610390699966
+      },
+      "3": {
+       "linear": {
+        "sin theta": 0.9821969981199227,
+        "cos theta": 0.9828656891469768,
+        "omega": 0.969776995333405
+       },
+       "linear_mean": 0.9782798942001015,
+       "knn": {
+        "sin theta": 0.999201257181781,
+        "cos theta": 0.9991538966724777,
+        "omega": 0.9860870993257791
+       },
+       "knn_mean": 0.994814084393346
+      }
+     },
+     "trustworthiness": {
+      "2": 0.8856512485882796,
+      "3": 0.9978162441962605
+     },
+     "residual_variance": {
+      "1": 0.5938515349727347,
+      "2": 0.16016687172627375,
+      "3": 0.0444877886882451,
+      "4": 0.04919084276792851,
+      "5": 0.05121400554203137
+     },
+     "residual_variance_elbow_d": 3,
+     "distance_spearman": {
+      "geodesic": {
+       "all": 0.6676668147279404,
+       "closest_quartile": 0.708016941928617
+      },
+      "embedding_d2": {
+       "all": 0.43327979455207355,
+       "closest_quartile": 0.6059462512021918
+      },
+      "embedding_d3": {
+       "all": 0.6517040149287295,
+       "closest_quartile": 0.7203416640559722
+      }
+     },
+     "knn_edge_state_length": {
+      "median": 0.2299772170359337,
+      "q99": 0.7134548478660703,
+      "max": 1.7879359671451631,
+      "frac_gt_0.5": 0.0417875,
+      "n_gt_0.5": 6686,
+      "n_edges": 160000
+     },
+     "seconds": 27.265329837799072
+    }
+   },
+   "isomap_supplementary": {
+    "3": {
+     "n_graph_components": 6,
+     "sklearn_warnings": [
+      "The number of connected components of the neighbors graph is 6 > 1. Completing the graph to fit Isomap might be slow. Increase the number of neighbors to avoid this issue."
+     ],
+     "reconstruction_error": 196.3197784423828,
+     "r2": {
+      "2": {
+       "linear": {
+        "sin theta": 0.8233789112440795,
+        "cos theta": 0.8568754060411075,
+        "omega": 0.065921002606382
+       },
+       "linear_mean": 0.5820584399638563,
+       "knn": {
+        "sin theta": 0.9940202775063577,
+        "cos theta": 0.9915040291811396,
+        "omega": 0.8103005995701267
+       },
+       "knn_mean": 0.931941635419208
+      },
+      "3": {
+       "linear": {
+        "sin theta": 0.8353969108332324,
+        "cos theta": 0.8902013582216581,
+        "omega": 0.7880874570688631
+       },
+       "linear_mean": 0.8378952420412512,
+       "knn": {
+        "sin theta": 0.9971050249250948,
+        "cos theta": 0.9953599659625514,
+        "omega": 0.9777527628679332
+       },
+       "knn_mean": 0.9900725845851932
+      }
+     },
+     "trustworthiness": {
+      "2": 0.9690477412473334,
+      "3": 0.9974396662065503
+     },
+     "residual_variance": {
+      "1": 0.3471264266493188,
+      "2": 0.0924131785826302,
+      "3": 0.06313749635479649,
+      "4": 0.05351135220603109,
+      "5": 0.04638541251800821
+     },
+     "residual_variance_elbow_d": 3,
+     "distance_spearman": {
+      "geodesic": {
+       "all": 0.5309599766356984,
+       "closest_quartile": 0.6209795125424086
+      },
+      "embedding_d2": {
+       "all": 0.41380167476901303,
+       "closest_quartile": 0.5246493244467056
+      },
+      "embedding_d3": {
+       "all": 0.5131817823393267,
+       "closest_quartile": 0.557851662389174
+      }
+     },
+     "knn_edge_state_length": {
+      "median": 0.06562560593554644,
+      "q99": 0.21302528481820576,
+      "max": 0.4239654185940659,
+      "frac_gt_0.5": 0.0,
+      "n_gt_0.5": 0,
+      "n_edges": 12000
+     },
+     "seconds": 24.197574138641357
+    },
+    "4": {
+     "n_graph_components": 1,
+     "sklearn_warnings": [],
+     "reconstruction_error": 272.3739013671875,
+     "r2": {
+      "2": {
+       "linear": {
+        "sin theta": 0.9945828275778587,
+        "cos theta": 0.9912700073642317,
+        "omega": 0.0007965131707615702
+       },
+       "linear_mean": 0.6622164493709506,
+       "knn": {
+        "sin theta": 0.9986362876863403,
+        "cos theta": 0.9983725489811011,
+        "omega": 0.19982086513894848
+       },
+       "knn_mean": 0.7322765672687965
+      },
+      "3": {
+       "linear": {
+        "sin theta": 0.9945773926529666,
+        "cos theta": 0.9915711606508254,
+        "omega": 0.9699272832060268
+       },
+       "linear_mean": 0.9853586121699397,
+       "knn": {
+        "sin theta": 0.9988351055562413,
+        "cos theta": 0.9987057129164418,
+        "omega": 0.9932617757303887
+       },
+       "knn_mean": 0.9969341980676907
+      }
+     },
+     "trustworthiness": {
+      "2": 0.8814965679508093,
+      "3": 0.9992721106788807
+     },
+     "residual_variance": {
+      "1": 0.5653863652080808,
+      "2": 0.11392285834126226,
+      "3": 0.044818119222143404,
+      "4": 0.05290126359073266,
+      "5": 0.05641763956743606
+     },
+     "residual_variance_elbow_d": 3,
+     "distance_spearman": {
+      "geodesic": {
+       "all": 0.6411758022805872,
+       "closest_quartile": 0.7184546592453726
+      },
+      "embedding_d2": {
+       "all": 0.45579691369778846,
+       "closest_quartile": 0.5996598404215284
+      },
+      "embedding_d3": {
+       "all": 0.6139360721436016,
+       "closest_quartile": 0.6875686319867585
+      }
+     },
+     "knn_edge_state_length": {
+      "median": 0.07455047218509721,
+      "q99": 0.2333049661247188,
+      "max": 0.5346796649348241,
+      "frac_gt_0.5": 6.25e-05,
+      "n_gt_0.5": 1,
+      "n_edges": 16000
+     },
+     "seconds": 17.83567786216736
+    },
+    "80": {
+     "n_graph_components": 1,
+     "sklearn_warnings": [],
+     "reconstruction_error": 22.16077995300293,
+     "r2": {
+      "2": {
+       "linear": {
+        "sin theta": 0.9752438008538639,
+        "cos theta": 0.9728093847961261,
+        "omega": 0.004853274539185826
+       },
+       "linear_mean": 0.6509688200630586,
+       "knn": {
+        "sin theta": 0.9970179820952038,
+        "cos theta": 0.9944405741147482,
+        "omega": 0.3327689731553075
+       },
+       "knn_mean": 0.7747425097884199
+      },
+      "3": {
+       "linear": {
+        "sin theta": 0.9752436116150734,
+        "cos theta": 0.9754020714469342,
+        "omega": 0.8343395252101867
+       },
+       "linear_mean": 0.9283284027573981,
+       "knn": {
+        "sin theta": 0.9980126892939987,
+        "cos theta": 0.997873367540235,
+        "omega": 0.9108042185109466
+       },
+       "knn_mean": 0.9688967584483935
+      }
+     },
+     "trustworthiness": {
+      "2": 0.8970345965616765,
+      "3": 0.9854257309574601
+     },
+     "residual_variance": {
+      "1": 0.6292388391950265,
+      "2": 0.25171993548209837,
+      "3": 0.0740495744686811,
+      "4": 0.07901985138020451,
+      "5": 0.07899757230987048
+     },
+     "residual_variance_elbow_d": 3,
+     "distance_spearman": {
+      "geodesic": {
+       "all": 0.694426561028493,
+       "closest_quartile": 0.6644628709620919
+      },
+      "embedding_d2": {
+       "all": 0.44873101763699125,
+       "closest_quartile": 0.5917221127424952
+      },
+      "embedding_d3": {
+       "all": 0.6884000097201576,
+       "closest_quartile": 0.705241039417048
+      }
+     },
+     "knn_edge_state_length": {
+      "median": 0.34747950712130937,
+      "q99": 1.3246305481541505,
+      "max": 3.2584559881449766,
+      "frac_gt_0.5": 0.24700625,
+      "n_gt_0.5": 79042,
+      "n_edges": 320000
+     },
+     "seconds": 28.889042854309082
+    },
+    "160": {
+     "n_graph_components": 1,
+     "sklearn_warnings": [],
+     "reconstruction_error": 8.492982864379883,
+     "r2": {
+      "2": {
+       "linear": {
+        "sin theta": 0.9905521458542743,
+        "cos theta": 0.9836034917601328,
+        "omega": 0.0056017732145676735
+       },
+       "linear_mean": 0.6599191369429916,
+       "knn": {
+        "sin theta": 0.9975360048546297,
+        "cos theta": 0.9951732861582354,
+        "omega": 0.21305752357381746
+       },
+       "knn_mean": 0.7352556048622274
+      },
+      "3": {
+       "linear": {
+        "sin theta": 0.9909506411289125,
+        "cos theta": 0.9852901529986402,
+        "omega": 0.29761308698391187
+       },
+       "linear_mean": 0.7579512937038215,
+       "knn": {
+        "sin theta": 0.9979922422351771,
+        "cos theta": 0.9968562128233158,
+        "omega": 0.8275870120373139
+       },
+       "knn_mean": 0.940811822365269
+      }
+     },
+     "trustworthiness": {
+      "2": 0.879483335424771,
+      "3": 0.9680510164387
+     },
+     "residual_variance": {
+      "1": 0.5829390052907402,
+      "2": 0.24093812119736902,
+      "3": 0.1635873776258321,
+      "4": 0.14173380073476016,
+      "5": 0.1280928052150212
+     },
+     "residual_variance_elbow_d": 4,
+     "distance_spearman": {
+      "geodesic": {
+       "all": 0.5448943971395634,
+       "closest_quartile": 0.6144555017521957
+      },
+      "embedding_d2": {
+       "all": 0.45538786442575824,
+       "closest_quartile": 0.6018603023019693
+      },
+      "embedding_d3": {
+       "all": 0.5345096980665465,
+       "closest_quartile": 0.6593621652530842
+      }
+     },
+     "knn_edge_state_length": {
+      "median": 0.546980973394304,
+      "q99": 2.607696656302752,
+      "max": 5.167203085571165,
+      "frac_gt_0.5": 0.5502703125,
+      "n_gt_0.5": 352173,
+      "n_edges": 640000
+     },
+     "seconds": 31.27529501914978
+    },
+    "320": {
+     "n_graph_components": 1,
+     "sklearn_warnings": [],
+     "reconstruction_error": 7.6849212646484375,
+     "r2": {
+      "2": {
+       "linear": {
+        "sin theta": 0.9599277389921759,
+        "cos theta": 0.9493868474624886,
+        "omega": 0.002425305120412835
+       },
+       "linear_mean": 0.6372466305250258,
+       "knn": {
+        "sin theta": 0.999508377865819,
+        "cos theta": 0.9993400580840515,
+        "omega": 0.03253329836198615
+       },
+       "knn_mean": 0.6771272447706189
+      },
+      "3": {
+       "linear": {
+        "sin theta": 0.9600548744353674,
+        "cos theta": 0.9493856196031567,
+        "omega": 0.03138503199575582
+       },
+       "linear_mean": 0.6469418420114267,
+       "knn": {
+        "sin theta": 0.9990884482381762,
+        "cos theta": 0.998942123760588,
+        "omega": 0.875816575929733
+       },
+       "knn_mean": 0.9579490493094992
+      }
+     },
+     "trustworthiness": {
+      "2": 0.8734445664449743,
+      "3": 0.9881199585895345
+     },
+     "residual_variance": {
+      "1": 0.6404254608701656,
+      "2": 0.30303209890259863,
+      "3": 0.2544161868610302,
+      "4": 0.21619128288484035,
+      "5": 0.2099485333821165
+     },
+     "residual_variance_elbow_d": 4,
+     "distance_spearman": {
+      "geodesic": {
+       "all": 0.44145354764661066,
+       "closest_quartile": 0.6003795849272745
+      },
+      "embedding_d2": {
+       "all": 0.3802296035939533,
+       "closest_quartile": 0.584786848399753
+      },
+      "embedding_d3": {
+       "all": 0.40730605112015217,
+       "closest_quartile": 0.6103227424820917
+      }
+     },
+     "knn_edge_state_length": {
+      "median": 0.8848071392158996,
+      "q99": 3.943480534754474,
+      "max": 5.277911267199148,
+      "frac_gt_0.5": 0.74067578125,
+      "n_gt_0.5": 948065,
+      "n_edges": 1280000
+     },
+     "seconds": 47.31360101699829
+    }
+   },
+   "isomap_best": {
+    "k": 5,
+    "d_faithful": 3,
+    "rule": "among k in (5, 10, 20, 40) with a connected kNN graph, maximise trustworthiness (k=10) at d = 3; values within 0.001 of the best are ties, smallest k wins; R^2 is not used",
+    "connected_k": [
+     5,
+     10,
+     20,
+     40
+    ],
+    "trustworthiness_at_d_faithful": {
+     "5": 0.999532996611871,
+     "10": 0.999760095369557,
+     "20": 0.999536190237169,
+     "40": 0.9978162441962605
+    },
+    "sensitivity_over_main_k": {
+     "knn_r2_mean_range": 0.00373822820957459,
+     "linear_r2_mean_range": 0.01576836049071828,
+     "trustworthiness_range": 0.0019438511732965402
+    }
+   },
+   "isomap_nesting_check_max_rel_diff": {
+    "2": 2.452725311741233e-06,
+    "3": 2.2544006696989527e-06
+   },
+   "tsne": {
+    "perp10_seed0": {
+     "r2": {
+      "linear": {
+       "sin theta": 0.8526004587137521,
+       "cos theta": 0.8860719894461714,
+       "omega": 0.0069889923102723905
+      },
+      "linear_mean": 0.5818871468233987,
+      "knn": {
+       "sin theta": 0.9985859397378822,
+       "cos theta": 0.9984329697310945,
+       "omega": 0.9911747992497191
+      },
+      "knn_mean": 0.9960645695728987
+     },
+     "trustworthiness": 0.9995904379470448,
+     "kl_divergence": 0.651752233505249,
+     "n_iter": 999,
+     "distance_spearman": {
+      "all": 0.47363319523021363,
+      "closest_quartile": 0.6126309792468644
+     },
+     "seconds": 18.406955003738403
+    },
+    "perp30_seed0": {
+     "r2": {
+      "linear": {
+       "sin theta": 0.9067446112863677,
+       "cos theta": 0.8203242234579087,
+       "omega": 0.19158148148301868
+      },
+      "linear_mean": 0.6395501054090983,
+      "knn": {
+       "sin theta": 0.9988290547164164,
+       "cos theta": 0.9987177384845313,
+       "omega": 0.992398343398827
+      },
+      "knn_mean": 0.9966483788665915
+     },
+     "trustworthiness": 0.9997595683272682,
+     "kl_divergence": 0.5634018182754517,
+     "n_iter": 999,
+     "distance_spearman": {
+      "all": 0.5317020756439746,
+      "closest_quartile": 0.6341788690089172
+     },
+     "seconds": 17.74932622909546
+    },
+    "perp30_seed1": {
+     "r2": {
+      "linear": {
+       "sin theta": 0.9129231579585294,
+       "cos theta": 0.8266897994882119,
+       "omega": 0.17363905299926885
+      },
+      "linear_mean": 0.63775067014867,
+      "knn": {
+       "sin theta": 0.9988364224921126,
+       "cos theta": 0.9987436529977739,
+       "omega": 0.9924259788763176
+      },
+      "knn_mean": 0.9966686847887347
+     },
+     "trustworthiness": 0.9997659555778642,
+     "kl_divergence": 0.5645118355751038,
+     "n_iter": 999,
+     "distance_spearman": {
+      "all": 0.5268969538953717,
+      "closest_quartile": 0.6310223227380493
+     },
+     "seconds": 21.487946033477783
+    },
+    "perp30_seed2": {
+     "r2": {
+      "linear": {
+       "sin theta": 0.825366433367008,
+       "cos theta": 0.8984724938470654,
+       "omega": 0.20558332385074884
+      },
+      "linear_mean": 0.6431407503549407,
+      "knn": {
+       "sin theta": 0.9987904951717715,
+       "cos theta": 0.9986725564867773,
+       "omega": 0.9925724876330736
+      },
+      "knn_mean": 0.9966785130972075
+     },
+     "trustworthiness": 0.9997613753294015,
+     "kl_divergence": 0.5701298713684082,
+     "n_iter": 999,
+     "distance_spearman": {
+      "all": 0.5138504799845109,
+      "closest_quartile": 0.6389115663831337
+     },
+     "seconds": 20.82544994354248
+    },
+    "perp100_seed0": {
+     "r2": {
+      "linear": {
+       "sin theta": 0.884754973321173,
+       "cos theta": 0.9130920529636385,
+       "omega": 0.013235482933278586
+      },
+      "linear_mean": 0.6036941697393634,
+      "knn": {
+       "sin theta": 0.9992304849880762,
+       "cos theta": 0.9992031552862961,
+       "omega": 0.993965666590878
+      },
+      "knn_mean": 0.9974664356217501
+     },
+     "trustworthiness": 0.9998250596059731,
+     "kl_divergence": 0.6166280508041382,
+     "n_iter": 999,
+     "distance_spearman": {
+      "all": 0.3697567674845748,
+      "closest_quartile": 0.607486162400084
+     },
+     "seconds": 23.54741907119751
+    }
+   },
+   "tsne_random_init": {
+    "perp30_seed0": {
+     "r2": {
+      "linear": {
+       "sin theta": 0.9350607919028926,
+       "cos theta": 0.8481536382310195,
+       "omega": 0.03851530724723917
+      },
+      "linear_mean": 0.607243245793717,
+      "knn": {
+       "sin theta": 0.9987868638752787,
+       "cos theta": 0.9987724504324532,
+       "omega": 0.992770451143316
+      },
+      "knn_mean": 0.9967765884836827
+     },
+     "trustworthiness": 0.9997663571338938,
+     "kl_divergence": 0.5589730143547058,
+     "n_iter": 999,
+     "distance_spearman": {
+      "all": 0.5239931230055577,
+      "closest_quartile": 0.6177621539170965
+     },
+     "seconds": 19.174018144607544
+    },
+    "perp30_seed1": {
+     "r2": {
+      "linear": {
+       "sin theta": 0.8871668884094925,
+       "cos theta": 0.835636545041196,
+       "omega": 0.1933072856901501
+      },
+      "linear_mean": 0.6387035730469462,
+      "knn": {
+       "sin theta": 0.9988027277114887,
+       "cos theta": 0.9987655101665444,
+       "omega": 0.9926173835268612
+      },
+      "knn_mean": 0.9967285404682981
+     },
+     "trustworthiness": 0.9997648763960346,
+     "kl_divergence": 0.5706278085708618,
+     "n_iter": 999,
+     "distance_spearman": {
+      "all": 0.5281869066771208,
+      "closest_quartile": 0.6339416682633835
+     },
+     "seconds": 18.059787034988403
+    },
+    "perp30_seed2": {
+     "r2": {
+      "linear": {
+       "sin theta": 0.9287237554142034,
+       "cos theta": 0.8545836511486035,
+       "omega": 0.03937832876627545
+      },
+      "linear_mean": 0.6075619117763608,
+      "knn": {
+       "sin theta": 0.9988183663207919,
+       "cos theta": 0.9987696278944393,
+       "omega": 0.9927179830703371
+      },
+      "knn_mean": 0.9967686590951894
+     },
+     "trustworthiness": 0.9997639101518384,
+     "kl_divergence": 0.5579240322113037,
+     "n_iter": 999,
+     "distance_spearman": {
+      "all": 0.5242670581017477,
+      "closest_quartile": 0.6204826863144403
+     },
+     "seconds": 14.993438959121704
+    }
+   },
+   "tsne_seed_variability": {
+    "perplexity": 30,
+    "pca_init (shared wrapper)": {
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "procrustes_disparity": {
+      "0-1": 0.004193060828229854,
+      "0-2": 0.08602173134135443,
+      "1-2": 0.08875101530747237
+     },
+     "procrustes_disparity_max": 0.08875101530747237,
+     "max_abs_coord_diff_seed0_vs_others": {
+      "1": 43.00039291381836,
+      "2": 65.2894287109375
+     },
+     "r2_linear": {
+      "sin theta": {
+       "min": 0.825366433367008,
+       "max": 0.9129231579585294,
+       "range": 0.08755672459152142,
+       "std": 0.04886505619501285
+      },
+      "cos theta": {
+       "min": 0.8203242234579087,
+       "max": 0.8984724938470654,
+       "range": 0.07814827038915673,
+       "std": 0.04339821027882545
+      },
+      "omega": {
+       "min": 0.17363905299926885,
+       "max": 0.20558332385074884,
+       "range": 0.031944270851479994,
+       "std": 0.01601259280388384
+      }
+     },
+     "r2_linear_mean": {
+      "min": 0.63775067014867,
+      "max": 0.6431407503549407,
+      "range": 0.005390080206270631,
+      "std": 0.0027441957842449446
+     },
+     "r2_knn": {
+      "sin theta": {
+       "min": 0.9987904951717715,
+       "max": 0.9988364224921126,
+       "range": 4.592732034103264e-05,
+       "std": 2.4665905468999016e-05
+      },
+      "cos theta": {
+       "min": 0.9986725564867773,
+       "max": 0.9987436529977739,
+       "range": 7.10965109965711e-05,
+       "std": 3.598075595260405e-05
+      },
+      "omega": {
+       "min": 0.992398343398827,
+       "max": 0.9925724876330736,
+       "range": 0.00017414423424655379,
+       "std": 9.359019690798009e-05
+      }
+     },
+     "r2_knn_mean": {
+      "min": 0.9966483788665915,
+      "max": 0.9966785130972075,
+      "range": 3.0134230615930235e-05,
+      "std": 1.5367704102732075e-05
+     },
+     "trustworthiness": {
+      "min": 0.9997595683272682,
+      "max": 0.9997659555778642,
+      "range": 6.3872505959849946e-06,
+      "std": 3.292438378715201e-06
+     },
+     "kl_divergence": {
+      "min": 0.5634018182754517,
+      "max": 0.5701298713684082,
+      "range": 0.006728053092956543,
+      "std": 0.0036069646288354176
+     },
+     "distance_spearman_all": {
+      "min": 0.5138504799845109,
+      "max": 0.5317020756439746,
+      "range": 0.017851595659463704,
+      "std": 0.009237416162133319
+     }
+    },
+    "random_init (supplementary)": {
+     "seeds": [
+      0,
+      1,
+      2
+     ],
+     "procrustes_disparity": {
+      "0-1": 0.3306330151021404,
+      "0-2": 0.004241113827203667,
+      "1-2": 0.32960738055439065
+     },
+     "procrustes_disparity_max": 0.3306330151021404,
+     "max_abs_coord_diff_seed0_vs_others": {
+      "1": 122.08831787109375,
+      "2": 46.87618637084961
+     },
+     "r2_linear": {
+      "sin theta": {
+       "min": 0.8871668884094925,
+       "max": 0.9350607919028926,
+       "range": 0.04789390349340006,
+       "std": 0.02601588366921678
+      },
+      "cos theta": {
+       "min": 0.835636545041196,
+       "max": 0.8545836511486035,
+       "range": 0.018947106107407463,
+       "std": 0.009635139835418235
+      },
+      "omega": {
+       "min": 0.03851530724723917,
+       "max": 0.1933072856901501,
+       "range": 0.15479197844291093,
+       "std": 0.08912110222994793
+      }
+     },
+     "r2_linear_mean": {
+      "min": 0.607243245793717,
+      "max": 0.6387035730469462,
+      "range": 0.031460327253229226,
+      "std": 0.018072339848419626
+     },
+     "r2_knn": {
+      "sin theta": {
+       "min": 0.9987868638752787,
+       "max": 0.9988183663207919,
+       "range": 3.1502445513198474e-05,
+       "std": 1.5751356944444656e-05
+      },
+      "cos theta": {
+       "min": 0.9987655101665444,
+       "max": 0.9987724504324532,
+       "range": 6.9402659088613206e-06,
+       "std": 3.4902171551981262e-06
+      },
+      "omega": {
+       "min": 0.9926173835268612,
+       "max": 0.992770451143316,
+       "range": 0.00015306761645472733,
+       "std": 7.778481218164011e-05
+      }
+     },
+     "r2_knn_mean": {
+      "min": 0.9967285404682981,
+      "max": 0.9967765884836827,
+      "range": 4.8048015384605236e-05,
+      "std": 2.575846530082743e-05
+     },
+     "trustworthiness": {
+      "min": 0.9997639101518384,
+      "max": 0.9997663571338938,
+      "range": 2.446982055426261e-06,
+      "std": 1.2324726930040583e-06
+     },
+     "kl_divergence": {
+      "min": 0.5579240322113037,
+      "max": 0.5706278085708618,
+      "range": 0.012703776359558105,
+      "std": 0.007051247236621657
+     },
+     "distance_spearman_all": {
+      "min": 0.5239931230055577,
+      "max": 0.5281869066771208,
+      "range": 0.004193783671563089,
+      "std": 0.0023462052615037835
+     }
+    },
+    "reference_disparities": {
+     "perp10_vs_perp30": 0.34019493049005567,
+     "perp100_vs_perp30": 0.20031316279715117,
+     "pca_init_vs_random_init_seed0": 0.33364696167883745,
+     "tsne_vs_isomap_best_d2": 0.1317409716660481
+    },
+    "note": "scipy.spatial.procrustes disparity: 0 = identical up to translation/rotation/reflection/scale; ~1 = unrelated"
+   },
+   "distance_spearman_comparison": {
+    "n_pairs": 20000,
+    "pair_seed": 0,
+    "values": {
+     "pixel_space": {
+      "all": 0.3897785235465047,
+      "closest_quartile": 0.6097047990012553
+     },
+     "isomap_k5_geodesic": {
+      "all": 0.646444704454634,
+      "closest_quartile": 0.7365152887413752
+     },
+     "isomap_k5_d2": {
+      "all": 0.45985533173951065,
+      "closest_quartile": 0.5989385383445378
+     },
+     "isomap_k5_d3": {
+      "all": 0.6138201790098097,
+      "closest_quartile": 0.690932944153977
+     },
+     "tsne_perp10_seed0": {
+      "all": 0.47363319523021363,
+      "closest_quartile": 0.6126309792468644
+     },
+     "tsne_perp30_seed0": {
+      "all": 0.5317020756439746,
+      "closest_quartile": 0.6341788690089172
+     },
+     "tsne_perp30_seed1": {
+      "all": 0.5268969538953717,
+      "closest_quartile": 0.6310223227380493
+     },
+     "tsne_perp30_seed2": {
+      "all": 0.5138504799845109,
+      "closest_quartile": 0.6389115663831337
+     },
+     "tsne_perp100_seed0": {
+      "all": 0.3697567674845748,
+      "closest_quartile": 0.607486162400084
+     },
+     "tsne_random_init_perp30_seed0": {
+      "all": 0.5239931230055577,
+      "closest_quartile": 0.6177621539170965
+     },
+     "tsne_random_init_perp30_seed1": {
+      "all": 0.5281869066771208,
+      "closest_quartile": 0.6339416682633835
+     },
+     "tsne_random_init_perp30_seed2": {
+      "all": 0.5242670581017477,
+      "closest_quartile": 0.6204826863144403
+     }
+    }
+   },
+   "out_of_sample": {
+    "n_test": 1000,
+    "isomap_k": 5,
+    "isomap_transform_test_r2": {
+     "2": {
+      "linear": {
+       "sin theta": 0.9962338053581667,
+       "cos theta": 0.9938373203202691,
+       "omega": -0.001610976740587633
+      },
+      "linear_mean": 0.6628200496459494,
+      "knn": {
+       "sin theta": 0.9994100591610384,
+       "cos theta": 0.999267231945276,
+       "omega": 0.3901042390678352
+      },
+      "knn_mean": 0.7962605100580499
+     },
+     "3": {
+      "linear": {
+       "sin theta": 0.9962550871026191,
+       "cos theta": 0.9947008633792526,
+       "omega": 0.9868184446341923
+      },
+      "linear_mean": 0.992591465038688,
+      "knn": {
+       "sin theta": 0.9993076254964145,
+       "cos theta": 0.9991749860321161,
+       "omega": 0.9949727484368198
+      },
+      "knn_mean": 0.9978184533217834
+     }
+    },
+    "isomap_train_cv_r2_for_comparison": {
+     "2": {
+      "linear": {
+       "sin theta": 0.9962991190733431,
+       "cos theta": 0.9934250662874957,
+       "omega": 0.0015389971412774761
+      },
+      "linear_mean": 0.6637543941673721,
+      "knn": {
+       "sin theta": 0.9994047603629758,
+       "cos theta": 0.9992126600005823,
+       "omega": 0.34194070875126414
+      },
+      "knn_mean": 0.780186043038274
+     },
+     "3": {
+      "linear": {
+       "sin theta": 0.9963017304782407,
+       "cos theta": 0.9941984883999057,
+       "omega": 0.9857632818568007
+      },
+      "linear_mean": 0.9920878335783158,
+      "knn": {
+       "sin theta": 0.9992339148489545,
+       "cos theta": 0.9990125654446413,
+       "omega": 0.9947223849908777
+      },
+      "knn_mean": 0.9976562884281579
+     }
+    },
+    "tsne_has_transform": false,
+    "tsne_refit_train_plus_test": {
+     "perplexity": 30,
+     "seed": 0,
+     "procrustes_disparity_train_rows_vs_train_only_fit": 0.11223534700277166,
+     "test_r2_fit_on_train_rows": {
+      "linear": {
+       "sin theta": 0.8311811676568684,
+       "cos theta": 0.9129971109841142,
+       "omega": 0.2272139225561559
+      },
+      "linear_mean": 0.6571307337323794,
+      "knn": {
+       "sin theta": 0.999112493051017,
+       "cos theta": 0.9989012648840246,
+       "omega": 0.9943577582178764
+      },
+      "knn_mean": 0.9974571720509727
+     },
+     "note": "transductive: the test frames shaped the embedding they are scored in"
+    }
+   }
+  }
+ },
+ "runtime_seconds": {
+  "spring_mass_randphase_isomap": 116.24231386184692,
+  "spring_mass_randphase_tsne": 81.31588768959045,
+  "spring_mass_randphase_out_of_sample": 19.004653692245483,
+  "spring_mass_randphase_figures": 5.671945810317993,
+  "single_pendulum_isomap": 242.64850401878357,
+  "single_pendulum_tsne": 154.25380182266235,
+  "single_pendulum_out_of_sample": 19.105536937713623,
+  "single_pendulum_figures": 6.466048002243042,
+  "total": 660.7897148132324
+ }
+}
