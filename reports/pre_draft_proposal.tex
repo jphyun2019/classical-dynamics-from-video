@@ -1,0 +1,325 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{capt-of}
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\title{Finding Hidden Structure in Videos of Physical Systems with Manifold Learning and Dynamic Mode Decomposition\\
+{\footnotesize MATH 465 mid-project pre-draft}}
+
+\author{\IEEEauthorblockN{Jonathan Hyun}
+\IEEEauthorblockA{\textit{Duke University}\\
+Durham, NC, USA \\
+jonathan.hyun@duke.edu}}
+
+% Teaser figure, full width under the title on the first page.
+\IEEEaftertitletext{%
+\vspace{-0.6\baselineskip}
+\begin{center}
+\includegraphics[width=\textwidth]{fig0_teaser.png}
+\captionof{figure}{Overview of the project, shown on the single pendulum. (a)~Each data point is a pair of video frames eight steps apart, shrunk to $32\times32$ gray pixels (2048 numbers); I use 4000 such pairs. (b)~The same pairs embedded by PCA, Isomap, t-SNE and diffusion maps, colored by the true angle $\theta$ (top) and angular velocity $\omega$ (bottom), which the methods never see. All four pick up the angle. Only Isomap lays the velocity out as a straight axis, recovering the pendulum's cylinder-shaped state space; PCA and diffusion maps fold it, and t-SNE tears it apart. The numbers underneath are the cross-validated $R^2$ of $\omega$ from each embedding. (c)~Dynamic mode decomposition fitted to Isomap trajectories, separately for clips with different energies, recovers the exact energy-dependent frequency for both swinging and spinning motion. (d)~What this means physically. Reading the angle off the circle of the Isomap cylinder and the velocity off its axis (after one global rotation and scale to fix units) turns held-out test clips back into the pendulum's phase portrait: swinging clips fall inside the theoretical separatrix and spinning clips outside it. The DMD frequencies also give the physical constants: $g=9.81$\,m/s$^2$ from the small-angle pendulum (using the known rod length) and $k/m=79.9$ for the spring.}
+\label{fig:teaser}
+\end{center}
+\vspace{0.3\baselineskip}}
+
+\maketitle
+
+\begin{abstract}
+A video of a swinging pendulum is a sequence of points in a space with thousands of dimensions (one per pixel), but the pendulum itself only needs two numbers to describe it: its angle and its angular velocity. In this project I look at whether classical dimensionality-reduction methods can recover hidden state variables like these from raw video frames, and whether a linear model fitted in the recovered coordinates gets the physics right. I use simulated videos of a spring--mass system and a rigid pendulum, represent each instant by a pair of frames, estimate the intrinsic dimension of the resulting point cloud, and compare PCA, classical MDS, Isomap, t-SNE and diffusion maps against the true state. Nearest-neighbor dimension estimators find two state variables in both systems, while PCA needs 15 to 38 components to explain 90 percent of the variance. Isomap gives the most faithful coordinates, and in three dimensions it recovers the cylinder-shaped state space of the pendulum. Dynamic mode decomposition with time delays then recovers the spring frequency and the small-angle pendulum frequency to within 0.1 percent, and roughly follows how the full pendulum's frequency changes with energy.
+\end{abstract}
+
+\begin{IEEEkeywords}
+dimensionality reduction, PCA, multidimensional scaling, Isomap, t-SNE, diffusion maps, dynamic mode decomposition, video
+\end{IEEEkeywords}
+
+%=====================================================================
+\section{Introduction}
+
+A grayscale video frame of $32\times32$ pixels is a vector in $\mathbb{R}^{1024}$, but the frames that a physical system can actually produce only fill a tiny part of that space. If $s$ is the physical state and $\Phi$ is the map ``render the state as an image'', then every frame is $\Phi(s)$, and the set of all possible frames
+\begin{equation}
+\mathcal{M}=\Phi(\mathcal{S})\subset\mathbb{R}^{D},\qquad \dim\mathcal{M}=d\ll D,
+\label{eq:manifold}
+\end{equation}
+is a $d$-dimensional manifold. For these videos the manifold hypothesis holds by construction, so they seemed like a good setting for testing the methods from this course.
+
+The data come from a recent study that discovers state variables from video using neural networks~\cite{huang2024}. I only use its videos and its data-generation code. Everything else is done with classical methods built from covariances, distances and eigenvectors, partly because this makes it easier to see why something works or fails. The project asks three questions:
+\begin{enumerate}
+\item How many state variables does each video have?
+\item Can PCA, MDS, Isomap, t-SNE or diffusion maps find coordinates that line up with the physical state?
+\item Does a linear model $y_{k+1}\approx Ay_k$ fitted in those coordinates predict the motion with the right frequencies?
+\end{enumerate}
+Fig.~\ref{fig:teaser} gives an overview of the approach and the main results.
+
+One property of pixel data comes up again and again below. The Euclidean distance between two frames basically measures how much the two pictures overlap. If an object of area $a$ pixels and contrast $c$ moves by $\Delta$, the distance grows with $\Delta$ only while the two copies still overlap; after that,
+\begin{equation}
+\lVert f(s)-f(s+\Delta)\rVert^{2}\approx 2ac^{2},
+\label{eq:saturation}
+\end{equation}
+no matter how different the two states actually are. So large pixel distances say very little about the state, and only small distances can really be trusted. This already suggests that local methods like Isomap and t-SNE should do better than global ones like PCA and classical MDS.
+
+%=====================================================================
+\section{Data}
+
+All videos are $128\times128$ RGB at 60 frames per second, in clips of 60 frames (one second). Each system has 1200 clips, split 960/120/120 into training, validation and test clips using the original split. Table~\ref{tab:systems} lists the systems and Fig.~\ref{fig:frames} shows a few frames.
+
+\textit{Spring--mass.} A block on a spring obeys $\ddot x=-80x$, so $\omega=\sqrt{80}=8.94$\,rad/s and the period is 0.70\,s. The clips are rendered with the dataset's simulator and renderer~\cite{huang2024}; each clip starts at a random point of its oscillation, with amplitudes spread evenly over the phase-plane disk.
+
+\textit{Single pendulum.} The pendulum is a uniform rod of length $L=0.5$\,m, so $\ddot\theta=-(3g/2L)\sin\theta$ and the small-angle frequency is $\omega_0=\sqrt{3g/2L}=5.42$\,rad/s. Its state $(\theta,\omega)$ lives on a cylinder $S^1\times\mathbb{R}$, since the angle wraps around. The cylinder is two-dimensional, but it cannot be flattened into a plane without cutting it, so a faithful picture of it needs three coordinates. In about 31\,\% of the clips the rod goes all the way over the top instead of swinging back. Since the frequency of large swings depends on the amplitude, I also generated a small-angle set (amplitude at most $20^\circ$) with the same renderer, to have a cleaner frequency test.
+
+A third dataset, real footage of a chaotic double pendulum, is left for the final report.
+
+\begin{table}[t]
+\caption{Systems}
+\label{tab:systems}
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+System & State & Dim. & Frequency \\
+\midrule
+Spring--mass & $(x,v)$ & 2 & $\sqrt{80}=8.94$\,rad/s \\
+Single pendulum & $(\theta,\omega)$ & 2 & depends on energy \\
+Small-angle pendulum & $(\theta,\omega)$ & 2 & $\approx\omega_0=5.42$\,rad/s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig2_frames.png}
+\caption{Example frames from one clip of each system, one frame every $1/6$\,s.}
+\label{fig:frames}
+\end{figure}
+
+%=====================================================================
+\section{Method}
+
+\subsection{From frames to data points}
+Each frame is converted to gray and block-averaged down to $32\times32$. A single frame shows where the object is but not how fast it is moving, and both systems are second order, so one frame only gives half of the state. Because of this I use a pair of frames as one data point,
+\begin{equation}
+\mathbf{x}_k=\begin{bmatrix} f_k\\ f_{k+\tau}\end{bmatrix}\in\mathbb{R}^{2048},
+\label{eq:pair}
+\end{equation}
+which is a delay embedding in the sense of Takens~\cite{takens1981}. The gap $\tau$ (in frames) controls how visible the motion is, and Section~\ref{sec:lag} explains why I ended up using $\tau=8$ (0.13\,s). For the embeddings I use $n=4000$ randomly chosen pairs from the training clips, and each pair is labeled with the true state at its midpoint in time, $k+\tau/2$.
+
+\subsection{How many state variables?}
+For PCA, the natural notion of dimension is the number of components needed to explain most of the variance. This is really the dimension of the smallest \emph{flat} subspace that nearly contains the data, so it overcounts when the manifold is curved. For example, an object moving across an image spreads its variance over many components.
+
+A better approach is to count neighbors. Around a point on a $d$-dimensional set, the number of other points within distance $r$ grows like $r^d$: if you double the radius you catch about twice as many points on a curve, four times as many on a surface, and eight times as many in a solid. Measuring this growth rate at small radii, where the manifold looks roughly flat, gives $d$ without needing any coordinates. I use two standard estimators based on this idea. TwoNN~\cite{facco2017} only looks at each point's two nearest neighbors: the ratio $\mu=r_2/r_1$ of their distances has a distribution that depends only on the dimension,
+\begin{equation}
+P(\mu\le m)=1-m^{-d},
+\label{eq:twonn}
+\end{equation}
+so $d$ can be read off as the slope of a line fit. The maximum-likelihood estimator of Levina and Bickel~\cite{levina2005} uses the distances to the $k$ nearest neighbors instead. The choice of $k$ sets the scale at which the dimension is measured, so I plot the estimate against $k$ to see how stable it is. As a sanity check, on test shapes with known dimension (circle, square, sphere, Swiss roll, torus) both estimators are within 0.05 of the right answer.
+
+\subsection{Embeddings}
+\textit{PCA and classical MDS.} PCA takes the singular value decomposition $X_c=USV^\top$ of the centered data and uses the rows of $US$ as coordinates. Classical MDS~\cite{torgerson1952} instead starts from squared distances, double-centers them, $B=-\frac12JD^{(2)}J$ with $J=I-\frac1n\mathbf{1}\mathbf{1}^\top$, and uses the top eigenvectors of $B$. With Euclidean distances $B=X_cX_c^\top$, so the two give the same answer. My implementations agree to $10^{-12}$, so from here on I just report them together as PCA.
+
+\textit{Isomap}~\cite{tenenbaum2000} connects each point to its $k$ nearest neighbors, approximates distances along the manifold by shortest paths through this graph, and then runs classical MDS on these geodesic distances. Since it only trusts short hops, it avoids the saturation problem in~\eqref{eq:saturation}. It works best when the manifold can be unrolled without stretching. The neighbor count $k$ is a trade-off: if it is too small the graph falls apart, and if it is too large the paths start taking shortcuts across folds.
+
+\textit{t-SNE}~\cite{vandermaaten2008} turns distances into neighbor probabilities $p_{ij}$ (Gaussian, with a width for each point set by the perplexity) and looks for a low-dimensional picture whose Student-$t$ similarities $q_{ij}$ minimize $\mathrm{KL}(P\Vert Q)$. It is very good at keeping neighborhoods together, but distances between clusters do not mean much, and there is no formula for placing a new frame into an existing embedding.
+
+\textit{Diffusion maps}~\cite{coifman2006} can be pictured as a random walker that hops between data points and strongly prefers points that look almost the same as its current one. Frames that are close along the manifold can be reached in a few hops, while frames on opposite sides of it take many. The walk is described by a transition matrix
+\begin{equation}
+P_{ij}=\frac{K_{ij}}{\sum_l K_{il}},\qquad K_{ij}=\exp\!\big(-\lVert\mathbf{x}_i-\mathbf{x}_j\rVert^2/\varepsilon\big),
+\label{eq:dm}
+\end{equation}
+where the bandwidth $\varepsilon$ sets what counts as ``nearby'' (in practice $K$ is first divided by an estimate of the local density, so that regions where many frames happen to be sampled do not dominate). The eigenvectors $\psi_1,\psi_2,\dots$ of $P$ are the slowest-changing patterns of this walk. They vary smoothly along the manifold, a bit like the vibration modes of a drum, and each one gives every data point a new coordinate. I set $\varepsilon$ to the median squared distance from each point to its tenth-nearest neighbor, so that it follows the local spacing of the samples. (The usual textbook rule for picking $\varepsilon$ ends up at the saturation scale of~\eqref{eq:saturation} for video, so it did not work well here.)
+
+The main complication is \emph{harmonics}. On a ring, the first two eigenvectors look like $\cos\theta$ and $\sin\theta$, but the next two look like $\cos2\theta$ and $\sin2\theta$. These are new eigenvectors, but they do not add any new information. When one direction of the manifold is much shorter than another, many of these repeats of the long direction can show up before the first eigenvector that describes the short one. I detect them by checking whether each eigenvector can be predicted from the earlier ones using a local linear fit~\cite{dsilva2018}, and only keep the ones that cannot. New frames are placed by averaging the coordinates of their neighbors with the same kernel weights (the Nystr\"om extension), which is needed later for the dynamics.
+
+\subsection{Evaluating an embedding}
+For each embedding I predict each true state variable from the coordinates with 5-fold cross-validation, once using linear regression and once using $k$-nearest-neighbor regression, and report $R^2$. A high nearest-neighbor $R^2$ means the variable can be read off the embedding at all; a high linear $R^2$ means it is actually a straight-line function of the coordinates, which matters for the linear dynamical model later on. Angles are used as $(\sin\theta,\cos\theta)$. I also report trustworthiness~\cite{venna2001}, which checks whether neighbors in the embedding are also neighbors in pixel space.
+
+\subsection{Learning the dynamics}
+To look at the motion I embed whole clips, which gives one trajectory $y_0,\dots,y_{51}$ per clip, with $\Delta t=1/60$\,s between points. Dynamic mode decomposition (DMD)~\cite{schmid2010,tu2014} is basically linear regression from each point of a trajectory to the next one: it finds the matrix $A$ (and offset $b$) that best satisfies
+\begin{equation}
+y_{k+1}\approx Ay_k+b
+\label{eq:dmd}
+\end{equation}
+over all consecutive pairs in the 960 training clips. A linear rule like this can only produce a few kinds of motion. The trajectory is a sum of simple patterns, one for each eigenvalue $\lambda$ of $A$, where each pattern rotates by the angle $\arg\lambda$ and gets scaled by $|\lambda|$ at every step. These two numbers give each pattern's angular frequency and growth rate,
+\begin{equation}
+\omega=\frac{\arg\lambda}{\Delta t},\qquad \sigma=\frac{\ln|\lambda|}{\Delta t},
+\label{eq:freq}
+\end{equation}
+so a frictionless oscillator should show up as a pair of eigenvalues on the unit circle at angles $\pm\omega\Delta t$, which I can compare directly with the physics. A linear model can only describe nonlinear motion if the coordinates are chosen well (Koopman theory~\cite{koopman1931}); if they are curved functions of the state, extra patterns appear at multiples $2\omega,3\omega,\dots$ of the true frequency.
+
+When the current coordinates are not enough to predict the next step, the model can be given a bit of history by stacking $q$ consecutive points, $[y_k;\dots;y_{k+q-1}]$, before fitting (time delays, or ``Hankel'' DMD~\cite{arbabi2017}). Stacking also adds dimensions that are mostly noise, so I only keep the patterns whose singular values are clearly above the noise level, using the Gavish--Donoho threshold~\cite{gavish2014}. The number of delays $q$ is chosen on the validation clips, and forecasts are scored on the 120 held-out test clips.
+
+%=====================================================================
+\section{Results so far}
+
+\subsection{The frame gap and what PCA can see}\label{sec:lag}
+Table~\ref{tab:lag} shows how well velocity can be predicted from the first three principal components for three different gaps $\tau$. Position is recovered at every gap (nearest-neighbor $R^2\ge0.99$), but velocity only shows up at $\tau=8$, and for the pendulum only in a nonlinear way. Fig.~\ref{fig:pca} shows what is going on: at $\tau=1$ the pendulum's first two components form a thin ring that is colored smoothly by angle, while the velocity is scattered randomly along it.
+
+\begin{table}[t]
+\caption{Velocity $R^2$ from the top three principal components (linear / nearest-neighbor)}
+\label{tab:lag}
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & $\tau=1$ & $\tau=4$ & $\tau=8$ \\
+\midrule
+Spring, $v$ & 0.00 / $-$0.07 & 0.29 / 0.95 & 0.80 / 1.00 \\
+Pendulum, $\omega$ & 0.00 / $-$0.07 & 0.00 / $-$0.02 & 0.02 / 0.88 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig3_pca_lag.png}
+\caption{First two principal components of the pendulum frame pairs, colored by the true angle (left) and angular velocity (right). With consecutive frames ($\tau=1$) PCA finds a ring that only encodes the angle. With $\tau=8$ the ring gets thicker: its radius tracks the speed $|\omega|$, but the sign of $\omega$ only appears in the third component.}
+\label{fig:pca}
+\end{figure}
+
+The reason turns out to be a symmetry. Playing a clip backwards gives another valid clip with the velocity reversed, so the pairs $(f_k,f_{k+\tau})$ and $(f_{k+\tau},f_k)$ are about equally common, and the covariance of the pairs has the block form
+\begin{equation}
+\operatorname{Cov}\begin{bmatrix} f_k\\ f_{k+\tau}\end{bmatrix}=\begin{bmatrix} C & D\\ D & C\end{bmatrix},\quad D=D^\top .
+\label{eq:block}
+\end{equation}
+Its eigenvectors are therefore of the form $[u;u]$ or $[u;-u]$, meaning every principal component either adds the two frames or subtracts them. A ``sum'' component does not change when the two frames are swapped, and swapping them reverses the velocity, so a sum component can see the speed but never the direction. The ``difference'' components carry the direction, but their variance shrinks like $\tau^2$, so PCA puts them last. I checked this directly: at $\tau=1$ all twelve leading components for the pendulum are pure sums, and at $\tau=8$ the first difference component moves up to third place (second place for the spring). This is why I use $\tau=8$ for the rest of the project.
+
+For the pendulum, the velocity is also never a linear function of the principal components ($R^2\le0.05$ for any gap and up to ten components). I think the reason is the following. A linear readout of a frame is a periodic function $b(\theta)$ of the angle, and over a short gap it changes by about $b'(\theta)\,\omega\tau\Delta t$. Since $b$ is periodic, $\oint b'(\theta)\,d\theta=0$, so $b'$ has to be positive at some angles and negative at others, which means no single linear readout can tell the direction of turning everywhere. The spring does not have this problem because its block moves along a line.
+
+\subsection{Intrinsic dimension}
+Fig.~\ref{fig:dim}(a) shows how much PCA overcounts: reaching 90\,\% of the variance takes 15 components for the spring and 38 for the pendulum, even though both have two state variables. The neighbor-counting estimators are much closer. For the pendulum at $\tau=8$, TwoNN gives 2.13, and the maximum-likelihood estimator gives 2.3 with 5 neighbors and 2.6 with 20; applied directly to the true states, the same estimators give 1.98 and 1.99. For the spring the frame pairs give 2.15 and 2.21, compared with 2.04 and 1.96 for the true states. As Fig.~\ref{fig:dim}(b) shows, the estimates are closest to 2 when only a few neighbors are used and go up as $k$ grows. Over larger regions the curvature of the manifold, and the saturation of pixel distances, start to look like extra dimensions.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig4_dimension.png}
+\caption{(a) Cumulative variance explained by PCA ($\tau=8$); dots mark 90\,\%. (b) Neighbor-counting (maximum-likelihood) dimension estimate against the number of neighbors $k$, for the frame pairs (solid) and for the true states (dotted). Both systems have two state variables.}
+\label{fig:dim}
+\end{figure}
+
+\subsection{Comparing the embeddings}
+Table~\ref{tab:methods} and Fig.~\ref{fig:methods} compare the methods at $\tau=8$ on the same 4000 points. All four recover position almost perfectly, so the differences are mostly in how they handle velocity.
+
+\begin{table}[t]
+\caption{Embeddings at $\tau=8$: velocity $R^2$ (linear / nearest-neighbor) and trustworthiness $T$ (pendulum)}
+\label{tab:methods}
+\centering
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Method & Spring $v$ (2-D) & Pendulum $\omega$ (3-D) & $T$ & New frames \\
+\midrule
+PCA / MDS & 0.79 / 0.86 & 0.02 / 0.88 & 0.986 & yes \\
+Isomap ($k=5$) & 0.98 / 1.00 & 0.99 / 0.99 & 0.9995 & yes \\
+t-SNE (2-D) & 0.99 / 1.00 & 0.19 / 0.99 & 0.9998 & no \\
+Diffusion map & 0.80 / 1.00 & 0.02 / 0.94 & 0.991 & yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig5_comparison.png}
+\caption{The four embeddings at $\tau=8$, colored by the true velocity (blue negative, red positive). Top: spring, first two coordinates. Bottom: pendulum, three coordinates (two for t-SNE). Isomap draws the pendulum's state space as a round cylinder with velocity along its axis; PCA and the diffusion map fold it, and t-SNE tears it into strips.}
+\label{fig:methods}
+\end{figure*}
+
+\textit{PCA and MDS} do keep the velocity, but in a curved form: for the pendulum it can be read off with nearest neighbors ($R^2=0.88$) but not linearly.
+
+\textit{Isomap} gives the most faithful coordinates for both systems. In two dimensions it folds the pendulum's cylinder into a ring and loses the velocity, which is what one would expect for a cylinder. In three dimensions, though, it recovers the cylinder itself, with the angle going around it and the velocity along its axis as a straight-line coordinate ($R^2=0.99$). As far as I can tell this works because a cylinder, unlike a sphere, can be unrolled without stretching, so laying out geodesic distances gives back its true shape. The residual variance (Fig.~\ref{fig:isotsne}a) has an elbow at two dimensions for the spring and three for the pendulum. The results barely change for any neighbor count between 5 and 40; below about 5 the graph falls apart, and from around $k=40$ shortcuts start connecting distant states of the pendulum. Isomap can also place held-out clips with its out-of-sample transform, and these come out as accurate as the training points.
+
+\textit{t-SNE} preserves neighbors the best (trustworthiness 0.9998) and keeps all of the information in just two dimensions, by tearing the cylinder into strips. Its problems are the usual ones: the layout changes quite a bit with the perplexity (Fig.~\ref{fig:isotsne}b) and with the random start, and it cannot embed new frames, so I could not use it for the dynamics. One thing I did not expect is that for the spring, its distances actually track the true state distances slightly better than Isomap's do (rank correlation 0.96 against 0.94), so the usual warning that t-SNE distances are meaningless did not really apply to this simple disk.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig6_isomap_tsne.png}
+\caption{(a) Isomap residual variance against embedding dimension for two neighbor counts; the elbow is at 2 for the spring (a disk) and 3 for the pendulum (a cylinder). (b) t-SNE of the pendulum at perplexity 10, 30 and 100, colored by angular velocity. Velocity is preserved locally in every case, but the global layout changes.}
+\label{fig:isotsne}
+\end{figure*}
+
+\textit{Diffusion maps} only recover the velocity after skipping harmonics. Fig.~\ref{fig:harmonics} shows the most extreme case, the pendulum at $\tau=1$: after the circle $(\psi_1,\psi_2)$ there are 24 eigenvectors that are just $\cos m\theta$ and $\sin m\theta$ for $m=2,\dots,13$, with eigenvalue ratios that follow the $m^2$ law of a circle, and velocity only appears in $\psi_{27}$ and $\psi_{28}$. At $\tau=8$ the harmonic test picks $\psi_1,\psi_2,\psi_5$, which give a velocity $R^2$ of 0.94, while just taking the first three eigenvectors gives 0.08. For the spring, velocity is in $\psi_{12}$, $\psi_3$ and $\psi_2$ at $\tau=1,4,8$, which fits with how compressed the velocity direction is at each gap. Like PCA, though, the velocity coordinate is curved (linear $R^2$ of 0.80 for the spring and 0.02 for the pendulum).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig7_harmonics.png}
+\caption{Diffusion-map harmonics for the pendulum at $\tau=1$. (a) The harmonic test score $r_k$ is near 1 for new directions and near 0 for eigenvectors that repeat earlier ones; only $\psi_1,\psi_2$ (the angle) and $\psi_{27}$ stand out. (b) The eigenvalue ratios of $\psi_1$--$\psi_{26}$ follow the $m^2$ law of the vibration modes of a circle.}
+\label{fig:harmonics}
+\end{figure}
+
+\subsection{Learning the dynamics}
+Since DMD fits a linear model, I ran it on the Isomap and diffusion-map coordinates, with PCA as a baseline. t-SNE is left out because it cannot embed new clips. Table~\ref{tab:dmd} lists the frequency errors.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig10_forecast_frames.png}
+\caption{A DMD forecast shown as video for a held-out spring clip. Top: true frames. Bottom: for each forecast step $h$, the training frame whose Isomap coordinates are closest to the predicted point. The model is only given the first frame pair.}
+\label{fig:forecast}
+\end{figure*}
+
+\begin{table}[t]
+\caption{DMD frequency error (\%): spring against $\sqrt{80}$, small-angle pendulum against the amplitude-weighted exact value 5.397\,rad/s}
+\label{tab:dmd}
+\centering
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Spring} & \multicolumn{2}{c}{Small-angle pendulum} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+Coordinates & plain & $q=10$ & $q=20$ & plain & $q=20$ \\
+\midrule
+PCA (2) & $-$14.1 & $+$0.01 & $-$0.01 & --- & $+$0.09 \\
+PCA (10) & $-$2.4 & 0.00 & 0.00 & $-$0.74 & $+$0.02 \\
+Isomap (2) & $-$0.34 & $-$0.04 & $-$0.28 & $+$0.23 & $-$0.01 \\
+Diffusion map (2) & $-$4.0 & $-$1.31 & $+$0.09 & $+$1.14 & $+$0.04 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textit{Spring.} Plain DMD on two coordinates is only accurate on Isomap ($-0.34$\,\%), whose coordinates are close to linear in $(x,v)$. The curved PCA and diffusion-map coordinates give biased models that are also artificially damped. With $q=20$ delays, every embedding is within 0.3\,\%. In physical terms, the Isomap frequency with $q=10$ delays gives $k/m=\omega^2=79.9$, against the true value of 80. The extra frequencies match what Koopman theory predicts: the diffusion map adds $2\omega$, two-component PCA only adds odd multiples ($3\omega,5\omega$), and ten-component PCA gives a whole ladder of integer multiples. Forecasts with plain DMD on Isomap stay within 25\,\% of the spread of the data for the entire clip (51 frames, which is more than one period). Fig.~\ref{fig:forecast} turns one of these forecasts back into video by showing, for each predicted point, the nearest training frame.
+
+\textit{Small-angle pendulum.} A pendulum swinging with amplitude $A$ has period $T(A)=4K(\sin\frac A2)/\omega_0$, where $K$ is the complete elliptic integral of the first kind, so swings of up to $20^\circ$ are up to 0.8\,\% slower than $\omega_0$ would predict. Since a pooled least-squares fit weights each clip roughly by $A^2$, the frequency DMD should find is the $A^2$-weighted average, 5.397\,rad/s. With delays, all four coordinate sets come within 0.1\,\% of this value. When I fit separate models to four amplitude bins (Fig.~\ref{fig:amp}), the frequency goes down with amplitude as predicted. This is only about a 0.6\,\% effect, so I was somewhat surprised that it could be measured from the video at all. Since $T(A)\approx T_0(1+A^2/16)$ for small swings, I can also extrapolate the four Isomap bin frequencies linearly in $A^2$ back to $A=0$. This gives $\omega_0=5.426$\,rad/s (true 5.425), and with the known rod length, $g=2L\omega_0^2/3=9.81$\,m/s$^2$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig8_small_amplitude.png}
+\caption{Small-angle pendulum: DMD frequency (Hankel DMD, 95\,\% bootstrap intervals) for clips grouped into four amplitude bins, against the exact frequency $2\pi/T(A)$. All three embeddings follow the slight decrease of frequency with amplitude.}
+\label{fig:amp}
+\end{figure}
+
+\textit{Full pendulum.} With large swings and full rotations, the frequency depends strongly on energy, going from about 2.9\,rad/s near the top to 10.8\,rad/s for fast rotations. Because of this, a single linear model fitted to all clips cannot have one frequency, and it forecasts poorly: with Isomap coordinates and 15 delays, the angle error passes a quarter of its spread after 13 frames (0.22\,s), and plain DMD only lasts 5 frames, about the same as just repeating the last frame. If I instead fit separate DMD models to clips grouped by energy (Fig.~\ref{fig:energy}), the Isomap-based models follow the exact frequency curve to within about 5\,\% in six of the seven groups. The exception is the group just above the transition from swinging to spinning, where the clips' own frequencies vary a lot. The diffusion-map models pick the second harmonic as their strongest mode for fast rotations. Choosing the energy group from the embedding of a clip's first frames (97\,\% correct for Isomap) and then forecasting with that group's model helps: averaged over all test clips, the angle error stays below half of its spread for the whole 32-frame forecast window, compared with 19 frames for the pooled model. For spinning clips alone the improvement is small (20 frames against 18).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig9_energy.png}
+\caption{Full pendulum: exact angular frequency against energy (gray points: training clips; black: exact curve and group means) and the dominant frequency of DMD models fitted per energy group. Isomap-based DMD follows the curve on both sides of the separatrix, while the diffusion-map models sometimes lock onto the second harmonic (dashed).}
+\label{fig:energy}
+\end{figure}
+
+%=====================================================================
+\section{Discussion and next steps}
+
+So far the classical methods recover the hidden state of both simulated systems, as long as the data are set up with the physics in mind. A single frame cannot show velocity, and even a pair of consecutive frames hides it from PCA, because the components that carry the motion have the least variance; with a gap of eight frames it becomes visible. Among the methods from class, Isomap worked best. Its coordinates are not just informative but close to linear in the true state, including for the pendulum's cylinder, and that is what lets a linear dynamical model work on top of them. PCA and classical MDS keep the information, but in a curved form. t-SNE keeps neighborhoods very well but cannot place new frames. Diffusion maps get to the same information but need an extra step to throw away harmonic eigenvectors, and there can be a lot of them when one direction of the manifold is much shorter than another.
+
+For the dynamics, DMD recovers frequencies to within a fraction of a percent when the motion is close to linear. On the full pendulum a single linear model is not enough, since the frequency depends on energy, but separate models for different energy ranges do much better. There are two caveats for the forecasts. For horizons up to eight frames, the first frame of the target pair has already been seen as the second frame of an earlier pair, so those are not completely fair forecasts. Also, for most embeddings the best number of delays on the validation clips was the largest one I tried (20), so longer delays might still help.
+
+For the final report I plan to run the same pipeline on the real double-pendulum footage, which has four state variables and chaotic motion, and to check how the results depend on the number of samples, the kernel bandwidth and pixel noise.
+
+%=====================================================================
+\begin{thebibliography}{00}
+\bibitem{huang2024} K. Huang, D. H. Cho, and B. Chen, ``Automated discovery of operable dynamics from videos,'' arXiv:2410.11894, 2024.
+\bibitem{takens1981} F. Takens, ``Detecting strange attractors in turbulence,'' in \textit{Dynamical Systems and Turbulence}, Lecture Notes in Mathematics, vol. 898. Berlin: Springer, 1981, pp. 366--381.
+\bibitem{facco2017} E. Facco, M. d'Errico, A. Rodriguez, and A. Laio, ``Estimating the intrinsic dimension of datasets by a minimal neighborhood information,'' \textit{Sci. Rep.}, vol. 7, art. 12140, 2017.
+\bibitem{levina2005} E. Levina and P. J. Bickel, ``Maximum likelihood estimation of intrinsic dimension,'' in \textit{Adv. Neural Inf. Process. Syst. 17}, 2005.
+\bibitem{torgerson1952} W. S. Torgerson, ``Multidimensional scaling: I. Theory and method,'' \textit{Psychometrika}, vol. 17, no. 4, pp. 401--419, 1952.
+\bibitem{tenenbaum2000} J. B. Tenenbaum, V. de Silva, and J. C. Langford, ``A global geometric framework for nonlinear dimensionality reduction,'' \textit{Science}, vol. 290, no. 5500, pp. 2319--2323, 2000.
+\bibitem{vandermaaten2008} L. van der Maaten and G. Hinton, ``Visualizing data using t-SNE,'' \textit{J. Mach. Learn. Res.}, vol. 9, pp. 2579--2605, 2008.
+\bibitem{coifman2006} R. R. Coifman and S. Lafon, ``Diffusion maps,'' \textit{Appl. Comput. Harmon. Anal.}, vol. 21, no. 1, pp. 5--30, 2006.
+\bibitem{dsilva2018} C. J. Dsilva, R. Talmon, R. R. Coifman, and I. G. Kevrekidis, ``Parsimonious representation of nonlinear dynamical systems through manifold learning: A chemotaxis case study,'' \textit{Appl. Comput. Harmon. Anal.}, vol. 44, no. 3, pp. 759--773, 2018.
+\bibitem{venna2001} J. Venna and S. Kaski, ``Neighborhood preservation in nonlinear projection methods: An experimental study,'' in \textit{Proc. Int. Conf. Artificial Neural Networks (ICANN)}, 2001.
+\bibitem{schmid2010} P. J. Schmid, ``Dynamic mode decomposition of numerical and experimental data,'' \textit{J. Fluid Mech.}, vol. 656, pp. 5--28, 2010.
+\bibitem{tu2014} J. H. Tu, C. W. Rowley, D. M. Luchtenburg, S. L. Brunton, and J. N. Kutz, ``On dynamic mode decomposition: Theory and applications,'' \textit{J. Comput. Dyn.}, vol. 1, no. 2, pp. 391--421, 2014.
+\bibitem{koopman1931} B. O. Koopman, ``Hamiltonian systems and transformation in Hilbert space,'' \textit{Proc. Natl. Acad. Sci. USA}, vol. 17, no. 5, pp. 315--318, 1931.
+\bibitem{arbabi2017} H. Arbabi and I. Mezi\'c, ``Ergodic theory, dynamic mode decomposition, and computation of spectral properties of the Koopman operator,'' \textit{SIAM J. Appl. Dyn. Syst.}, vol. 16, no. 4, pp. 2096--2126, 2017.
+\bibitem{gavish2014} M. Gavish and D. L. Donoho, ``The optimal hard threshold for singular values is $4/\sqrt{3}$,'' \textit{IEEE Trans. Inf. Theory}, vol. 60, no. 8, pp. 5040--5053, 2014.
+\end{thebibliography}
+
+\end{document}
