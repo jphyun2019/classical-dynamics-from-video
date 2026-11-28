@@ -1,0 +1,2519 @@
+{
+ "r2_knn": {
+  "4": {
+   "PCA-20": {
+    "theta1": 0.9481,
+    "theta2": 0.7793,
+    "rel_angle": 0.7738,
+    "omega1": 0.7538,
+    "omega2": 0.467
+   },
+   "Isomap-k5-8": {
+    "theta1": 0.9135,
+    "theta2": 0.7767,
+    "rel_angle": 0.7568,
+    "omega1": 0.4572,
+    "omega2": 0.4106
+   },
+   "DM-8": {
+    "theta1": 0.9229,
+    "theta2": 0.6848,
+    "rel_angle": 0.6838,
+    "omega1": 0.5969,
+    "omega2": 0.2884
+   },
+   "t-SNE-2": {
+    "theta1": 0.9161,
+    "theta2": 0.8114,
+    "rel_angle": 0.7838,
+    "omega1": 0.502,
+    "omega2": 0.4502
+   }
+  },
+  "8": {
+   "PCA-20": {
+    "theta1": 0.8917,
+    "theta2": 0.4374,
+    "rel_angle": 0.3533,
+    "omega1": 0.8079,
+    "omega2": 0.2409
+   },
+   "Isomap-k5-8": {
+    "theta1": 0.8133,
+    "theta2": 0.4017,
+    "rel_angle": 0.3041,
+    "omega1": 0.6705,
+    "omega2": 0.2156
+   },
+   "DM-8": {
+    "theta1": 0.8843,
+    "theta2": 0.3409,
+    "rel_angle": 0.2598,
+    "omega1": 0.7838,
+    "omega2": 0.1272
+   },
+   "t-SNE-2": {
+    "theta1": 0.8407,
+    "theta2": 0.3995,
+    "rel_angle": 0.295,
+    "omega1": 0.722,
+    "omega2": 0.1903
+   }
+  }
+ },
+ "r2_knn_by_recording": {
+  "4": {
+   "PCA-20": {
+    "theta1": 0.9447,
+    "theta2": 0.7712,
+    "rel_angle": 0.7665,
+    "omega1": 0.7484,
+    "omega2": 0.45
+   },
+   "Isomap-k5-8": {
+    "theta1": 0.9101,
+    "theta2": 0.7713,
+    "rel_angle": 0.7495,
+    "omega1": 0.4431,
+    "omega2": 0.3889
+   },
+   "DM-8": {
+    "theta1": 0.9206,
+    "theta2": 0.6733,
+    "rel_angle": 0.6696,
+    "omega1": 0.5856,
+    "omega2": 0.2647
+   },
+   "t-SNE-2": {
+    "theta1": 0.9112,
+    "theta2": 0.7995,
+    "rel_angle": 0.7721,
+    "omega1": 0.4895,
+    "omega2": 0.4254
+   }
+  },
+  "8": {
+   "PCA-20": {
+    "theta1": 0.8877,
+    "theta2": 0.4243,
+    "rel_angle": 0.3343,
+    "omega1": 0.8024,
+    "omega2": 0.1996
+   },
+   "Isomap-k5-8": {
+    "theta1": 0.8048,
+    "theta2": 0.377,
+    "rel_angle": 0.2745,
+    "omega1": 0.6657,
+    "omega2": 0.1909
+   },
+   "DM-8": {
+    "theta1": 0.8778,
+    "theta2": 0.31,
+    "rel_angle": 0.2228,
+    "omega1": 0.7744,
+    "omega2": 0.07199
+   },
+   "t-SNE-2": {
+    "theta1": 0.8365,
+    "theta2": 0.3751,
+    "rel_angle": 0.263,
+    "omega1": 0.7217,
+    "omega2": 0.1562
+   }
+  }
+ },
+ "grouped_cv_gap": {
+  "4": {
+   "definition": "kNN R^2 (shuffled 5-fold CV) minus kNN R^2 (5-fold CV grouped by recording)",
+   "max_n4000": 0.0281,
+   "argmax_n4000": [
+    "DM-4",
+    "rel_angle"
+   ],
+   "max_by_n_sampling_density": {
+    "PCA-20": {
+     "2000": 0.02036,
+     "4000": 0.017,
+     "8000": 0.0254,
+     "16000": 0.02165
+    },
+    "Isomap-k5-8": {
+     "2000": 0.01427,
+     "4000": 0.02179,
+     "8000": 0.01328
+    }
+   },
+   "text": "tau = 4: grouped CV is lower by at most 0.028 (DM-4, rel_angle) at n = 4000; in the sampling-density runs the largest per-variable gap is PCA-20 0.020/0.017/0.025/0.022 (n = 2000/4000/8000/16000), Isomap-k5-8 0.014/0.022/0.013 (n = 2000/4000/8000)"
+  },
+  "8": {
+   "definition": "kNN R^2 (shuffled 5-fold CV) minus kNN R^2 (5-fold CV grouped by recording)",
+   "max_n4000": 0.0557,
+   "argmax_n4000": [
+    "PCA-3",
+    "rel_angle"
+   ],
+   "max_by_n_sampling_density": {
+    "PCA-20": {
+     "2000": 0.03765,
+     "4000": 0.04131,
+     "8000": 0.03217,
+     "16000": 0.05212
+    },
+    "Isomap-k5-8": {
+     "2000": 0.02231,
+     "4000": 0.02966,
+     "8000": 0.03065
+    }
+   },
+   "text": "tau = 8: grouped CV is lower by at most 0.056 (PCA-3, rel_angle) at n = 4000; in the sampling-density runs the largest per-variable gap is PCA-20 0.038/0.041/0.032/0.052 (n = 2000/4000/8000/16000), Isomap-k5-8 0.022/0.030/0.031 (n = 2000/4000/8000)"
+  }
+ },
+ "dimension": {
+  "4": {
+   "frame_pairs_all_neighbors": {
+    "4000": {
+     "TwoNN": 5.106,
+     "MLE_k10": 6.23,
+     "MLE_k20": 7.06,
+     "MLE_k80": 8.91
+    },
+    "8000": {
+     "TwoNN": 4.798,
+     "MLE_k10": 5.676,
+     "MLE_k20": 6.291,
+     "MLE_k80": 8.074
+    },
+    "16000": {
+     "TwoNN": 4.701,
+     "MLE_k10": 5.192,
+     "MLE_k20": 5.649,
+     "MLE_k80": 7.08
+    }
+   },
+   "frame_pairs_other_recordings": {
+    "4000": {
+     "TwoNN": 5.523,
+     "MLE_k10": 6.658,
+     "MLE_k20": 7.506,
+     "MLE_k80": 9.249
+    },
+    "8000": {
+     "TwoNN": 5.344,
+     "MLE_k10": 6.157,
+     "MLE_k20": 6.765,
+     "MLE_k80": 8.495
+    },
+    "16000": {
+     "TwoNN": 5.263,
+     "MLE_k10": 5.675,
+     "MLE_k20": 6.124,
+     "MLE_k80": 7.549
+    }
+   },
+   "reference_states_all_neighbors": {
+    "4000": {
+     "TwoNN": 3.832,
+     "MLE_k10": 3.83,
+     "MLE_k20": 3.822,
+     "MLE_k80": 3.725
+    },
+    "8000": {
+     "TwoNN": 3.835,
+     "MLE_k10": 3.834,
+     "MLE_k20": 3.811,
+     "MLE_k80": 3.765
+    },
+    "16000": {
+     "TwoNN": 3.823,
+     "MLE_k10": 3.786,
+     "MLE_k20": 3.799,
+     "MLE_k80": 3.783
+    }
+   },
+   "reference_states_other_recordings": {
+    "4000": {
+     "TwoNN": 3.992,
+     "MLE_k10": 3.988,
+     "MLE_k20": 3.944,
+     "MLE_k80": 3.804
+    },
+    "8000": {
+     "TwoNN": 3.987,
+     "MLE_k10": 3.998,
+     "MLE_k20": 3.954,
+     "MLE_k80": 3.865
+    },
+    "16000": {
+     "TwoNN": 4.05,
+     "MLE_k10": 4.002,
+     "MLE_k20": 3.98,
+     "MLE_k80": 3.908
+    }
+   },
+   "ranges": {
+    "estimators": "TwoNN (Facco et al.); Levina-Bickel MLE (MacKay-Ghahramani average) at k = 5, 10, 20, 40, 80",
+    "frame_pairs_all_neighbors": {
+     "TwoNN": [
+      4.7,
+      5.11
+     ],
+     "MLE_k10": [
+      5.19,
+      6.23
+     ],
+     "MLE_any_k": [
+      4.87,
+      8.91
+     ],
+     "twonn_by_n": [
+      5.106,
+      4.798,
+      4.701
+     ],
+     "mle_k10_by_n": [
+      6.23,
+      5.676,
+      5.192
+     ],
+     "falls_with_n": true
+    },
+    "frame_pairs_other_recordings": {
+     "TwoNN": [
+      5.26,
+      5.52
+     ],
+     "MLE_k10": [
+      5.67,
+      6.66
+     ],
+     "MLE_any_k": [
+      5.41,
+      9.25
+     ],
+     "twonn_by_n": [
+      5.523,
+      5.344,
+      5.263
+     ],
+     "mle_k10_by_n": [
+      6.658,
+      6.157,
+      5.675
+     ],
+     "falls_with_n": true
+    },
+    "reference_states_all_neighbors": {
+     "TwoNN": [
+      3.82,
+      3.83
+     ],
+     "MLE_any_k": [
+      3.73,
+      3.85
+     ],
+     "twonn_by_n": [
+      3.832,
+      3.835,
+      3.823
+     ],
+     "mle_k10_by_n": [
+      3.83,
+      3.834,
+      3.786
+     ],
+     "falls_with_n": false
+    },
+    "reference_states_other_recordings": {
+     "TwoNN": [
+      3.99,
+      4.05
+     ],
+     "MLE_any_k": [
+      3.8,
+      4.03
+     ],
+     "twonn_by_n": [
+      3.992,
+      3.987,
+      4.05
+     ],
+     "mle_k10_by_n": [
+      3.988,
+      3.998,
+      4.002
+     ],
+     "falls_with_n": false
+    },
+    "text": "frame-pair estimates fall with n but stay above 4 at n <= 16000 (and rise with k: curvature); the reference states sit at 3.7-4.1 and do not fall with n"
+   }
+  },
+  "8": {
+   "frame_pairs_all_neighbors": {
+    "4000": {
+     "TwoNN": 5.754,
+     "MLE_k10": 7.394,
+     "MLE_k20": 8.45,
+     "MLE_k80": 10.75
+    },
+    "8000": {
+     "TwoNN": 5.434,
+     "MLE_k10": 6.611,
+     "MLE_k20": 7.464,
+     "MLE_k80": 9.601
+    },
+    "16000": {
+     "TwoNN": 5.113,
+     "MLE_k10": 6.004,
+     "MLE_k20": 6.601,
+     "MLE_k80": 8.523
+    }
+   },
+   "frame_pairs_other_recordings": {
+    "4000": {
+     "TwoNN": 6.539,
+     "MLE_k10": 7.998,
+     "MLE_k20": 9.05,
+     "MLE_k80": 11.16
+    },
+    "8000": {
+     "TwoNN": 6.19,
+     "MLE_k10": 7.292,
+     "MLE_k20": 8.11,
+     "MLE_k80": 10.12
+    },
+    "16000": {
+     "TwoNN": 5.746,
+     "MLE_k10": 6.662,
+     "MLE_k20": 7.244,
+     "MLE_k80": 9.128
+    }
+   },
+   "reference_states_all_neighbors": {
+    "4000": {
+     "TwoNN": 3.772,
+     "MLE_k10": 3.77,
+     "MLE_k20": 3.788,
+     "MLE_k80": 3.718
+    },
+    "8000": {
+     "TwoNN": 3.833,
+     "MLE_k10": 3.773,
+     "MLE_k20": 3.799,
+     "MLE_k80": 3.746
+    },
+    "16000": {
+     "TwoNN": 3.858,
+     "MLE_k10": 3.79,
+     "MLE_k20": 3.797,
+     "MLE_k80": 3.781
+    }
+   },
+   "reference_states_other_recordings": {
+    "4000": {
+     "TwoNN": 3.894,
+     "MLE_k10": 3.922,
+     "MLE_k20": 3.908,
+     "MLE_k80": 3.8
+    },
+    "8000": {
+     "TwoNN": 4.007,
+     "MLE_k10": 3.942,
+     "MLE_k20": 3.937,
+     "MLE_k80": 3.849
+    },
+    "16000": {
+     "TwoNN": 4.113,
+     "MLE_k10": 3.99,
+     "MLE_k20": 3.971,
+     "MLE_k80": 3.904
+    }
+   },
+   "ranges": {
+    "estimators": "TwoNN (Facco et al.); Levina-Bickel MLE (MacKay-Ghahramani average) at k = 5, 10, 20, 40, 80",
+    "frame_pairs_all_neighbors": {
+     "TwoNN": [
+      5.11,
+      5.75
+     ],
+     "MLE_k10": [
+      6.0,
+      7.39
+     ],
+     "MLE_any_k": [
+      5.49,
+      10.75
+     ],
+     "twonn_by_n": [
+      5.754,
+      5.434,
+      5.113
+     ],
+     "mle_k10_by_n": [
+      7.394,
+      6.611,
+      6.004
+     ],
+     "falls_with_n": true
+    },
+    "frame_pairs_other_recordings": {
+     "TwoNN": [
+      5.75,
+      6.54
+     ],
+     "MLE_k10": [
+      6.66,
+      8.0
+     ],
+     "MLE_any_k": [
+      6.15,
+      11.16
+     ],
+     "twonn_by_n": [
+      6.539,
+      6.19,
+      5.746
+     ],
+     "mle_k10_by_n": [
+      7.998,
+      7.292,
+      6.662
+     ],
+     "falls_with_n": true
+    },
+    "reference_states_all_neighbors": {
+     "TwoNN": [
+      3.77,
+      3.86
+     ],
+     "MLE_any_k": [
+      3.72,
+      3.8
+     ],
+     "twonn_by_n": [
+      3.772,
+      3.833,
+      3.858
+     ],
+     "mle_k10_by_n": [
+      3.77,
+      3.773,
+      3.79
+     ],
+     "falls_with_n": false
+    },
+    "reference_states_other_recordings": {
+     "TwoNN": [
+      3.89,
+      4.11
+     ],
+     "MLE_any_k": [
+      3.8,
+      4.02
+     ],
+     "twonn_by_n": [
+      3.894,
+      4.007,
+      4.113
+     ],
+     "mle_k10_by_n": [
+      3.922,
+      3.942,
+      3.99
+     ],
+     "falls_with_n": false
+    },
+    "text": "frame-pair estimates fall with n but stay above 4 at n <= 16000 (and rise with k: curvature); the reference states sit at 3.7-4.1 and do not fall with n"
+   }
+  }
+ },
+ "dynamics_embeddings": {
+  "4": {
+   "embeddings": [
+    "PCA-15",
+    "Isomap-k5-8",
+    "DM-8"
+   ],
+   "pick": {
+    "PCA-15": "hankel_q90",
+    "Isomap-k5-8": "hankel_q90",
+    "DM-8": "hankel_q90"
+   },
+   "pick_is_largest_q_tried": {
+    "PCA-15": true,
+    "Isomap-k5-8": true,
+    "DM-8": true
+   },
+   "grid": [
+    "plain",
+    "hankel_q2",
+    "hankel_q4",
+    "hankel_q8",
+    "hankel_q15",
+    "hankel_q30",
+    "hankel_q45",
+    "hankel_q60",
+    "hankel_q90"
+   ]
+  },
+  "8": {
+   "embeddings": [
+    "PCA-20",
+    "Isomap-k10-8",
+    "DM-8"
+   ],
+   "pick": {
+    "PCA-20": "hankel_q90",
+    "Isomap-k10-8": "hankel_q90",
+    "DM-8": "hankel_q90"
+   },
+   "pick_is_largest_q_tried": {
+    "PCA-20": true,
+    "Isomap-k10-8": true,
+    "DM-8": true
+   },
+   "grid": [
+    "plain",
+    "hankel_q2",
+    "hankel_q4",
+    "hankel_q8",
+    "hankel_q15",
+    "hankel_q30",
+    "hankel_q45",
+    "hankel_q60",
+    "hankel_q90"
+   ]
+  }
+ },
+ "headline_horizons": {
+  "4": {
+   "PCA-15": {
+    "pick_key": "hankel_q90",
+    "pick_is_largest_q_tried": true,
+    "threshold": 0.5,
+    "dmd_pick": {
+     "emb_nrmse": {
+      "frames": 8,
+      "seconds": 0.1333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta1_norm": {
+      "frames": 13,
+      "seconds": 0.2167,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": 5,
+      "seconds": 0.08333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega1_norm": {
+      "frames": 3,
+      "seconds": 0.05,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega2_norm": {
+      "frames": 2,
+      "seconds": 0.03333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     }
+    },
+    "dmd_q30_secondary": {
+     "emb_nrmse": {
+      "frames": 7,
+      "seconds": 0.1167,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta1_norm": {
+      "frames": 10,
+      "seconds": 0.1667,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": 4,
+      "seconds": 0.06667,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega1_norm": {
+      "frames": 3,
+      "seconds": 0.05,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega2_norm": {
+      "frames": 2,
+      "seconds": 0.03333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     }
+    },
+    "plain": {
+     "emb_nrmse": {
+      "frames": 2,
+      "seconds": 0.03333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta1_norm": {
+      "frames": 6,
+      "seconds": 0.1,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": 3,
+      "seconds": 0.05,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega1_norm": {
+      "frames": 2,
+      "seconds": 0.03333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega2_norm": {
+      "frames": 2,
+      "seconds": 0.03333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     }
+    },
+    "persistence": {
+     "emb_nrmse": {
+      "frames": 2,
+      "seconds": 0.03333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta1_norm": {
+      "frames": 5,
+      "seconds": 0.08333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": 4,
+      "seconds": 0.06667,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega1_norm": {
+      "frames": 3,
+      "seconds": 0.05,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega2_norm": {
+      "frames": 4,
+      "seconds": 0.06667,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     }
+    },
+    "analog": {
+     "emb_nrmse": {
+      "frames": 13,
+      "seconds": 0.2167,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta1_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": false,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": 15,
+      "seconds": 0.25,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega1_norm": {
+      "frames": 48,
+      "seconds": 0.8,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega2_norm": {
+      "frames": 10,
+      "seconds": 0.1667,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     }
+    },
+    "readout_floor": {
+     "theta1_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": false,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": false,
+      "window": 60,
+      "measurable": true
+     },
+     "omega1_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": false,
+      "window": 60,
+      "measurable": true
+     },
+     "omega2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": false,
+      "window": 60,
+      "measurable": true
+     }
+    }
+   },
+   "Isomap-k5-8": {
+    "pick_key": "hankel_q90",
+    "pick_is_largest_q_tried": true,
+    "threshold": 0.5,
+    "dmd_pick": {
+     "emb_nrmse": {
+      "frames": 8,
+      "seconds": 0.1333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta1_norm": {
+      "frames": 36,
+      "seconds": 0.6,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": 3,
+      "seconds": 0.05,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega1_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.55, at h = 0: 0.50)"
+     },
+     "omega2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.51, at h = 0: 0.44)"
+     }
+    },
+    "dmd_q30_secondary": {
+     "emb_nrmse": {
+      "frames": 5,
+      "seconds": 0.08333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta1_norm": {
+      "frames": 31,
+      "seconds": 0.5167,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": 3,
+      "seconds": 0.05,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega1_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.55, at h = 0: 0.50)"
+     },
+     "omega2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.51, at h = 0: 0.44)"
+     }
+    },
+    "plain": {
+     "emb_nrmse": {
+      "frames": 3,
+      "seconds": 0.05,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta1_norm": {
+      "frames": 5,
+      "seconds": 0.08333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": 3,
+      "seconds": 0.05,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega1_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.55, at h = 0: 0.50)"
+     },
+     "omega2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.51, at h = 0: 0.44)"
+     }
+    },
+    "persistence": {
+     "emb_nrmse": {
+      "frames": 2,
+      "seconds": 0.03333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta1_norm": {
+      "frames": 5,
+      "seconds": 0.08333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": 4,
+      "seconds": 0.06667,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega1_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.55, at h = 0: 0.50)"
+     },
+     "omega2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.51, at h = 0: 0.44)"
+     }
+    },
+    "analog": {
+     "emb_nrmse": {
+      "frames": 8,
+      "seconds": 0.1333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta1_norm": {
+      "frames": 35,
+      "seconds": 0.5833,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": 12,
+      "seconds": 0.2,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega1_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.55, at h = 0: 0.50)"
+     },
+     "omega2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.51, at h = 0: 0.44)"
+     }
+    },
+    "readout_floor": {
+     "theta1_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": false,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": false,
+      "window": 60,
+      "measurable": true
+     },
+     "omega1_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.55, at h = 0: 0.50)"
+     },
+     "omega2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.51, at h = 0: 0.44)"
+     }
+    }
+   },
+   "DM-8": {
+    "pick_key": "hankel_q90",
+    "pick_is_largest_q_tried": true,
+    "threshold": 0.5,
+    "dmd_pick": {
+     "emb_nrmse": {
+      "frames": 6,
+      "seconds": 0.1,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta1_norm": {
+      "frames": 10,
+      "seconds": 0.1667,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": 2,
+      "seconds": 0.03333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega1_norm": {
+      "frames": 2,
+      "seconds": 0.03333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.53, at h = 0: 0.45)"
+     }
+    },
+    "dmd_q30_secondary": {
+     "emb_nrmse": {
+      "frames": 4,
+      "seconds": 0.06667,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta1_norm": {
+      "frames": 16,
+      "seconds": 0.2667,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": 2,
+      "seconds": 0.03333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega1_norm": {
+      "frames": 2,
+      "seconds": 0.03333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.53, at h = 0: 0.45)"
+     }
+    },
+    "plain": {
+     "emb_nrmse": {
+      "frames": 2,
+      "seconds": 0.03333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta1_norm": {
+      "frames": 6,
+      "seconds": 0.1,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": 3,
+      "seconds": 0.05,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega1_norm": {
+      "frames": 2,
+      "seconds": 0.03333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.53, at h = 0: 0.45)"
+     }
+    },
+    "persistence": {
+     "emb_nrmse": {
+      "frames": 2,
+      "seconds": 0.03333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta1_norm": {
+      "frames": 5,
+      "seconds": 0.08333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": 4,
+      "seconds": 0.06667,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega1_norm": {
+      "frames": 4,
+      "seconds": 0.06667,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.53, at h = 0: 0.45)"
+     }
+    },
+    "analog": {
+     "emb_nrmse": {
+      "frames": 7,
+      "seconds": 0.1167,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta1_norm": {
+      "frames": 58,
+      "seconds": 0.9667,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": 7,
+      "seconds": 0.1167,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega1_norm": {
+      "frames": 16,
+      "seconds": 0.2667,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.53, at h = 0: 0.45)"
+     }
+    },
+    "readout_floor": {
+     "theta1_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": false,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": false,
+      "window": 60,
+      "measurable": true
+     },
+     "omega1_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": false,
+      "window": 60,
+      "measurable": true
+     },
+     "omega2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.53, at h = 0: 0.45)"
+     }
+    }
+   }
+  },
+  "8": {
+   "PCA-20": {
+    "pick_key": "hankel_q90",
+    "pick_is_largest_q_tried": true,
+    "threshold": 0.5,
+    "dmd_pick": {
+     "emb_nrmse": {
+      "frames": 11,
+      "seconds": 0.1833,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta1_norm": {
+      "frames": 32,
+      "seconds": 0.5333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": 3,
+      "seconds": 0.05,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega1_norm": {
+      "frames": 11,
+      "seconds": 0.1833,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.61, at h = 0: 0.55)"
+     }
+    },
+    "dmd_q30_secondary": {
+     "emb_nrmse": {
+      "frames": 10,
+      "seconds": 0.1667,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta1_norm": {
+      "frames": 34,
+      "seconds": 0.5667,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": 3,
+      "seconds": 0.05,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega1_norm": {
+      "frames": 7,
+      "seconds": 0.1167,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.61, at h = 0: 0.55)"
+     }
+    },
+    "plain": {
+     "emb_nrmse": {
+      "frames": 2,
+      "seconds": 0.03333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta1_norm": {
+      "frames": 6,
+      "seconds": 0.1,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": 3,
+      "seconds": 0.05,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega1_norm": {
+      "frames": 3,
+      "seconds": 0.05,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.61, at h = 0: 0.55)"
+     }
+    },
+    "persistence": {
+     "emb_nrmse": {
+      "frames": 2,
+      "seconds": 0.03333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta1_norm": {
+      "frames": 5,
+      "seconds": 0.08333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": 4,
+      "seconds": 0.06667,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega1_norm": {
+      "frames": 3,
+      "seconds": 0.05,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.61, at h = 0: 0.55)"
+     }
+    },
+    "analog": {
+     "emb_nrmse": {
+      "frames": 22,
+      "seconds": 0.3667,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta1_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": false,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": 9,
+      "seconds": 0.15,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega1_norm": {
+      "frames": 42,
+      "seconds": 0.7,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.61, at h = 0: 0.55)"
+     }
+    },
+    "readout_floor": {
+     "theta1_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": false,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": false,
+      "window": 60,
+      "measurable": true
+     },
+     "omega1_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": false,
+      "window": 60,
+      "measurable": true
+     },
+     "omega2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.61, at h = 0: 0.55)"
+     }
+    }
+   },
+   "Isomap-k10-8": {
+    "pick_key": "hankel_q90",
+    "pick_is_largest_q_tried": true,
+    "threshold": 0.5,
+    "dmd_pick": {
+     "emb_nrmse": {
+      "frames": 12,
+      "seconds": 0.2,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta1_norm": {
+      "frames": 48,
+      "seconds": 0.8,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.56, at h = 0: 0.51)"
+     },
+     "omega1_norm": {
+      "frames": 3,
+      "seconds": 0.05,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.71, at h = 0: 0.64)"
+     }
+    },
+    "dmd_q30_secondary": {
+     "emb_nrmse": {
+      "frames": 7,
+      "seconds": 0.1167,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta1_norm": {
+      "frames": 36,
+      "seconds": 0.6,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.56, at h = 0: 0.51)"
+     },
+     "omega1_norm": {
+      "frames": 2,
+      "seconds": 0.03333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.71, at h = 0: 0.64)"
+     }
+    },
+    "plain": {
+     "emb_nrmse": {
+      "frames": 2,
+      "seconds": 0.03333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta1_norm": {
+      "frames": 8,
+      "seconds": 0.1333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.56, at h = 0: 0.51)"
+     },
+     "omega1_norm": {
+      "frames": 2,
+      "seconds": 0.03333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.71, at h = 0: 0.64)"
+     }
+    },
+    "persistence": {
+     "emb_nrmse": {
+      "frames": 2,
+      "seconds": 0.03333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta1_norm": {
+      "frames": 5,
+      "seconds": 0.08333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.56, at h = 0: 0.51)"
+     },
+     "omega1_norm": {
+      "frames": 3,
+      "seconds": 0.05,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.71, at h = 0: 0.64)"
+     }
+    },
+    "analog": {
+     "emb_nrmse": {
+      "frames": 12,
+      "seconds": 0.2,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta1_norm": {
+      "frames": 38,
+      "seconds": 0.6333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.56, at h = 0: 0.51)"
+     },
+     "omega1_norm": {
+      "frames": 3,
+      "seconds": 0.05,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.71, at h = 0: 0.64)"
+     }
+    },
+    "readout_floor": {
+     "theta1_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": false,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.56, at h = 0: 0.51)"
+     },
+     "omega1_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": false,
+      "window": 60,
+      "measurable": true
+     },
+     "omega2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.71, at h = 0: 0.64)"
+     }
+    }
+   },
+   "DM-8": {
+    "pick_key": "hankel_q90",
+    "pick_is_largest_q_tried": true,
+    "threshold": 0.5,
+    "dmd_pick": {
+     "emb_nrmse": {
+      "frames": 22,
+      "seconds": 0.3667,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta1_norm": {
+      "frames": 33,
+      "seconds": 0.55,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.54, at h = 0: 0.49)"
+     },
+     "omega1_norm": {
+      "frames": 4,
+      "seconds": 0.06667,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.73, at h = 0: 0.66)"
+     }
+    },
+    "dmd_q30_secondary": {
+     "emb_nrmse": {
+      "frames": 12,
+      "seconds": 0.2,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta1_norm": {
+      "frames": 33,
+      "seconds": 0.55,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.54, at h = 0: 0.49)"
+     },
+     "omega1_norm": {
+      "frames": 3,
+      "seconds": 0.05,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.73, at h = 0: 0.66)"
+     }
+    },
+    "plain": {
+     "emb_nrmse": {
+      "frames": 3,
+      "seconds": 0.05,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta1_norm": {
+      "frames": 6,
+      "seconds": 0.1,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.54, at h = 0: 0.49)"
+     },
+     "omega1_norm": {
+      "frames": 3,
+      "seconds": 0.05,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.73, at h = 0: 0.66)"
+     }
+    },
+    "persistence": {
+     "emb_nrmse": {
+      "frames": 2,
+      "seconds": 0.03333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta1_norm": {
+      "frames": 5,
+      "seconds": 0.08333,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.54, at h = 0: 0.49)"
+     },
+     "omega1_norm": {
+      "frames": 3,
+      "seconds": 0.05,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.73, at h = 0: 0.66)"
+     }
+    },
+    "analog": {
+     "emb_nrmse": {
+      "frames": 24,
+      "seconds": 0.4,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "theta1_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": false,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.54, at h = 0: 0.49)"
+     },
+     "omega1_norm": {
+      "frames": 25,
+      "seconds": 0.4167,
+      "exceeded": true,
+      "window": 60,
+      "measurable": true
+     },
+     "omega2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.73, at h = 0: 0.66)"
+     }
+    },
+    "readout_floor": {
+     "theta1_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": false,
+      "window": 60,
+      "measurable": true
+     },
+     "theta2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.54, at h = 0: 0.49)"
+     },
+     "omega1_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": false,
+      "window": 60,
+      "measurable": true
+     },
+     "omega2_norm": {
+      "frames": null,
+      "seconds": null,
+      "exceeded": null,
+      "window": 60,
+      "measurable": false,
+      "reason": "not measurable: the read-out of the true embedding already exceeds 0.5 of the spread (floor max 0.73, at h = 0: 0.66)"
+     }
+    }
+   }
+  }
+ },
+ "headline_horizons_compact": {
+  "4": {
+   "PCA-15": {
+    "dmd_pick": {
+     "emb_nrmse": 8,
+     "theta1_norm": 13,
+     "theta2_norm": 5,
+     "omega1_norm": 3,
+     "omega2_norm": 2
+    },
+    "dmd_q30_secondary": {
+     "emb_nrmse": 7,
+     "theta1_norm": 10,
+     "theta2_norm": 4,
+     "omega1_norm": 3,
+     "omega2_norm": 2
+    },
+    "plain": {
+     "emb_nrmse": 2,
+     "theta1_norm": 6,
+     "theta2_norm": 3,
+     "omega1_norm": 2,
+     "omega2_norm": 2
+    },
+    "persistence": {
+     "emb_nrmse": 2,
+     "theta1_norm": 5,
+     "theta2_norm": 4,
+     "omega1_norm": 3,
+     "omega2_norm": 4
+    },
+    "analog": {
+     "emb_nrmse": 13,
+     "theta1_norm": "never within 60",
+     "theta2_norm": 15,
+     "omega1_norm": 48,
+     "omega2_norm": 10
+    },
+    "readout_floor": {
+     "theta1_norm": "never within 60",
+     "theta2_norm": "never within 60",
+     "omega1_norm": "never within 60",
+     "omega2_norm": "never within 60"
+    }
+   },
+   "Isomap-k5-8": {
+    "dmd_pick": {
+     "emb_nrmse": 8,
+     "theta1_norm": 36,
+     "theta2_norm": 3,
+     "omega1_norm": "not measurable",
+     "omega2_norm": "not measurable"
+    },
+    "dmd_q30_secondary": {
+     "emb_nrmse": 5,
+     "theta1_norm": 31,
+     "theta2_norm": 3,
+     "omega1_norm": "not measurable",
+     "omega2_norm": "not measurable"
+    },
+    "plain": {
+     "emb_nrmse": 3,
+     "theta1_norm": 5,
+     "theta2_norm": 3,
+     "omega1_norm": "not measurable",
+     "omega2_norm": "not measurable"
+    },
+    "persistence": {
+     "emb_nrmse": 2,
+     "theta1_norm": 5,
+     "theta2_norm": 4,
+     "omega1_norm": "not measurable",
+     "omega2_norm": "not measurable"
+    },
+    "analog": {
+     "emb_nrmse": 8,
+     "theta1_norm": 35,
+     "theta2_norm": 12,
+     "omega1_norm": "not measurable",
+     "omega2_norm": "not measurable"
+    },
+    "readout_floor": {
+     "theta1_norm": "never within 60",
+     "theta2_norm": "never within 60",
+     "omega1_norm": "not measurable",
+     "omega2_norm": "not measurable"
+    }
+   },
+   "DM-8": {
+    "dmd_pick": {
+     "emb_nrmse": 6,
+     "theta1_norm": 10,
+     "theta2_norm": 2,
+     "omega1_norm": 2,
+     "omega2_norm": "not measurable"
+    },
+    "dmd_q30_secondary": {
+     "emb_nrmse": 4,
+     "theta1_norm": 16,
+     "theta2_norm": 2,
+     "omega1_norm": 2,
+     "omega2_norm": "not measurable"
+    },
+    "plain": {
+     "emb_nrmse": 2,
+     "theta1_norm": 6,
+     "theta2_norm": 3,
+     "omega1_norm": 2,
+     "omega2_norm": "not measurable"
+    },
+    "persistence": {
+     "emb_nrmse": 2,
+     "theta1_norm": 5,
+     "theta2_norm": 4,
+     "omega1_norm": 4,
+     "omega2_norm": "not measurable"
+    },
+    "analog": {
+     "emb_nrmse": 7,
+     "theta1_norm": 58,
+     "theta2_norm": 7,
+     "omega1_norm": 16,
+     "omega2_norm": "not measurable"
+    },
+    "readout_floor": {
+     "theta1_norm": "never within 60",
+     "theta2_norm": "never within 60",
+     "omega1_norm": "never within 60",
+     "omega2_norm": "not measurable"
+    }
+   }
+  },
+  "8": {
+   "PCA-20": {
+    "dmd_pick": {
+     "emb_nrmse": 11,
+     "theta1_norm": 32,
+     "theta2_norm": 3,
+     "omega1_norm": 11,
+     "omega2_norm": "not measurable"
+    },
+    "dmd_q30_secondary": {
+     "emb_nrmse": 10,
+     "theta1_norm": 34,
+     "theta2_norm": 3,
+     "omega1_norm": 7,
+     "omega2_norm": "not measurable"
+    },
+    "plain": {
+     "emb_nrmse": 2,
+     "theta1_norm": 6,
+     "theta2_norm": 3,
+     "omega1_norm": 3,
+     "omega2_norm": "not measurable"
+    },
+    "persistence": {
+     "emb_nrmse": 2,
+     "theta1_norm": 5,
+     "theta2_norm": 4,
+     "omega1_norm": 3,
+     "omega2_norm": "not measurable"
+    },
+    "analog": {
+     "emb_nrmse": 22,
+     "theta1_norm": "never within 60",
+     "theta2_norm": 9,
+     "omega1_norm": 42,
+     "omega2_norm": "not measurable"
+    },
+    "readout_floor": {
+     "theta1_norm": "never within 60",
+     "theta2_norm": "never within 60",
+     "omega1_norm": "never within 60",
+     "omega2_norm": "not measurable"
+    }
+   },
+   "Isomap-k10-8": {
+    "dmd_pick": {
+     "emb_nrmse": 12,
+     "theta1_norm": 48,
+     "theta2_norm": "not measurable",
+     "omega1_norm": 3,
+     "omega2_norm": "not measurable"
+    },
+    "dmd_q30_secondary": {
+     "emb_nrmse": 7,
+     "theta1_norm": 36,
+     "theta2_norm": "not measurable",
+     "omega1_norm": 2,
+     "omega2_norm": "not measurable"
+    },
+    "plain": {
+     "emb_nrmse": 2,
+     "theta1_norm": 8,
+     "theta2_norm": "not measurable",
+     "omega1_norm": 2,
+     "omega2_norm": "not measurable"
+    },
+    "persistence": {
+     "emb_nrmse": 2,
+     "theta1_norm": 5,
+     "theta2_norm": "not measurable",
+     "omega1_norm": 3,
+     "omega2_norm": "not measurable"
+    },
+    "analog": {
+     "emb_nrmse": 12,
+     "theta1_norm": 38,
+     "theta2_norm": "not measurable",
+     "omega1_norm": 3,
+     "omega2_norm": "not measurable"
+    },
+    "readout_floor": {
+     "theta1_norm": "never within 60",
+     "theta2_norm": "not measurable",
+     "omega1_norm": "never within 60",
+     "omega2_norm": "not measurable"
+    }
+   },
+   "DM-8": {
+    "dmd_pick": {
+     "emb_nrmse": 22,
+     "theta1_norm": 33,
+     "theta2_norm": "not measurable",
+     "omega1_norm": 4,
+     "omega2_norm": "not measurable"
+    },
+    "dmd_q30_secondary": {
+     "emb_nrmse": 12,
+     "theta1_norm": 33,
+     "theta2_norm": "not measurable",
+     "omega1_norm": 3,
+     "omega2_norm": "not measurable"
+    },
+    "plain": {
+     "emb_nrmse": 3,
+     "theta1_norm": 6,
+     "theta2_norm": "not measurable",
+     "omega1_norm": 3,
+     "omega2_norm": "not measurable"
+    },
+    "persistence": {
+     "emb_nrmse": 2,
+     "theta1_norm": 5,
+     "theta2_norm": "not measurable",
+     "omega1_norm": 3,
+     "omega2_norm": "not measurable"
+    },
+    "analog": {
+     "emb_nrmse": 24,
+     "theta1_norm": "never within 60",
+     "theta2_norm": "not measurable",
+     "omega1_norm": 25,
+     "omega2_norm": "not measurable"
+    },
+    "readout_floor": {
+     "theta1_norm": "never within 60",
+     "theta2_norm": "not measurable",
+     "omega1_norm": "never within 60",
+     "omega2_norm": "not measurable"
+    }
+   }
+  }
+ },
+ "validation": {
+  "4": {
+   "PCA-15": {
+    "plain": 0.8571,
+    "hankel_q2": 0.9095,
+    "hankel_q4": 0.8684,
+    "hankel_q8": 0.7516,
+    "hankel_q15": 0.6881,
+    "hankel_q30": 0.4948,
+    "hankel_q45": 0.4778,
+    "hankel_q60": 0.4644,
+    "hankel_q90": 0.4559
+   },
+   "Isomap-k5-8": {
+    "plain": 0.7854,
+    "hankel_q2": 0.8038,
+    "hankel_q4": 0.7574,
+    "hankel_q8": 0.7165,
+    "hankel_q15": 0.6349,
+    "hankel_q30": 0.52,
+    "hankel_q45": 0.5149,
+    "hankel_q60": 0.4947,
+    "hankel_q90": 0.4926
+   },
+   "DM-8": {
+    "plain": 0.9247,
+    "hankel_q2": 0.9587,
+    "hankel_q4": 0.9645,
+    "hankel_q8": 0.839,
+    "hankel_q15": 0.8121,
+    "hankel_q30": 0.5889,
+    "hankel_q45": 0.5634,
+    "hankel_q60": 0.5238,
+    "hankel_q90": 0.5167
+   }
+  },
+  "8": {
+   "PCA-20": {
+    "plain": 0.879,
+    "hankel_q2": 0.9086,
+    "hankel_q4": 0.8189,
+    "hankel_q8": 0.7124,
+    "hankel_q15": 0.5808,
+    "hankel_q30": 0.4653,
+    "hankel_q45": 0.4567,
+    "hankel_q60": 0.4406,
+    "hankel_q90": 0.4309
+   },
+   "Isomap-k10-8": {
+    "plain": 0.8494,
+    "hankel_q2": 0.8802,
+    "hankel_q4": 0.8052,
+    "hankel_q8": 0.7172,
+    "hankel_q15": 0.6107,
+    "hankel_q30": 0.5134,
+    "hankel_q45": 0.5073,
+    "hankel_q60": 0.4889,
+    "hankel_q90": 0.4855
+   },
+   "DM-8": {
+    "plain": 0.8406,
+    "hankel_q2": 0.8676,
+    "hankel_q4": 0.7934,
+    "hankel_q8": 0.615,
+    "hankel_q15": 0.5237,
+    "hankel_q30": 0.4134,
+    "hankel_q45": 0.4033,
+    "hankel_q60": 0.3898,
+    "hankel_q90": 0.3783
+   }
+  }
+ },
+ "readout_on_test": {
+  "4": {
+   "PCA-15": {
+    "theta1": 0.9812,
+    "theta2": 0.9521,
+    "omega1": 0.8922,
+    "omega2": 0.8135
+   },
+   "Isomap-k5-8": {
+    "theta1": 0.9526,
+    "theta2": 0.8975,
+    "omega1": 0.6656,
+    "omega2": 0.694
+   },
+   "DM-8": {
+    "theta1": 0.9709,
+    "theta2": 0.9076,
+    "omega1": 0.825,
+    "omega2": 0.6765
+   }
+  },
+  "8": {
+   "PCA-20": {
+    "theta1": 0.9406,
+    "theta2": 0.7126,
+    "omega1": 0.8958,
+    "omega2": 0.5615
+   },
+   "Isomap-k10-8": {
+    "theta1": 0.8862,
+    "theta2": 0.5028,
+    "omega1": 0.8195,
+    "omega2": 0.4013
+   },
+   "DM-8": {
+    "theta1": 0.9118,
+    "theta2": 0.547,
+    "omega1": 0.8489,
+    "omega2": 0.3971
+   }
+  }
+ },
+ "low_energy_frequency": {
+  "4": {
+   "PCA-15": {
+    "plain": {
+     "top_f_hz": [
+      0.02258,
+      2.272,
+      0.3658,
+      1.425
+     ],
+     "closest_to_mode1_hz": 1.425,
+     "closest_to_mode2_hz": 2.272
+    },
+    "hankel_q15": {
+     "top_f_hz": [
+      1.079,
+      2.145,
+      7.329,
+      7.311
+     ],
+     "closest_to_mode1_hz": 1.079,
+     "closest_to_mode2_hz": 2.145
+    }
+   },
+   "Isomap-k5-8": {
+    "plain": {
+     "top_f_hz": [
+      1.093,
+      1.371,
+      1.986
+     ],
+     "closest_to_mode1_hz": 1.093,
+     "closest_to_mode2_hz": 1.986
+    },
+    "hankel_q15": {
+     "top_f_hz": [
+      1.066,
+      2.176,
+      0.6543,
+      4.693
+     ],
+     "closest_to_mode1_hz": 1.066,
+     "closest_to_mode2_hz": 2.176
+    }
+   },
+   "DM-8": {
+    "plain": {
+     "top_f_hz": [
+      0.6596,
+      1.669,
+      2.125
+     ],
+     "closest_to_mode1_hz": 0.6596,
+     "closest_to_mode2_hz": 2.125
+    },
+    "hankel_q15": {
+     "top_f_hz": [
+      0.1118,
+      1.09,
+      2.456,
+      2.195
+     ],
+     "closest_to_mode1_hz": 1.073,
+     "closest_to_mode2_hz": 2.195
+    }
+   },
+   "reference angles": {
+    "hankel_q15": {
+     "top_f_hz": [
+      1.645,
+      1.07,
+      1.915,
+      5.011
+     ],
+     "closest_to_mode1_hz": 1.07,
+     "closest_to_mode2_hz": 1.915
+    }
+   }
+  },
+  "8": {
+   "PCA-20": {
+    "plain": {
+     "top_f_hz": [
+      1.111,
+      0.5802,
+      0.6651,
+      1.238
+     ],
+     "closest_to_mode1_hz": 0.933,
+     "closest_to_mode2_hz": 1.491
+    },
+    "hankel_q15": {
+     "top_f_hz": [
+      1.07,
+      1.096,
+      3.318,
+      2.15
+     ],
+     "closest_to_mode1_hz": 1.07,
+     "closest_to_mode2_hz": 2.15
+    }
+   },
+   "Isomap-k10-8": {
+    "plain": {
+     "top_f_hz": [
+      1.044,
+      0.2592,
+      1.451
+     ],
+     "closest_to_mode1_hz": 1.044,
+     "closest_to_mode2_hz": 1.451
+    },
+    "hankel_q15": {
+     "top_f_hz": [
+      0.2144,
+      1.085,
+      2.182,
+      1.321
+     ],
+     "closest_to_mode1_hz": 1.085,
+     "closest_to_mode2_hz": 2.182
+    }
+   },
+   "DM-8": {
+    "plain": {
+     "top_f_hz": [
+      1.076,
+      1.422,
+      1.077,
+      0.05145
+     ],
+     "closest_to_mode1_hz": 1.076,
+     "closest_to_mode2_hz": 1.422
+    },
+    "hankel_q15": {
+     "top_f_hz": [
+      0.03331,
+      1.095,
+      2.163,
+      3.16
+     ],
+     "closest_to_mode1_hz": 1.042,
+     "closest_to_mode2_hz": 2.163
+    }
+   },
+   "reference angles": {
+    "hankel_q15": {
+     "top_f_hz": [
+      1.653,
+      1.07,
+      1.877,
+      4.983
+     ],
+     "closest_to_mode1_hz": 1.07,
+     "closest_to_mode2_hz": 1.877
+    }
+   }
+  }
+ },
+ "not_measurable": {
+  "4": [
+   "Isomap-k5-8 omega1_norm",
+   "Isomap-k5-8 omega2_norm",
+   "DM-8 omega2_norm"
+  ],
+  "8": [
+   "PCA-20 omega2_norm",
+   "Isomap-k10-8 theta2_norm",
+   "Isomap-k10-8 omega2_norm",
+   "DM-8 theta2_norm",
+   "DM-8 omega2_norm"
+  ]
+ },
+ "notes": {
+  "horizons": "frames (1/60 s) at threshold 0.5 of the spread, test recordings, identical start points for every model; 'never within 60' = not exceeded within 1 s; 'not measurable' = the read-out of the TRUE embedding already exceeds the threshold in the window (reason string in headline_horizons)",
+  "dmd_pick": "validation pick over plain DMD and Hankel q in {2, 4, 8, 15, 30, 45, 60, 90}; q = 90 is the largest q tried, so a pick of q = 90 sits at the edge of the grid. The first run's q = 30 pick is kept as dmd_q30_secondary",
+  "dimension": "always name the estimator: TwoNN, or Levina-Bickel MLE at the stated k. Frame-pair estimates fall with n; reference-state estimates are flat in n",
+  "isomap": "dynamics Isomap: k = 5 at tau = 4, k = 10 at tau = 8 (label Isomap-k<k>-<d>); panel (a) uses k = 5 at both lags"
+ }
+}

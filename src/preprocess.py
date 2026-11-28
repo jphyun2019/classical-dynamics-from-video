@@ -21,14 +21,23 @@ from . import data
 from .paths import PROCESSED
 
 GRAY_WEIGHTS = np.array([0.299, 0.587, 0.114])   # ITU-R BT.601 luma (same weights as PIL "L")
+# "redgray" = (4R - B) / 3: a one-channel image for the double pendulum (Phase 4, user asked for gray
+# with more contrast). A plain contrast stretch would change nothing (every distance scales by the same
+# factor), but the channel MIX matters: in standard luma the grey arm (79) and the blue arm (94) are
+# nearly the same shade. Measured on ~140k arm pixels from 300 random frames
+# (gap between the two arms' mean shades / their within-arm spread): luma 0.67, red channel 1.87,
+# (4R - B)/3 3.11, while both arms stay >= 4.5 spreads away from the background. The
+# Fisher-optimal arm-vs-arm mix (5.5) was rejected: it makes the grey arm match the background.
+GRAY_RED_WEIGHTS = np.array([4.0, 0.0, -1.0]) / 3.0
 MAX_LAG = 8
 DEFAULT_SPLIT_SEED = 1
 
 
 # --- single frames ----------------------------------------------------------
-def to_gray(img: np.ndarray) -> np.ndarray:
-    """uint8 (H, W, 3) -> float32 (H, W) in [0, 1]."""
-    return (img.astype(np.float32) @ GRAY_WEIGHTS.astype(np.float32)) / 255.0
+def to_gray(img: np.ndarray, weights: np.ndarray = GRAY_WEIGHTS) -> np.ndarray:
+    """uint8 (H, W, 3) -> float32 (H, W); in [0, 1] for luma. redgray spans about [-0.33, 0.87]:
+    saturated blue pixels go negative (min -0.29 in the cached 32 x 32 double-pendulum frames)."""
+    return (img.astype(np.float32) @ np.asarray(weights, dtype=np.float32)) / 255.0
 
 
 def downsample(img: np.ndarray, res: int) -> np.ndarray:
@@ -41,9 +50,11 @@ def downsample(img: np.ndarray, res: int) -> np.ndarray:
 
 
 def make_transform(res: int = 32, color: str = "gray"):
-    """Per-frame transform for data.load_frames. color: 'gray' or 'rgb' (rgb kept for Phase 4)."""
+    """Per-frame transform for data.load_frames. color: 'gray', 'redgray' (see GRAY_RED_WEIGHTS) or 'rgb'."""
     if color == "gray":
         return lambda img: downsample(to_gray(img), res).astype(np.float32)
+    if color == "redgray":
+        return lambda img: downsample(to_gray(img, GRAY_RED_WEIGHTS), res).astype(np.float32)
     if color == "rgb":
         return lambda img: downsample(img.astype(np.float32) / 255.0, res).astype(np.float32)
     raise ValueError(color)
@@ -73,9 +84,12 @@ def load_processed_frames(name: str, res: int = 32, color: str = "gray") -> np.n
 # --- frame-pair data points --------------------------------------------------
 def sample_pair_index(name: str, n: int, subset: str = "train", split_seed: int = DEFAULT_SPLIT_SEED,
                       seed: int = 0, max_lag: int = MAX_LAG) -> np.ndarray:
-    """Random (clip, k) pairs, shape (n, 2), from the given split subset, without replacement."""
+    """Random (clip, k) pairs, shape (n, 2), from the given split subset, without replacement.
+
+    Uses data.get_split: the lab's split, except by RECORDING for the double pendulum.
+    """
     info = data.get_info(name)
-    clips = np.array(sorted(data.load_split(name, split_seed)[subset]))
+    clips = np.array(sorted(data.get_split(name, split_seed)[subset]))
     ks = np.arange(info.n_frames - max_lag)
     grid = np.stack(np.meshgrid(clips, ks, indexing="ij"), -1).reshape(-1, 2)
     if n > len(grid):
@@ -97,6 +111,43 @@ def clip_pairs(frames: np.ndarray, clip: int, lag: int) -> np.ndarray:
     """All pairs of one whole clip, in time order: (n_frames - lag, 2 * pixels). Used for DMD."""
     f = np.asarray(frames[clip]).reshape(frames.shape[1], -1)
     return np.concatenate([f[:-lag], f[lag:]], axis=1)
+
+
+def recording_frames(frames: np.ndarray, clips) -> np.ndarray:
+    """Concatenate consecutive clips of one recording in time: (len(clips) * n_frames, res, res[, 3]).
+
+    Only meaningful for the double pendulum, whose clips 11r..11r+10 are contiguous 1-s pieces of one
+    recording (data.recording_clips); there, frame 59 of a clip and frame 0 of the next are one step apart.
+    """
+    return np.concatenate([np.asarray(frames[int(c)]) for c in clips], axis=0)
+
+
+def recording_pairs(frames: np.ndarray, clips, lag: int) -> np.ndarray:
+    """All frame pairs (t, t + lag) along a whole recording, in time order: (T - lag, 2 * pixels).
+
+    Pairs may straddle a clip boundary (that is the point: 11-s trajectories for DMD).
+    """
+    f = recording_frames(frames, clips)
+    f = f.reshape(len(f), -1)
+    return np.concatenate([f[:-lag], f[lag:]], axis=1)
+
+
+def recording_states_mid(name: str, clips, lag: int) -> np.ndarray:
+    """Reference state at the midpoint t + lag/2 of every pair of recording_pairs: (T - lag, state_dim).
+
+    Same convention as states_mid (even lag: exact frame; odd lag: short-arc average). NaN where the
+    reference is missing.
+    """
+    states = data.load_states(name)
+    S = np.concatenate([states[int(c)] for c in clips], axis=0)
+    T = len(S)
+    if lag % 2 == 0:
+        return S[lag // 2: T - lag + lag // 2]
+    a, b = S[lag // 2: T - lag + lag // 2], S[lag // 2 + 1: T - lag + lag // 2 + 1]
+    mid = 0.5 * (a + b)
+    for j in data.get_info(name).angle_cols:
+        mid[:, j] = a[:, j] + 0.5 * data.wrap_angle(b[:, j] - a[:, j])
+    return mid
 
 
 def states_at(name: str, index: np.ndarray) -> np.ndarray | None:

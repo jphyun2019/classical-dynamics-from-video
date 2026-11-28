@@ -1,0 +1,265 @@
+{
+ "4": {
+  "PCA-15": {
+   "dmd_pick": {
+    "emb_nrmse": 8,
+    "theta1_norm": 13,
+    "theta2_norm": 5,
+    "omega1_norm": 3,
+    "omega2_norm": 2
+   },
+   "dmd_q30_secondary": {
+    "emb_nrmse": 7,
+    "theta1_norm": 10,
+    "theta2_norm": 4,
+    "omega1_norm": 3,
+    "omega2_norm": 2
+   },
+   "plain": {
+    "emb_nrmse": 2,
+    "theta1_norm": 6,
+    "theta2_norm": 3,
+    "omega1_norm": 2,
+    "omega2_norm": 2
+   },
+   "persistence": {
+    "emb_nrmse": 2,
+    "theta1_norm": 5,
+    "theta2_norm": 4,
+    "omega1_norm": 3,
+    "omega2_norm": 4
+   },
+   "analog": {
+    "emb_nrmse": 13,
+    "theta1_norm": "never within 60",
+    "theta2_norm": 15,
+    "omega1_norm": 48,
+    "omega2_norm": 10
+   },
+   "readout_floor": {
+    "theta1_norm": "never within 60",
+    "theta2_norm": "never within 60",
+    "omega1_norm": "never within 60",
+    "omega2_norm": "never within 60"
+   }
+  },
+  "Isomap-k5-8": {
+   "dmd_pick": {
+    "emb_nrmse": 8,
+    "theta1_norm": 36,
+    "theta2_norm": 3,
+    "omega1_norm": "not measurable",
+    "omega2_norm": "not measurable"
+   },
+   "dmd_q30_secondary": {
+    "emb_nrmse": 5,
+    "theta1_norm": 31,
+    "theta2_norm": 3,
+    "omega1_norm": "not measurable",
+    "omega2_norm": "not measurable"
+   },
+   "plain": {
+    "emb_nrmse": 3,
+    "theta1_norm": 5,
+    "theta2_norm": 3,
+    "omega1_norm": "not measurable",
+    "omega2_norm": "not measurable"
+   },
+   "persistence": {
+    "emb_nrmse": 2,
+    "theta1_norm": 5,
+    "theta2_norm": 4,
+    "omega1_norm": "not measurable",
+    "omega2_norm": "not measurable"
+   },
+   "analog": {
+    "emb_nrmse": 8,
+    "theta1_norm": 35,
+    "theta2_norm": 12,
+    "omega1_norm": "not measurable",
+    "omega2_norm": "not measurable"
+   },
+   "readout_floor": {
+    "theta1_norm": "never within 60",
+    "theta2_norm": "never within 60",
+    "omega1_norm": "not measurable",
+    "omega2_norm": "not measurable"
+   }
+  },
+  "DM-8": {
+   "dmd_pick": {
+    "emb_nrmse": 6,
+    "theta1_norm": 10,
+    "theta2_norm": 2,
+    "omega1_norm": 2,
+    "omega2_norm": "not measurable"
+   },
+   "dmd_q30_secondary": {
+    "emb_nrmse": 4,
+    "theta1_norm": 16,
+    "theta2_norm": 2,
+    "omega1_norm": 2,
+    "omega2_norm": "not measurable"
+   },
+   "plain": {
+    "emb_nrmse": 2,
+    "theta1_norm": 6,
+    "theta2_norm": 3,
+    "omega1_norm": 2,
+    "omega2_norm": "not measurable"
+   },
+   "persistence": {
+    "emb_nrmse": 2,
+    "theta1_norm": 5,
+    "theta2_norm": 4,
+    "omega1_norm": 4,
+    "omega2_norm": "not measurable"
+   },
+   "analog": {
+    "emb_nrmse": 7,
+    "theta1_norm": 58,
+    "theta2_norm": 7,
+    "omega1_norm": 16,
+    "omega2_norm": "not measurable"
+   },
+   "readout_floor": {
+    "theta1_norm": "never within 60",
+    "theta2_norm": "never within 60",
+    "omega1_norm": "never within 60",
+    "omega2_norm": "not measurable"
+   }
+  }
+ },
+ "8": {
+  "PCA-20": {
+   "dmd_pick": {
+    "emb_nrmse": 11,
+    "theta1_norm": 32,
+    "theta2_norm": 3,
+    "omega1_norm": 11,
+    "omega2_norm": "not measurable"
+   },
+   "dmd_q30_secondary": {
+    "emb_nrmse": 10,
+    "theta1_norm": 34,
+    "theta2_norm": 3,
+    "omega1_norm": 7,
+    "omega2_norm": "not measurable"
+   },
+   "plain": {
+    "emb_nrmse": 2,
+    "theta1_norm": 6,
+    "theta2_norm": 3,
+    "omega1_norm": 3,
+    "omega2_norm": "not measurable"
+   },
+   "persistence": {
+    "emb_nrmse": 2,
+    "theta1_norm": 5,
+    "theta2_norm": 4,
+    "omega1_norm": 3,
+    "omega2_norm": "not measurable"
+   },
+   "analog": {
+    "emb_nrmse": 22,
+    "theta1_norm": "never within 60",
+    "theta2_norm": 9,
+    "omega1_norm": 42,
+    "omega2_norm": "not measurable"
+   },
+   "readout_floor": {
+    "theta1_norm": "never within 60",
+    "theta2_norm": "never within 60",
+    "omega1_norm": "never within 60",
+    "omega2_norm": "not measurable"
+   }
+  },
+  "Isomap-k10-8": {
+   "dmd_pick": {
+    "emb_nrmse": 12,
+    "theta1_norm": 48,
+    "theta2_norm": "not measurable",
+    "omega1_norm": 3,
+    "omega2_norm": "not measurable"
+   },
+   "dmd_q30_secondary": {
+    "emb_nrmse": 7,
+    "theta1_norm": 36,
+    "theta2_norm": "not measurable",
+    "omega1_norm": 2,
+    "omega2_norm": "not measurable"
+   },
+   "plain": {
+    "emb_nrmse": 2,
+    "theta1_norm": 8,
+    "theta2_norm": "not measurable",
+    "omega1_norm": 2,
+    "omega2_norm": "not measurable"
+   },
+   "persistence": {
+    "emb_nrmse": 2,
+    "theta1_norm": 5,
+    "theta2_norm": "not measurable",
+    "omega1_norm": 3,
+    "omega2_norm": "not measurable"
+   },
+   "analog": {
+    "emb_nrmse": 12,
+    "theta1_norm": 38,
+    "theta2_norm": "not measurable",
+    "omega1_norm": 3,
+    "omega2_norm": "not measurable"
+   },
+   "readout_floor": {
+    "theta1_norm": "never within 60",
+    "theta2_norm": "not measurable",
+    "omega1_norm": "never within 60",
+    "omega2_norm": "not measurable"
+   }
+  },
+  "DM-8": {
+   "dmd_pick": {
+    "emb_nrmse": 22,
+    "theta1_norm": 33,
+    "theta2_norm": "not measurable",
+    "omega1_norm": 4,
+    "omega2_norm": "not measurable"
+   },
+   "dmd_q30_secondary": {
+    "emb_nrmse": 12,
+    "theta1_norm": 33,
+    "theta2_norm": "not measurable",
+    "omega1_norm": 3,
+    "omega2_norm": "not measurable"
+   },
+   "plain": {
+    "emb_nrmse": 3,
+    "theta1_norm": 6,
+    "theta2_norm": "not measurable",
+    "omega1_norm": 3,
+    "omega2_norm": "not measurable"
+   },
+   "persistence": {
+    "emb_nrmse": 2,
+    "theta1_norm": 5,
+    "theta2_norm": "not measurable",
+    "omega1_norm": 3,
+    "omega2_norm": "not measurable"
+   },
+   "analog": {
+    "emb_nrmse": 24,
+    "theta1_norm": "never within 60",
+    "theta2_norm": "not measurable",
+    "omega1_norm": 25,
+    "omega2_norm": "not measurable"
+   },
+   "readout_floor": {
+    "theta1_norm": "never within 60",
+    "theta2_norm": "not measurable",
+    "omega1_norm": "never within 60",
+    "omega2_norm": "not measurable"
+   }
+  }
+ }
+}
+not measurable: {4: ['Isomap-k5-8 omega1_norm', 'Isomap-k5-8 omega2_norm', 'DM-8 omega2_norm'], 8: ['PCA-20 omega2_norm', 'Isomap-k10-8 theta2_norm', 'Isomap-k10-8 omega2_norm', 'DM-8 theta2_norm', 'DM-8 omega2_norm']}

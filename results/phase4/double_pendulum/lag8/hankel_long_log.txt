@@ -1,0 +1,4 @@
+PCA-20: val h1-15 hankel_q15 0.578, hankel_q30 0.465, hankel_q45 0.455, hankel_q60 0.441, hankel_q90 0.429 | analog 0.397 pers 1.201 -> pick hankel_q90; test horizon(0.5) hankel_q15 4, hankel_q30 10, hankel_q45 10, hankel_q60 11, hankel_q90 11, analog 22, persistence 2 (57 s)
+Isomap-k10-8: val h1-15 hankel_q15 0.614, hankel_q30 0.518, hankel_q45 0.511, hankel_q60 0.492, hankel_q90 0.484 | analog 0.521 pers 1.218 -> pick hankel_q90; test horizon(0.5) hankel_q15 3, hankel_q30 7, hankel_q45 10, hankel_q60 11, hankel_q90 12, analog 12, persistence 2 (71 s)
+DM-8: val h1-15 hankel_q15 0.525, hankel_q30 0.417, hankel_q45 0.405, hankel_q60 0.391, hankel_q90 0.378 | analog 0.402 pers 1.115 -> pick hankel_q90; test horizon(0.5) hankel_q15 5, hankel_q30 12, hankel_q45 13, hankel_q60 15, hankel_q90 22, analog 24, persistence 2 (88 s)
+done in 89 s

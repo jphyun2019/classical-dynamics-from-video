@@ -1,0 +1,285 @@
+{
+ "what": "audit of the lab's image-estimated reference values (NOT ground truth)",
+ "rejected_frames": {
+  "fraction": 0.10533333333333333,
+  "n": 6952,
+  "per_recording_fraction": {
+   "min": 0.0,
+   "median": 0.08333333333333333,
+   "max": 0.403030303030303,
+   "n_recordings_over_25pct": 11,
+   "top5": {
+    "63": 0.403030303030303,
+    "56": 0.3939393939393939,
+    "98": 0.39090909090909093,
+    "33": 0.3803030303030303,
+    "34": 0.35454545454545455
+   }
+  },
+  "pose_summary": "rejections border strongly bent poses: |theta2 - theta1| > 120 deg on 46 % of the accepted frames next to a rejected run vs 12 % of all labeled frames; only 2.9 % of those border frames are folded (> 160 deg; 0.2 % of labeled frames)",
+  "pose_next_to_rejections": {
+   "frac_folded_gt160deg_border": 0.028685258964143426,
+   "frac_folded_gt160deg_all_accepted": 0.0021846633247527437,
+   "frac_gt120deg_border": 0.4571049136786189,
+   "frac_gt120deg_all_accepted": 0.12317097954206747,
+   "frac_straight_lt20deg_border": 0.10172642762284197,
+   "frac_straight_lt20deg_all_accepted": 0.19262295081967212,
+   "median_abs_relative_angle_deg_border": 101.83011918564853,
+   "median_abs_relative_angle_deg_all_accepted": 47.217200185135695,
+   "note": "border = accepted frame immediately before/after a rejected run; folded (arm 2 doubled back over arm 1) = |wrap(theta2 - theta1)| > 160 deg; straight = < 20 deg"
+  }
+ },
+ "velocities": {
+  "omega1": {
+   "min": -12.955149457802303,
+   "max": 12.959450820699715,
+   "max_abs": 12.959450820699715,
+   "n_finite": 56481,
+   "n_exactly_at_max_abs": 1,
+   "n_within_0.01_of_max_abs": 7,
+   "n_within_0.1_of_max_abs": 61,
+   "n_within_1pct_of_max_abs": 78,
+   "percentiles_abs": {
+    "50": 3.9754495498475775,
+    "90": 8.696408371502326,
+    "98": 11.51129135758452,
+    "99": 12.114008650412922,
+    "99.9": 12.867535894727673
+   },
+   "histogram_top_20pct_of_range": {
+    "counts": [
+     194,
+     166,
+     173,
+     198,
+     157,
+     162,
+     157,
+     133,
+     119,
+     123,
+     110,
+     139,
+     100,
+     122,
+     93,
+     102,
+     78,
+     81,
+     74,
+     78
+    ],
+    "edges": [
+     10.367560656559773,
+     10.49715516476677,
+     10.626749672973768,
+     10.756344181180765,
+     10.88593868938776,
+     11.015533197594758,
+     11.145127705801755,
+     11.274722214008753,
+     11.40431672221575,
+     11.533911230422747,
+     11.663505738629745,
+     11.79310024683674,
+     11.922694755043738,
+     12.052289263250735,
+     12.181883771457732,
+     12.31147827966473,
+     12.441072787871725,
+     12.570667296078723,
+     12.70026180428572,
+     12.829856312492717,
+     12.959450820699715
+    ]
+   }
+  },
+  "omega2": {
+   "min": -29.055452475602817,
+   "max": 29.059004655499816,
+   "max_abs": 29.059004655499816,
+   "n_finite": 56481,
+   "n_exactly_at_max_abs": 1,
+   "n_within_0.01_of_max_abs": 3,
+   "n_within_0.1_of_max_abs": 27,
+   "n_within_1pct_of_max_abs": 87,
+   "percentiles_abs": {
+    "50": 8.005543491988123,
+    "90": 19.795308708279908,
+    "98": 25.920402269687337,
+    "99": 27.29901975836954,
+    "99.9": 28.86010905524221
+   },
+   "histogram_top_20pct_of_range": {
+    "counts": [
+     220,
+     209,
+     171,
+     183,
+     169,
+     157,
+     148,
+     154,
+     149,
+     139,
+     112,
+     114,
+     133,
+     91,
+     90,
+     118,
+     93,
+     71,
+     103,
+     87
+    ],
+    "edges": [
+     23.247203724399853,
+     23.537793770954853,
+     23.82838381750985,
+     24.11897386406485,
+     24.409563910619845,
+     24.700153957174845,
+     24.99074400372984,
+     25.28133405028484,
+     25.571924096839837,
+     25.862514143394836,
+     26.153104189949836,
+     26.443694236504832,
+     26.73428428305983,
+     27.02487432961483,
+     27.315464376169828,
+     27.606054422724824,
+     27.896644469279824,
+     28.18723451583482,
+     28.47782456238982,
+     28.768414608944816,
+     29.059004655499816
+    ]
+   }
+  },
+  "verdict": "NOT clipped. The lab's eval_physics_double_pendulum/__init__.py:81-92 sets omega1, omega2, kinetic and total energy to NaN on every frame where |omega1| >= 98th pct of |omega1| or |omega2| >= 98th pct of |omega2| (percentiles over all raw velocities). The observed bounds are the largest values just below those thresholds; only one value sits exactly at each bound (it is the maximum), and there is no pile-up at the bound.",
+  "frames_with_velocity_nan": {
+   "rejected": 0.10533333333333333,
+   "accepted_but_isolated (no spline possible)": 0.004742424242424242,
+   "accepted_removed_by_98th_pct_cut": 0.034151515151515155,
+   "total": 0.14422727272727273,
+   "omega1_and_omega2_nan_together": true
+  },
+  "energy_nan_matches_velocity_nan": true,
+  "potential_energy_finite_fraction": 0.8946666666666667,
+  "consequence": "the fastest ~4% of accepted frames have no velocity or energy label: velocity R^2 and energy statistics are computed on a range with the top 2% of each |omega| removed"
+ },
+ "energy": {
+  "definition": "excess energy = lab total energy - E_rest (rod model, hanging at rest), median over each second's frames with a finite value; frames with high velocity have NaN energy (98th-pct cut), so high-energy seconds are biased LOW",
+  "E_rest_J": -0.5812425,
+  "min_observed_total_energy_J": -0.5754635712500216,
+  "frac_recordings_last_second_below_first": 1.0,
+  "median_excess_first_second_J": 0.5798067954838698,
+  "median_excess_last_second_J": 0.23451384296417394,
+  "median_ratio_last_over_first": 0.37500233190547194,
+  "decay_rate_per_s": {
+   "median": 0.10021394255537412,
+   "q25": 0.06842427602629889,
+   "q75": 0.11758859050900254,
+   "min": 0.03451272684254502,
+   "max": 0.18857317685823144,
+   "n_negative (energy rising)": 0
+  },
+  "half_life_s_at_median_rate": 6.916674096290948,
+  "fit_r2_log_linear": {
+   "median": 0.9861531975395796,
+   "q25": 0.9742841644291218
+  },
+  "median_excess_by_second_J": [
+   0.5798067954838698,
+   0.5399651385452079,
+   0.5258518426220751,
+   0.4571706596437966,
+   0.4105286653391075,
+   0.372096280362363,
+   0.32767635239130616,
+   0.3012965638091029,
+   0.2734817604755544,
+   0.2609761842556663,
+   0.23451384296417394
+  ],
+  "rejected_fraction_by_second": [
+   0.1813333333333334,
+   0.14366666666666672,
+   0.14466666666666667,
+   0.128,
+   0.10266666666666666,
+   0.09016666666666667,
+   0.09583333333333333,
+   0.08366666666666665,
+   0.06783333333333331,
+   0.06299999999999999,
+   0.05783333333333331
+  ],
+  "velocity_nan_fraction_by_second": [
+   0.2848333333333332,
+   0.2315000000000001,
+   0.21266666666666662,
+   0.17650000000000002,
+   0.14366666666666672,
+   0.11733333333333336,
+   0.11800000000000001,
+   0.09683333333333334,
+   0.07416666666666666,
+   0.06966666666666665,
+   0.06133333333333331
+  ],
+  "frac_seconds_above_arm2_flip_energy": 0.7927272727272727,
+  "corr_rejected_fraction_vs_excess_energy_per_second": 0.4733191617528264,
+  "stationary": false
+ },
+ "normal_modes": {
+  "omega_rad_s": [
+   6.40444972152518,
+   14.006738805520369
+  ],
+  "f_hz": [
+   1.019299830964245,
+   2.2292417174956363
+  ],
+  "mode_shape_theta2_over_theta1": [
+   1.7300830184249743,
+   -2.90060265267131
+  ],
+  "mass_matrix": [
+   [
+    0.008324460666666665,
+    0.002018225
+   ],
+   [
+    0.002018225,
+    0.0011880733333333334
+   ]
+  ],
+  "stiffness_matrix": [
+   [
+    0.48466305,
+    0.0
+   ],
+   [
+    0.0,
+    0.09657945
+   ]
+  ],
+  "params": {
+   "L1": 0.205,
+   "L2": 0.179,
+   "w1": 0.038,
+   "w2": 0.038,
+   "m1": 0.262,
+   "m2": 0.11,
+   "g": 9.81,
+   "source": "external/lab_repo/utils/analysis/eval_physics_double_pendulum/physics_estimator.py:10-14, rod model of calc_energy()"
+  },
+  "E_rest_J": -0.5812425,
+  "E_flip_arm2_J": 0.19315890000000002,
+  "E_flip_arm1_J": 0.9693261
+ },
+ "runtime_s": 0.061116933822631836
+}

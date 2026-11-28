@@ -3,7 +3,8 @@
 All three methods used for dynamics have an out-of-sample map:
   PCA            projection onto the training components
   Isomap         scikit-learn's transform (geodesic distances through the training kNN graph)
-  DiffusionMap   Nystrom extension; coordinates = the d eigenvectors with the largest Dsilva r_k
+  DiffusionMap   Nystrom extension; coordinates = the d eigenvectors with the largest Dsilva r_k,
+                 skipping spike-like eigenvectors and capping r_k at 1 (guard added in Phase 4)
 
 Usage:
     emb = make_embedder("dm", d=4).fit(X_train)
@@ -73,14 +74,27 @@ class IsomapEmbedder(_Base):
 class DiffusionMapEmbedder(_Base):
     name = "Diffusion map"
 
-    def __init__(self, d: int = 2, n_evecs: int = 40, n_check: int = 40):
-        self.d, self.n_evecs, self.n_check = d, n_evecs, n_check
+    def __init__(self, d: int = 2, n_evecs: int = 40, n_check: int = 40, eps_scale: float = 1.0,
+                 guard: bool = True):
+        """eps_scale multiplies the rule-B bandwidth (Phase 4 bandwidth sweep); 1.0 = rule B exactly.
+
+        guard (default since Phase 4): select coordinates with dmap.select_coordinates_guarded, which
+        skips spike-like eigenvectors and caps r_k at 1. It selects the same eigenvectors as the plain
+        rule in every Phase 2-3 setting; guard=False restores the plain rule.
+        """
+        self.d, self.n_evecs, self.n_check, self.eps_scale = d, n_evecs, n_check, float(eps_scale)
+        self.guard = bool(guard)
 
     def fit(self, X: np.ndarray):
         self.X_train = np.asarray(X, dtype=np.float64)
-        self.dm = dmap.diffusion_map(D2=squared_distances(self.X_train), n_evecs=self.n_evecs, eps="knn")
+        D2 = squared_distances(self.X_train)
+        eps = dmap.knn_bandwidth(D2, k=10) * self.eps_scale    # = what eps="knn" uses when scale is 1
+        self.dm = dmap.diffusion_map(D2=D2, n_evecs=self.n_evecs, eps=eps)
         self.r = dmap.local_linear_residuals(self.dm["psi"], n_check=self.n_check)
-        self.selected = dmap.select_coordinates(self.r, self.d)            # 0-based into psi[:, 1:]
+        if self.guard:                                                     # 0-based into psi[:, 1:]
+            self.selected, self.guard_info = dmap.select_coordinates_guarded(self.r, self.dm["psi"][:, 1:], self.d)
+        else:
+            self.selected, self.guard_info = dmap.select_coordinates(self.r, self.d), None
         self.Y_train = self.dm["psi"][:, 1:][:, self.selected]
         return self
 
@@ -88,7 +102,9 @@ class DiffusionMapEmbedder(_Base):
         return dmap.nystrom(self.dm, self.X_train, X)[:, 1:][:, self.selected]
 
     def info(self) -> dict:
-        return {**super().info(), "eps": self.dm["eps"], "selected_eigenvectors": (self.selected + 1).tolist(),
+        return {**super().info(), "eps": self.dm["eps"], "eps_scale": self.eps_scale,
+                "guard": self.guard, "guard_info": self.guard_info,
+                "selected_eigenvectors": (self.selected + 1).tolist(),
                 "r_selected": self.r[self.selected].tolist(), "lambda_selected": self.dm["lam"][1:][self.selected].tolist()}
 
 

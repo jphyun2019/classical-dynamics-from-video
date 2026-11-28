@@ -37,7 +37,10 @@ failure. Phase 4 sweeps eps around rule B.
 Harmonics (Dsilva et al. 2018): psi_k can be a mere function of earlier eigenvectors (e.g.
 psi_2 = cos(2 * angle) when psi_1 = cos(angle)), which adds no new direction. For each k we fit
 psi_k from (psi_1 .. psi_{k-1}) by leave-one-out local linear regression; the normalised
-residual r_k is ~0 for a harmonic and ~1 for a genuinely new coordinate.
+residual r_k is ~0 for a harmonic and ~1 for a genuinely new coordinate. Phase 4 found that r_k also
+rewards junk: spikes on a few points (tiny bandwidth) score ~1 and pure noise can score > 1, beating
+psi_1. select_coordinates_guarded (used by embedders.DiffusionMapEmbedder) skips spike-like
+eigenvectors and caps r_k at 1; it changes no selection in any Phase 2-3 setting.
 
 Nystrom extension: a new point y gets psi_k(y) = (1 / lam_k) sum_j p(y, x_j) psi_k(x_j), using the
 same kernel, the same alpha-normalisation (with the training q_j) and row normalisation. For a
@@ -224,3 +227,52 @@ def select_coordinates(r: np.ndarray, d: int, method: str = "top", threshold: fl
             raise RuntimeError(f"only {len(keep)} eigenvectors pass r > {threshold}; need {d}")
         return keep[:d]
     raise ValueError(method)
+
+
+# --- guard against junk eigenvectors (Phase 4, user decision 2026-11-27) ------------------------
+LOCALIZATION_MAX = 30.0   # skip eigenvectors concentrated on fewer than about n / 30 points
+
+
+def localization(psi_cols: np.ndarray) -> np.ndarray:
+    """n * sum(p^4) / (sum p^2)^2 per column of the centered eigenvectors.
+
+    About 1.5 for a smooth wave (cos), 3 for Gaussian noise, and n / m for a vector concentrated on
+    m of the n points. Measured (Phase 4): every eigenvector ever selected in Phases 2-3 and on the
+    double pendulum has <= 6.3; the spikes that broke the noise and small-bandwidth sweeps have
+    266 to 4000.
+    """
+    p = np.asarray(psi_cols, dtype=np.float64)
+    p = p - p.mean(axis=0)
+    return len(p) * (p**4).sum(axis=0) / (p**2).sum(axis=0) ** 2
+
+
+def select_coordinates_guarded(r: np.ndarray, psi_cols: np.ndarray, d: int,
+                               max_localization: float = LOCALIZATION_MAX) -> tuple[np.ndarray, dict]:
+    """Top-r_k selection (select_coordinates "top") with two guards against junk eigenvectors.
+
+    The Dsilva score r_k measures how hard psi_k is to predict from earlier eigenvectors, so it also
+    rewards vectors that are unpredictable for the wrong reason (Phase 4 review):
+      1. Spikes: a vector living on a handful of points (tiny bandwidth, or one noise-isolated pair)
+         gets r ~ 1. Guard: skip eigenvectors with localization() > max_localization.
+      2. Noise: the leave-one-out fit of an unpredictable vector is worse than predicting 0, so pure
+         noise can score r > 1 and beat psi_1 (r = 1 by definition). Guard: cap r at 1, ties going
+         to the earlier (slower) eigenvector.
+    Checked on every Phase 2-3 setting and both double-pendulum lags: the selected eigenvectors are
+    unchanged. If fewer than d eigenvectors pass guard 1, the rest are filled with the best of the
+    skipped ones (by raw r) and info["n_ineligible_selected"] says how many.
+
+    psi_cols: the eigenvector columns matching r (psi[:, 1:], constant column excluded).
+    Returns (0-based indices in eigenvector order, info dict).
+    """
+    r = np.asarray(r, dtype=np.float64)
+    K = localization(np.asarray(psi_cols)[:, :len(r)])
+    eligible = K <= max_localization
+    if d > len(r):
+        raise ValueError(f"asked for {d} coordinates but only {len(r)} r_k values")
+    key = np.where(eligible, np.minimum(r, 1.0), r)
+    order = np.lexsort((np.arange(len(r)), -key, ~eligible))   # eligible first, then score, then index
+    sel = np.sort(order[:d])
+    info = {"max_localization": float(max_localization), "localization_selected": K[sel].tolist(),
+            "n_eligible": int(eligible.sum()), "n_ineligible_selected": int((~eligible[sel]).sum()),
+            "n_r_above_1": int((r > 1).sum())}
+    return sel, info

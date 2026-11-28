@@ -1,0 +1,1581 @@
+{
+ "normal_modes_rod_model": {
+  "f_hz": [
+   1.019299830964245,
+   2.2292417174956363
+  ],
+  "shape_theta2_over_theta1": [
+   1.7300830184249743,
+   -2.90060265267131
+  ]
+ },
+ "settings": {
+  "window": 120,
+  "q": 15,
+  "energy_fractions": [
+   0.1,
+   0.05,
+   0.025
+  ],
+  "rank": "Gavish-Donoho"
+ },
+ "reference_angles": {
+  "0.1": {
+   "energy_cut_excess_J": 0.14414224058088368,
+   "n_windows": 27,
+   "n_windows_all_finite": 27,
+   "theta1_abs_p95_deg": 32.61924428222071,
+   "theta2_abs_p95_deg": 84.28940678731374,
+   "rank": 10,
+   "n_rows": 31,
+   "gd_reliable": true,
+   "fundamental_hz": 1.0714536299572577,
+   "top_modes": [
+    {
+     "f_hz": 1.6326064958467246,
+     "sigma": -0.46369186484939123,
+     "amplitude": 1.7872236628153322,
+     "shape_theta2_over_theta1": {
+      "abs": 2.708949868664985,
+      "phase_deg": -179.30305434482494,
+      "real": -2.708749459221202
+     },
+     "amplitude_rel": 1.0,
+     "ratio_to_fundamental": 1.5237304258438626,
+     "possible_harmonic": false
+    },
+    {
+     "f_hz": 1.0714536299572577,
+     "sigma": -0.054617442394011076,
+     "amplitude": 1.674512219942455,
+     "shape_theta2_over_theta1": {
+      "abs": 2.1954438108301373,
+      "phase_deg": -2.1478320173400287,
+      "real": 2.1939014114871918
+     },
+     "amplitude_rel": 0.9369348978429884,
+     "ratio_to_fundamental": 1.0,
+     "possible_harmonic": false
+    },
+    {
+     "f_hz": 2.1015892597973718,
+     "sigma": -7.02138062194272,
+     "amplitude": 0.4570204303614398,
+     "shape_theta2_over_theta1": {
+      "abs": 3.0210168069806085,
+      "phase_deg": 174.03792544889646,
+      "real": -3.0046757264405026
+     },
+     "amplitude_rel": 0.25571529734645315,
+     "ratio_to_fundamental": 1.9614374351237283,
+     "possible_harmonic": true
+    },
+    {
+     "f_hz": 5.155613153518982,
+     "sigma": -3.9818047834525023,
+     "amplitude": 0.0754790169617064,
+     "shape_theta2_over_theta1": {
+      "abs": 1.667255062052848,
+      "phase_deg": 167.25988105834745,
+      "real": -1.626207854011325
+     },
+     "amplitude_rel": 0.04223255238396281,
+     "ratio_to_fundamental": 4.8117930719266395,
+     "possible_harmonic": false
+    }
+   ]
+  },
+  "0.05": {
+   "energy_cut_excess_J": 0.10857470570835197,
+   "n_windows": 13,
+   "n_windows_all_finite": 13,
+   "theta1_abs_p95_deg": 29.054598379399486,
+   "theta2_abs_p95_deg": 71.5650410999269,
+   "rank": 9,
+   "n_rows": 31,
+   "gd_reliable": true,
+   "fundamental_hz": 1.0813505668871013,
+   "top_modes": [
+    {
+     "f_hz": 1.7622221654148673,
+     "sigma": -0.1544957445811821,
+     "amplitude": 1.4907894598806681,
+     "shape_theta2_over_theta1": {
+      "abs": 2.7993242728913224,
+      "phase_deg": -179.5588719537165,
+      "real": -2.799241305937487
+     },
+     "amplitude_rel": 1.0,
+     "ratio_to_fundamental": 1.6296492732119245,
+     "possible_harmonic": false
+    },
+    {
+     "f_hz": 1.0813505668871013,
+     "sigma": -0.05725544584182191,
+     "amplitude": 1.3485353553610357,
+     "shape_theta2_over_theta1": {
+      "abs": 2.1980391947176177,
+      "phase_deg": -0.4235245048901643,
+      "real": 2.197979144403813
+     },
+     "amplitude_rel": 0.9045780049108885,
+     "ratio_to_fundamental": 1.0,
+     "possible_harmonic": false
+    },
+    {
+     "f_hz": 4.471960988724054,
+     "sigma": -2.542192993350823,
+     "amplitude": 0.08257465745267883,
+     "shape_theta2_over_theta1": {
+      "abs": 2.059847183874712,
+      "phase_deg": -179.6863469367699,
+      "real": -2.059816319482887
+     },
+     "amplitude_rel": 0.055389885476711524,
+     "ratio_to_fundamental": 4.1355330321761885,
+     "possible_harmonic": false
+    }
+   ]
+  },
+  "0.025": {
+   "energy_cut_excess_J": 0.08071594696252246,
+   "n_windows": 8,
+   "n_windows_all_finite": 8,
+   "theta1_abs_p95_deg": 25.416429770626248,
+   "theta2_abs_p95_deg": 61.38952902510597,
+   "rank": 8,
+   "n_rows": 31,
+   "gd_reliable": true,
+   "fundamental_hz": 1.082424134909044,
+   "top_modes": [
+    {
+     "f_hz": 1.8063949171932467,
+     "sigma": -0.14225530952179177,
+     "amplitude": 1.3622207260988473,
+     "shape_theta2_over_theta1": {
+      "abs": 2.837167234706084,
+      "phase_deg": -179.51970095301823,
+      "real": -2.8370675495296567
+     },
+     "amplitude_rel": 1.0,
+     "ratio_to_fundamental": 1.66884205454735,
+     "possible_harmonic": false
+    },
+    {
+     "f_hz": 1.082424134909044,
+     "sigma": -0.05272106542398278,
+     "amplitude": 1.198643454788059,
+     "shape_theta2_over_theta1": {
+      "abs": 2.011479855618672,
+      "phase_deg": -2.6254704366483206,
+      "real": 2.009368415846664
+     },
+     "amplitude_rel": 0.8799186738413208,
+     "ratio_to_fundamental": 1.0,
+     "possible_harmonic": false
+    },
+    {
+     "f_hz": 4.607205165530137,
+     "sigma": -2.6780085179461084,
+     "amplitude": 0.06445472656869725,
+     "shape_theta2_over_theta1": {
+      "abs": 2.2629586502265724,
+      "phase_deg": 172.9801841836121,
+      "real": -2.2459953845940777
+     },
+     "amplitude_rel": 0.04731591975794105,
+     "ratio_to_fundamental": 4.256376975479468,
+     "possible_harmonic": false
+    }
+   ]
+  }
+ },
+ "embeddings": {
+  "4": {
+   "PCA-15": {
+    "0.1": {
+     "rank": 96,
+     "n_rows": 226,
+     "gd_reliable": true,
+     "n_windows": 38,
+     "fundamental_hz": 1.0790136579204044,
+     "top_modes": [
+      {
+       "f_hz": 1.0790136579204044,
+       "sigma": -0.04434687003872364,
+       "amplitude": 5.2913154525912915,
+       "amplitude_rel": 1.0,
+       "ratio_to_fundamental": 1.0,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 2.1450717582230405,
+       "sigma": -0.28592800507745697,
+       "amplitude": 3.6102511547795886,
+       "amplitude_rel": 0.6822974716072837,
+       "ratio_to_fundamental": 1.987993147702377,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 7.328519666661103,
+       "sigma": -4.868663645240705,
+       "amplitude": 3.1234266421998256,
+       "amplitude_rel": 0.5902930320796135,
+       "ratio_to_fundamental": 6.791869234338928,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 7.3113020211378945,
+       "sigma": -4.393972187269258,
+       "amplitude": 3.1088279939380628,
+       "amplitude_rel": 0.5875340492912005,
+       "ratio_to_fundamental": 6.775912396909834,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 0.6114648746827959,
+       "sigma": -4.752413433994029,
+       "amplitude": 2.7291855963795495,
+       "amplitude_rel": 0.5157858420712751,
+       "ratio_to_fundamental": 0.5666887255730194,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 3.2158568465419277,
+       "sigma": -0.46739177753099465,
+       "amplitude": 2.5722533406595702,
+       "amplitude_rel": 0.4861273843349998,
+       "ratio_to_fundamental": 2.9803671370943405,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 4.2964916033116065,
+       "sigma": -1.2789356166618182,
+       "amplitude": 2.518077342636261,
+       "amplitude_rel": 0.475888720904571,
+       "ratio_to_fundamental": 3.9818695266492594,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 5.205734211452429,
+       "sigma": -9.036120430644143,
+       "amplitude": 2.4469769775418944,
+       "amplitude_rel": 0.46245153959655677,
+       "ratio_to_fundamental": 4.8245304155699955,
+       "possible_harmonic": false
+      }
+     ],
+     "energy_cut_excess_J": 0.14362780643992168
+    },
+    "0.05": {
+     "rank": 89,
+     "n_rows": 226,
+     "gd_reliable": true,
+     "n_windows": 19,
+     "fundamental_hz": 1.0801077358710043,
+     "top_modes": [
+      {
+       "f_hz": 0.0028307736828978463,
+       "sigma": -0.22368583467427738,
+       "amplitude": 10.42578947057753,
+       "amplitude_rel": 1.0,
+       "ratio_to_fundamental": 0.002620825301852964,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.0801077358710043,
+       "sigma": -0.05193128201710159,
+       "amplitude": 5.746632541284748,
+       "amplitude_rel": 0.5511939942296203,
+       "ratio_to_fundamental": 1.0,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 2.155572484734522,
+       "sigma": -0.14157639747108833,
+       "amplitude": 3.629022111883739,
+       "amplitude_rel": 0.3480812769263325,
+       "ratio_to_fundamental": 1.9957013667680639,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 1.1152887364114468,
+       "sigma": -0.889875636529219,
+       "amplitude": 2.8087566798982704,
+       "amplitude_rel": 0.2694046995505541,
+       "ratio_to_fundamental": 1.0325717512911545,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 3.223416549389316,
+       "sigma": -0.26903506490308937,
+       "amplitude": 2.6322533416560705,
+       "amplitude_rel": 0.25247520574672205,
+       "ratio_to_fundamental": 2.984347248276985,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 0.9675138544979102,
+       "sigma": -4.117821293956592,
+       "amplitude": 2.355744688354033,
+       "amplitude_rel": 0.22595360236288542,
+       "ratio_to_fundamental": 0.8957568049614071,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.7749077684614654,
+       "sigma": -0.4351518436855254,
+       "amplitude": 2.3298712029183384,
+       "amplitude_rel": 0.22347192119056636,
+       "ratio_to_fundamental": 1.6432691939107082,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 0.498278986346235,
+       "sigma": -6.741745970908497,
+       "amplitude": 2.127589839827874,
+       "amplitude_rel": 0.20406990241190984,
+       "ratio_to_fundamental": 0.461323412283887,
+       "possible_harmonic": false
+      }
+     ],
+     "energy_cut_excess_J": 0.1084043234832096
+    },
+    "0.025": {
+     "rank": 84,
+     "n_rows": 226,
+     "gd_reliable": true,
+     "n_windows": 10,
+     "fundamental_hz": 1.0840390961831494,
+     "top_modes": [
+      {
+       "f_hz": 3.428805777613587,
+       "sigma": -2.1514293020597575,
+       "amplitude": 7.033284657421715,
+       "amplitude_rel": 1.0,
+       "ratio_to_fundamental": 3.1629908826040043,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.0840390961831494,
+       "sigma": -0.048589513338660704,
+       "amplitude": 6.007566499460798,
+       "amplitude_rel": 0.8541622857709091,
+       "ratio_to_fundamental": 1.0,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 3.4515068874733617,
+       "sigma": -1.6206368855404574,
+       "amplitude": 5.618286222607269,
+       "amplitude_rel": 0.7988139960578303,
+       "ratio_to_fundamental": 3.183932110590803,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 0.01589234766091758,
+       "sigma": -0.14577694153395568,
+       "amplitude": 5.04776162704627,
+       "amplitude_rel": 0.717696193587122,
+       "ratio_to_fundamental": 0.01466030857823651,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 2.1616502545651564,
+       "sigma": -0.09119942732421574,
+       "amplitude": 3.3128358153949105,
+       "amplitude_rel": 0.47102257007316134,
+       "ratio_to_fundamental": 1.994070381941228,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 3.706567980893672,
+       "sigma": -1.9754832688408974,
+       "amplitude": 3.2242428139830883,
+       "amplitude_rel": 0.4584263215595545,
+       "ratio_to_fundamental": 3.419219836207313,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 4.2050506838561965,
+       "sigma": -5.293262653640451,
+       "amplitude": 2.772341106102148,
+       "amplitude_rel": 0.39417444922788636,
+       "ratio_to_fundamental": 3.8790581434396434,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 4.4344212507490965,
+       "sigma": -3.432795075934386,
+       "amplitude": 2.549095894093387,
+       "amplitude_rel": 0.3624332041507109,
+       "ratio_to_fundamental": 4.090646976075388,
+       "possible_harmonic": true
+      }
+     ],
+     "energy_cut_excess_J": 0.08040339080088128
+    }
+   },
+   "Isomap-k5-8": {
+    "0.1": {
+     "rank": 39,
+     "n_rows": 121,
+     "gd_reliable": true,
+     "n_windows": 38,
+     "fundamental_hz": 1.0657580631404366,
+     "top_modes": [
+      {
+       "f_hz": 1.0657580631404366,
+       "sigma": -0.08050133187404176,
+       "amplitude": 38.11564164145006,
+       "amplitude_rel": 1.0,
+       "ratio_to_fundamental": 1.0,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 2.176047320846833,
+       "sigma": -0.9378102401946932,
+       "amplitude": 23.114258454668825,
+       "amplitude_rel": 0.6064244876710272,
+       "ratio_to_fundamental": 2.04178358682527,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 0.6543339713083489,
+       "sigma": -4.814808938477907,
+       "amplitude": 22.132179436403774,
+       "amplitude_rel": 0.5806587134121713,
+       "ratio_to_fundamental": 0.6139610798535674,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 4.692789479494269,
+       "sigma": -5.559053351993326,
+       "amplitude": 19.97625056110693,
+       "amplitude_rel": 0.52409587510087,
+       "ratio_to_fundamental": 4.403240887210527,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 4.68966904394263,
+       "sigma": -5.060956780859559,
+       "amplitude": 19.763822799283915,
+       "amplitude_rel": 0.5185226313438502,
+       "ratio_to_fundamental": 4.400312984847354,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.0978069943386664,
+       "sigma": -2.6167959467152127,
+       "amplitude": 16.940620971236346,
+       "amplitude_rel": 0.44445325440392774,
+       "ratio_to_fundamental": 1.030071488367437,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.7185593174020697,
+       "sigma": -0.7898380637533188,
+       "amplitude": 16.154227166836414,
+       "amplitude_rel": 0.42382146728100695,
+       "ratio_to_fundamental": 1.6125229325856973,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 3.283163557907574,
+       "sigma": -1.5048185325707362,
+       "amplitude": 13.961749027394633,
+       "amplitude_rel": 0.36629972436857755,
+       "ratio_to_fundamental": 3.0805899307326623,
+       "possible_harmonic": true
+      }
+     ],
+     "energy_cut_excess_J": 0.14362780643992168
+    },
+    "0.05": {
+     "rank": 37,
+     "n_rows": 121,
+     "gd_reliable": true,
+     "n_windows": 19,
+     "fundamental_hz": 1.0696718779611865,
+     "top_modes": [
+      {
+       "f_hz": 0.2900783500103584,
+       "sigma": -3.5238171788108286,
+       "amplitude": 150.70065156719832,
+       "amplitude_rel": 1.0,
+       "ratio_to_fundamental": 0.2711844220521651,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 0.5297599625396,
+       "sigma": -4.7723824014735765,
+       "amplitude": 80.80730386399075,
+       "amplitude_rel": 0.5362107132493604,
+       "ratio_to_fundamental": 0.4952546415909633,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.0696718779611865,
+       "sigma": -0.10009053714988682,
+       "amplitude": 38.940221865273244,
+       "amplitude_rel": 0.2583945156196592,
+       "ratio_to_fundamental": 1.0,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 3.3181368160781717,
+       "sigma": -2.230345799841738,
+       "amplitude": 24.12092183282615,
+       "amplitude_rel": 0.16005851057697973,
+       "ratio_to_fundamental": 3.1020136963894003,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 2.239093943735341,
+       "sigma": -0.7031700946589594,
+       "amplitude": 19.84180808339339,
+       "amplitude_rel": 0.1316637179537728,
+       "ratio_to_fundamental": 2.0932530712157207,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 3.2102893362213614,
+       "sigma": -2.483281480040746,
+       "amplitude": 19.619051989304758,
+       "amplitude_rel": 0.13018558171632394,
+       "ratio_to_fundamental": 3.001190741164692,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 1.641822228919005,
+       "sigma": -3.772571599610364,
+       "amplitude": 18.579357210366478,
+       "amplitude_rel": 0.12328650883159474,
+       "ratio_to_fundamental": 1.5348839796072298,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.7814445607950498,
+       "sigma": -0.4993576699361408,
+       "amplitude": 14.140888569054288,
+       "amplitude_rel": 0.09383428951366399,
+       "ratio_to_fundamental": 1.6654121675055296,
+       "possible_harmonic": false
+      }
+     ],
+     "energy_cut_excess_J": 0.1084043234832096
+    },
+    "0.025": {
+     "rank": 35,
+     "n_rows": 121,
+     "gd_reliable": true,
+     "n_windows": 10,
+     "fundamental_hz": 1.07675403303604,
+     "top_modes": [
+      {
+       "f_hz": 0.5870460373687801,
+       "sigma": -3.9110321273763122,
+       "amplitude": 49.264612050692705,
+       "amplitude_rel": 1.0,
+       "ratio_to_fundamental": 0.5451997571938801,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.07675403303604,
+       "sigma": -0.08097207073031831,
+       "amplitude": 37.66225121155206,
+       "amplitude_rel": 0.7644889433575169,
+       "ratio_to_fundamental": 1.0,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.1457469941617353,
+       "sigma": -7.014088755152567,
+       "amplitude": 28.542693796232598,
+       "amplitude_rel": 0.5793751865306987,
+       "ratio_to_fundamental": 1.0640749502754694,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.533372734330585,
+       "sigma": -3.0529415183859685,
+       "amplitude": 17.844654236231268,
+       "amplitude_rel": 0.3622205370838875,
+       "ratio_to_fundamental": 1.4240696456989836,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 2.2386196406955983,
+       "sigma": -0.8177381790677695,
+       "amplitude": 17.608949377431493,
+       "amplitude_rel": 0.35743607113585085,
+       "ratio_to_fundamental": 2.079044584011017,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.810969520955381,
+       "sigma": -0.39922828322077003,
+       "amplitude": 16.16277445134607,
+       "amplitude_rel": 0.32808082269509736,
+       "ratio_to_fundamental": 1.681878558512691,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 3.165203002187676,
+       "sigma": -1.6023637096858652,
+       "amplitude": 11.592186697269161,
+       "amplitude_rel": 0.235304536354431,
+       "ratio_to_fundamental": 2.939578497108572,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 2.401341314246654,
+       "sigma": -2.764383289816426,
+       "amplitude": 9.259254968933494,
+       "amplitude_rel": 0.1879494140622853,
+       "ratio_to_fundamental": 2.2301670024636713,
+       "possible_harmonic": false
+      }
+     ],
+     "energy_cut_excess_J": 0.08040339080088128
+    }
+   },
+   "DM-8": {
+    "0.1": {
+     "rank": 53,
+     "n_rows": 121,
+     "gd_reliable": true,
+     "n_windows": 38,
+     "fundamental_hz": 1.0895069621949771,
+     "top_modes": [
+      {
+       "f_hz": 0.11183228224747091,
+       "sigma": -2.1675464126521935,
+       "amplitude": 5.170936670682955,
+       "amplitude_rel": 1.0,
+       "ratio_to_fundamental": 0.10264485324826911,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.0895069621949771,
+       "sigma": -0.09770864246998122,
+       "amplitude": 4.088426774387306,
+       "amplitude_rel": 0.7906549692567255,
+       "ratio_to_fundamental": 1.0,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 2.4559129382931655,
+       "sigma": -8.675836345710895,
+       "amplitude": 3.3860340814528276,
+       "amplitude_rel": 0.6548202573530291,
+       "ratio_to_fundamental": 2.254150752139625,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 2.1949345991590254,
+       "sigma": -0.46311065513356986,
+       "amplitude": 2.77119443240795,
+       "amplitude_rel": 0.5359173025884192,
+       "ratio_to_fundamental": 2.0146127333936414,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 2.9860513761715253,
+       "sigma": -3.780914690433418,
+       "amplitude": 2.454238382670529,
+       "amplitude_rel": 0.4746216283376729,
+       "ratio_to_fundamental": 2.740736387912264,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.0726436287444328,
+       "sigma": -2.1462892858496834,
+       "amplitude": 2.3860420734166676,
+       "amplitude_rel": 0.46143324224884186,
+       "ratio_to_fundamental": 0.9845220507663662,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.5323200031478952,
+       "sigma": -1.2492219612211628,
+       "amplitude": 2.369371513928359,
+       "amplitude_rel": 0.4582093467440248,
+       "ratio_to_fundamental": 1.406434338024609,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 4.914800438667168,
+       "sigma": -3.5877115032017937,
+       "amplitude": 2.3458126839344815,
+       "amplitude_rel": 0.4536533385207088,
+       "ratio_to_fundamental": 4.511031695259255,
+       "possible_harmonic": false
+      }
+     ],
+     "energy_cut_excess_J": 0.14362780643992168
+    },
+    "0.05": {
+     "rank": 52,
+     "n_rows": 121,
+     "gd_reliable": true,
+     "n_windows": 19,
+     "fundamental_hz": 1.0813859146486162,
+     "top_modes": [
+      {
+       "f_hz": 3.9594714341557524,
+       "sigma": -4.342446224909839,
+       "amplitude": 4.3225884625014155,
+       "amplitude_rel": 1.0,
+       "ratio_to_fundamental": 3.661478645615924,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.0813859146486162,
+       "sigma": -0.04700248310223755,
+       "amplitude": 4.156795346871288,
+       "amplitude_rel": 0.9616449455995203,
+       "ratio_to_fundamental": 1.0,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.720528776933336,
+       "sigma": -1.293738217587041,
+       "amplitude": 4.13631469181275,
+       "amplitude_rel": 0.9569068921770841,
+       "ratio_to_fundamental": 1.5910404913054577,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.5609272626693276,
+       "sigma": -2.9718822799790203,
+       "amplitude": 3.6208887024627003,
+       "amplitude_rel": 0.8376667670017672,
+       "ratio_to_fundamental": 1.4434507066577917,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 0.9199020323948305,
+       "sigma": -3.011300765338532,
+       "amplitude": 3.4940546621156656,
+       "amplitude_rel": 0.8083246167028609,
+       "ratio_to_fundamental": 0.8506695157886738,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 0.11687659407294045,
+       "sigma": -3.086628537548213,
+       "amplitude": 3.453441777669415,
+       "amplitude_rel": 0.7989291156509869,
+       "ratio_to_fundamental": 0.10808037398093735,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 2.1867579924274616,
+       "sigma": -0.5309345012770885,
+       "amplitude": 3.0537926675001845,
+       "amplitude_rel": 0.7064731454293943,
+       "ratio_to_fundamental": 2.022180946510685,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 3.6058699970456503,
+       "sigma": -2.4802386761678115,
+       "amplitude": 2.7344692435927453,
+       "amplitude_rel": 0.6325999496168437,
+       "ratio_to_fundamental": 3.334489517756791,
+       "possible_harmonic": false
+      }
+     ],
+     "energy_cut_excess_J": 0.1084043234832096
+    },
+    "0.025": {
+     "rank": 51,
+     "n_rows": 121,
+     "gd_reliable": true,
+     "n_windows": 10,
+     "fundamental_hz": 1.0843507854255314,
+     "top_modes": [
+      {
+       "f_hz": 1.0843507854255314,
+       "sigma": -0.054081154559941745,
+       "amplitude": 3.942438468694071,
+       "amplitude_rel": 1.0,
+       "ratio_to_fundamental": 1.0,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.741569186755434,
+       "sigma": -0.5605038040538722,
+       "amplitude": 3.1955370828614234,
+       "amplitude_rel": 0.8105483720890999,
+       "ratio_to_fundamental": 1.60609390444808,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 4.3881622014706885,
+       "sigma": -2.509438910299955,
+       "amplitude": 2.661077054482348,
+       "amplitude_rel": 0.6749825204916456,
+       "ratio_to_fundamental": 4.046810552867948,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 4.149589066360362,
+       "sigma": -3.544636049305713,
+       "amplitude": 2.5863301249016333,
+       "amplitude_rel": 0.6560229526571032,
+       "ratio_to_fundamental": 3.826795832247164,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 2.1870561018900903,
+       "sigma": -0.40144156550086546,
+       "amplitude": 2.570031445822944,
+       "amplitude_rel": 0.6518887907144089,
+       "ratio_to_fundamental": 2.0169267466632808,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 3.2119647829207896,
+       "sigma": -0.8649663165999971,
+       "amplitude": 2.409916414317202,
+       "amplitude_rel": 0.6112755933805314,
+       "ratio_to_fundamental": 2.9621085963066087,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 0.7213637679984035,
+       "sigma": -3.9948312588171815,
+       "amplitude": 2.235915358922951,
+       "amplitude_rel": 0.5671402043881728,
+       "ratio_to_fundamental": 0.6652494540457394,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 2.0547549038159763,
+       "sigma": -5.758944714931799,
+       "amplitude": 2.1832295637226444,
+       "amplitude_rel": 0.5537764459887277,
+       "ratio_to_fundamental": 1.8949171535940093,
+       "possible_harmonic": false
+      }
+     ],
+     "energy_cut_excess_J": 0.08040339080088128
+    }
+   }
+  },
+  "8": {
+   "PCA-20": {
+    "0.1": {
+     "rank": 125,
+     "n_rows": 301,
+     "gd_reliable": true,
+     "n_windows": 37,
+     "fundamental_hz": 1.0698644715012577,
+     "top_modes": [
+      {
+       "f_hz": 1.0698644715012577,
+       "sigma": -0.11446674094577175,
+       "amplitude": 6.510423076255061,
+       "amplitude_rel": 1.0,
+       "ratio_to_fundamental": 1.0,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.0963340256074117,
+       "sigma": -0.11344060089959407,
+       "amplitude": 5.845680474495665,
+       "amplitude_rel": 0.8978956368928068,
+       "ratio_to_fundamental": 1.0247410347864074,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 3.3178882681200097,
+       "sigma": -3.1675074624010415,
+       "amplitude": 3.8172472394885424,
+       "amplitude_rel": 0.5863285987374429,
+       "ratio_to_fundamental": 3.1012229646847462,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 2.1498899399720175,
+       "sigma": -0.02830152635863732,
+       "amplitude": 3.5289854925451296,
+       "amplitude_rel": 0.5420516379981682,
+       "ratio_to_fundamental": 2.0094974618189196,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 0.16507834779098768,
+       "sigma": -4.281822121553683,
+       "amplitude": 3.4528936898953715,
+       "amplitude_rel": 0.530363948617845,
+       "ratio_to_fundamental": 0.15429837347467576,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 3.5643953459213717,
+       "sigma": -3.9414931325312503,
+       "amplitude": 3.3241561204759447,
+       "amplitude_rel": 0.5105898774228468,
+       "ratio_to_fundamental": 3.3316325954069046,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 0.688415920053645,
+       "sigma": -4.710382748227306,
+       "amplitude": 3.1457524080874926,
+       "amplitude_rel": 0.48318709417837075,
+       "ratio_to_fundamental": 0.6434608666718733,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 0.4829519875497509,
+       "sigma": -3.28275363709915,
+       "amplitude": 2.970681745683369,
+       "amplitude_rel": 0.45629626690746045,
+       "ratio_to_fundamental": 0.4514141747992265,
+       "possible_harmonic": false
+      }
+     ],
+     "energy_cut_excess_J": 0.14275494172686404
+    },
+    "0.05": {
+     "rank": 114,
+     "n_rows": 301,
+     "gd_reliable": true,
+     "n_windows": 19,
+     "fundamental_hz": 1.088512539813443,
+     "top_modes": [
+      {
+       "f_hz": 1.088512539813443,
+       "sigma": -0.02683548931787568,
+       "amplitude": 7.409760959382351,
+       "amplitude_rel": 1.0,
+       "ratio_to_fundamental": 1.0,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.0810591051514722,
+       "sigma": -0.16076970410445976,
+       "amplitude": 5.197650381934945,
+       "amplitude_rel": 0.7014599270376735,
+       "ratio_to_fundamental": 0.9931526423542643,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 2.157228448184265,
+       "sigma": -0.02526528932110826,
+       "amplitude": 3.879576269751511,
+       "amplitude_rel": 0.5235764407270296,
+       "ratio_to_fundamental": 1.9818131342372833,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 3.210741196456199,
+       "sigma": -0.10427532804721515,
+       "amplitude": 2.8526993089480563,
+       "amplitude_rel": 0.3849920833594403,
+       "ratio_to_fundamental": 2.949659355331339,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 1.7435975330052,
+       "sigma": -0.26736414182047813,
+       "amplitude": 2.0291677915594777,
+       "amplitude_rel": 0.27385064142860305,
+       "ratio_to_fundamental": 1.6018166711281343,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 4.299444715056994,
+       "sigma": -0.3131363838868778,
+       "amplitude": 1.984116928398213,
+       "amplitude_rel": 0.2677707066765621,
+       "ratio_to_fundamental": 3.9498348046535723,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 1.2977965382486614,
+       "sigma": -5.241254098253301,
+       "amplitude": 1.9544870587955294,
+       "amplitude_rel": 0.2637719448048764,
+       "ratio_to_fundamental": 1.1922660426779161,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 0.02943793395927921,
+       "sigma": -1.6203937665029169,
+       "amplitude": 1.932547326737371,
+       "amplitude_rel": 0.2608110217496761,
+       "ratio_to_fundamental": 0.027044184501838164,
+       "possible_harmonic": false
+      }
+     ],
+     "energy_cut_excess_J": 0.10737378074500588
+    },
+    "0.025": {
+     "rank": 102,
+     "n_rows": 301,
+     "gd_reliable": true,
+     "n_windows": 10,
+     "fundamental_hz": 1.082079733457577,
+     "top_modes": [
+      {
+       "f_hz": 0.0063242470158947515,
+       "sigma": -0.002260160621915144,
+       "amplitude": 12.954536478232932,
+       "amplitude_rel": 1.0,
+       "ratio_to_fundamental": 0.005844529585344733,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.082079733457577,
+       "sigma": -0.08235896879262777,
+       "amplitude": 7.91333373731577,
+       "amplitude_rel": 0.610854255620205,
+       "ratio_to_fundamental": 1.0,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.1088309491983328,
+       "sigma": -0.14774143964375003,
+       "amplitude": 5.70174254298831,
+       "amplitude_rel": 0.44013481706340896,
+       "ratio_to_fundamental": 1.0247220374928172,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 2.164631713814903,
+       "sigma": -0.0556848257501065,
+       "amplitude": 4.041484740729775,
+       "amplitude_rel": 0.3119744768576278,
+       "ratio_to_fundamental": 2.0004364252329543,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 0.7688965365849232,
+       "sigma": -1.0100213612780835,
+       "amplitude": 3.236830746291542,
+       "amplitude_rel": 0.24986079214260418,
+       "ratio_to_fundamental": 0.710572902172433,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 3.213781292592985,
+       "sigma": -0.12187663302321322,
+       "amplitude": 2.652681644540697,
+       "amplitude_rel": 0.2047685495345903,
+       "ratio_to_fundamental": 2.9700041440790756,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 0.7361217491411319,
+       "sigma": -1.6673984814455696,
+       "amplitude": 2.3428510628888626,
+       "amplitude_rel": 0.1808517863086399,
+       "ratio_to_fundamental": 0.6802842030771586,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.7893539213079692,
+       "sigma": -0.3008425380417108,
+       "amplitude": 2.3111568489715535,
+       "amplitude_rel": 0.17840521371450935,
+       "ratio_to_fundamental": 1.6536248355658913,
+       "possible_harmonic": false
+      }
+     ],
+     "energy_cut_excess_J": 0.08002621489550041
+    }
+   },
+   "Isomap-k10-8": {
+    "0.1": {
+     "rank": 37,
+     "n_rows": 121,
+     "gd_reliable": true,
+     "n_windows": 37,
+     "fundamental_hz": 1.0854093176947328,
+     "top_modes": [
+      {
+       "f_hz": 0.21439057594930758,
+       "sigma": -6.647863430240823,
+       "amplitude": 23.11487049531448,
+       "amplitude_rel": 1.0,
+       "ratio_to_fundamental": 0.19752048600858252,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.0854093176947328,
+       "sigma": -0.13450697626205452,
+       "amplitude": 22.91246742731918,
+       "amplitude_rel": 0.9912435993082319,
+       "ratio_to_fundamental": 1.0,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 2.18246477162192,
+       "sigma": -0.3942497464485315,
+       "amplitude": 13.013881739358252,
+       "amplitude_rel": 0.5630090699403331,
+       "ratio_to_fundamental": 2.0107297183123407,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 1.3210640557840416,
+       "sigma": -2.657318222930463,
+       "amplitude": 11.70854425121326,
+       "amplitude_rel": 0.5065373069508069,
+       "ratio_to_fundamental": 1.2171114014294706,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.9040624631996204,
+       "sigma": -4.478423514193576,
+       "amplitude": 10.669224566315217,
+       "amplitude_rel": 0.4615740576386933,
+       "ratio_to_fundamental": 1.754234492148639,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.285518599362221,
+       "sigma": -5.622842705496074,
+       "amplitude": 9.628927328914843,
+       "amplitude_rel": 0.4165685172610715,
+       "ratio_to_fundamental": 1.18436296649129,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 3.249292015067587,
+       "sigma": -1.0926141893605164,
+       "amplitude": 9.308869738079943,
+       "amplitude_rel": 0.40272212383655387,
+       "ratio_to_fundamental": 2.9936098410953917,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 2.5132132643225,
+       "sigma": -3.697271201130409,
+       "amplitude": 8.79299509375082,
+       "amplitude_rel": 0.38040425515398024,
+       "ratio_to_fundamental": 2.315452081856304,
+       "possible_harmonic": false
+      }
+     ],
+     "energy_cut_excess_J": 0.14275494172686404
+    },
+    "0.05": {
+     "rank": 36,
+     "n_rows": 121,
+     "gd_reliable": true,
+     "n_windows": 19,
+     "fundamental_hz": 1.0745365841502967,
+     "top_modes": [
+      {
+       "f_hz": 1.0745365841502967,
+       "sigma": -0.05734003014017762,
+       "amplitude": 21.280450871977553,
+       "amplitude_rel": 1.0,
+       "ratio_to_fundamental": 1.0,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.4965423655890484,
+       "sigma": -2.6093241289277227,
+       "amplitude": 15.16904854358744,
+       "amplitude_rel": 0.7128161256941361,
+       "ratio_to_fundamental": 1.3927328186526642,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.706138907655889,
+       "sigma": -2.0302492022091023,
+       "amplitude": 12.936299842180858,
+       "amplitude_rel": 0.6078959473182775,
+       "ratio_to_fundamental": 1.5877904324728411,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 2.164794208865703,
+       "sigma": -0.43490927637716054,
+       "amplitude": 12.241952864810855,
+       "amplitude_rel": 0.5752675513530242,
+       "ratio_to_fundamental": 2.014630530776708,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 0.6280195524975725,
+       "sigma": -4.924844179842347,
+       "amplitude": 8.851474090343546,
+       "amplitude_rel": 0.41594391695898286,
+       "ratio_to_fundamental": 0.5844561848903328,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 0.46556905495172274,
+       "sigma": -4.197058705858445,
+       "amplitude": 7.282712082812346,
+       "amplitude_rel": 0.34222545972474394,
+       "ratio_to_fundamental": 0.43327427080565833,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 3.2288789697381417,
+       "sigma": -0.8887184712506179,
+       "amplitude": 6.166694664774143,
+       "amplitude_rel": 0.2897821433329943,
+       "ratio_to_fundamental": 3.0049037113905417,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 2.4966579683445804,
+       "sigma": -2.914317192638728,
+       "amplitude": 5.386312192411915,
+       "amplitude_rel": 0.25311081164660376,
+       "ratio_to_fundamental": 2.3234741424079517,
+       "possible_harmonic": false
+      }
+     ],
+     "energy_cut_excess_J": 0.10737378074500588
+    },
+    "0.025": {
+     "rank": 33,
+     "n_rows": 121,
+     "gd_reliable": true,
+     "n_windows": 10,
+     "fundamental_hz": 1.0786170154070711,
+     "top_modes": [
+      {
+       "f_hz": 1.0786170154070711,
+       "sigma": -0.06091329791085863,
+       "amplitude": 19.987354798749763,
+       "amplitude_rel": 1.0,
+       "ratio_to_fundamental": 1.0,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 2.167029012340284,
+       "sigma": -0.40644428148172157,
+       "amplitude": 10.594850748091135,
+       "amplitude_rel": 0.5300776843544028,
+       "ratio_to_fundamental": 2.009081056006191,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 1.250858406034862,
+       "sigma": -2.750996552223505,
+       "amplitude": 7.924963573447655,
+       "amplitude_rel": 0.39649886907212817,
+       "ratio_to_fundamental": 1.1596872552235669,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.7446367701144447,
+       "sigma": -0.9113416242205507,
+       "amplitude": 6.830960680786417,
+       "amplitude_rel": 0.3417641178418318,
+       "ratio_to_fundamental": 1.6174756611418901,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 0.42332358064295994,
+       "sigma": -2.9421157524575006,
+       "amplitude": 5.830219329324869,
+       "amplitude_rel": 0.2916953938141708,
+       "ratio_to_fundamental": 0.3924688509416822,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 3.3349715962719295,
+       "sigma": -1.5919860003665924,
+       "amplitude": 5.677432670239092,
+       "amplitude_rel": 0.28405122775897407,
+       "ratio_to_fundamental": 3.091895963659824,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 2.998636719909902,
+       "sigma": -1.4875615568762524,
+       "amplitude": 5.482815105460223,
+       "amplitude_rel": 0.2743141931819403,
+       "ratio_to_fundamental": 2.7800754828424563,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.906344093297136,
+       "sigma": -4.327758073124119,
+       "amplitude": 5.304512472478636,
+       "amplitude_rel": 0.2653934212850637,
+       "ratio_to_fundamental": 1.7673966440977014,
+       "possible_harmonic": false
+      }
+     ],
+     "energy_cut_excess_J": 0.08002621489550041
+    }
+   },
+   "DM-8": {
+    "0.1": {
+     "rank": 51,
+     "n_rows": 121,
+     "gd_reliable": true,
+     "n_windows": 37,
+     "fundamental_hz": 1.0950519387217148,
+     "top_modes": [
+      {
+       "f_hz": 0.033312675122381896,
+       "sigma": -2.38212803387038,
+       "amplitude": 7.12839032236655,
+       "amplitude_rel": 1.0,
+       "ratio_to_fundamental": 0.030421091406192775,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.0950519387217148,
+       "sigma": -0.09365093711859371,
+       "amplitude": 4.773075781109686,
+       "amplitude_rel": 0.6695867601600518,
+       "ratio_to_fundamental": 1.0,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 2.1634446826100957,
+       "sigma": -0.33710476130152656,
+       "amplitude": 2.9371462869319136,
+       "amplitude_rel": 0.41203499725823267,
+       "ratio_to_fundamental": 1.9756548581024806,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 3.160012671468,
+       "sigma": -0.4667710658353788,
+       "amplitude": 2.1694307604645964,
+       "amplitude_rel": 0.30433669627456206,
+       "ratio_to_fundamental": 2.885719443734123,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 0.914800987237408,
+       "sigma": -7.337246969327324,
+       "amplitude": 2.023789289727158,
+       "amplitude_rel": 0.2839055099686631,
+       "ratio_to_fundamental": 0.8353950665621223,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 2.6990292601401693,
+       "sigma": -5.06635109614361,
+       "amplitude": 1.7421938017379401,
+       "amplitude_rel": 0.24440213329389493,
+       "ratio_to_fundamental": 2.464749994681369,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 3.330294445083221,
+       "sigma": -4.582295267235925,
+       "amplitude": 1.6229639974131835,
+       "amplitude_rel": 0.22767608450407872,
+       "ratio_to_fundamental": 3.0412205369644547,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 1.0423161828350658,
+       "sigma": -1.3637068847424405,
+       "amplitude": 1.612701198082817,
+       "amplitude_rel": 0.22623637667857352,
+       "ratio_to_fundamental": 0.9518417766117935,
+       "possible_harmonic": false
+      }
+     ],
+     "energy_cut_excess_J": 0.14275494172686404
+    },
+    "0.05": {
+     "rank": 51,
+     "n_rows": 121,
+     "gd_reliable": true,
+     "n_windows": 19,
+     "fundamental_hz": 1.0826288715109764,
+     "top_modes": [
+      {
+       "f_hz": 1.0826288715109764,
+       "sigma": -0.05742233227108004,
+       "amplitude": 4.984884692791367,
+       "amplitude_rel": 1.0,
+       "ratio_to_fundamental": 1.0,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 2.183093126628654,
+       "sigma": -0.3477147364192824,
+       "amplitude": 2.6590079906549176,
+       "amplitude_rel": 0.5334141418556992,
+       "ratio_to_fundamental": 2.0164741437033813,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 3.1911183845494806,
+       "sigma": -0.543579607176493,
+       "amplitude": 1.9306707800785,
+       "amplitude_rel": 0.3873050028359612,
+       "ratio_to_fundamental": 2.9475644595509265,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 3.1907323245306984,
+       "sigma": -2.4003941097987425,
+       "amplitude": 1.512304555408956,
+       "amplitude_rel": 0.3033780415414417,
+       "ratio_to_fundamental": 2.9472078645727753,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 1.7459295504316552,
+       "sigma": -0.7909393622081111,
+       "amplitude": 1.307963929468734,
+       "amplitude_rel": 0.2623859948777107,
+       "ratio_to_fundamental": 1.6126759560688049,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 4.276305527353487,
+       "sigma": -2.530936366871029,
+       "amplitude": 1.29403539881629,
+       "amplitude_rel": 0.2595918418509444,
+       "ratio_to_fundamental": 3.949927477349869,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 4.121783452202351,
+       "sigma": -1.8641406026527418,
+       "amplitude": 1.0948428376801236,
+       "amplitude_rel": 0.2196325301693285,
+       "ratio_to_fundamental": 3.8071989032121074,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 0.5285282278860304,
+       "sigma": -2.2107929803775406,
+       "amplitude": 1.0191862744007893,
+       "amplitude_rel": 0.20445533592274118,
+       "ratio_to_fundamental": 0.4881896666476179,
+       "possible_harmonic": false
+      }
+     ],
+     "energy_cut_excess_J": 0.10737378074500588
+    },
+    "0.025": {
+     "rank": 49,
+     "n_rows": 121,
+     "gd_reliable": true,
+     "n_windows": 10,
+     "fundamental_hz": 1.0813913062006513,
+     "top_modes": [
+      {
+       "f_hz": 1.0813913062006513,
+       "sigma": -0.06288078098509298,
+       "amplitude": 4.667258982396034,
+       "amplitude_rel": 1.0,
+       "ratio_to_fundamental": 1.0,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 2.17250492245768,
+       "sigma": -0.5590238086644157,
+       "amplitude": 2.3968858560833906,
+       "amplitude_rel": 0.5135532150934764,
+       "ratio_to_fundamental": 2.0089905568878077,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 3.162820878665541,
+       "sigma": -0.8459218445887045,
+       "amplitude": 1.8565435913133765,
+       "amplitude_rel": 0.39778028138483146,
+       "ratio_to_fundamental": 2.924770025919445,
+       "possible_harmonic": true
+      },
+      {
+       "f_hz": 3.774384599149024,
+       "sigma": -6.550789969301976,
+       "amplitude": 1.7300355691794804,
+       "amplitude_rel": 0.37067485984918086,
+       "ratio_to_fundamental": 3.490304182682869,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 3.5421633498506626,
+       "sigma": -5.05163712314306,
+       "amplitude": 1.6269868208978209,
+       "amplitude_rel": 0.3485957875992074,
+       "ratio_to_fundamental": 3.2755611493638335,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.3291234951712503,
+       "sigma": -6.964412999051085,
+       "amplitude": 1.568185641307675,
+       "amplitude_rel": 0.3359971339114793,
+       "ratio_to_fundamental": 1.2290865365294814,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 3.140562108715254,
+       "sigma": -1.6188926844964537,
+       "amplitude": 1.3532639028511935,
+       "amplitude_rel": 0.28994832040720986,
+       "ratio_to_fundamental": 2.9041865703075342,
+       "possible_harmonic": false
+      },
+      {
+       "f_hz": 1.8004226681284126,
+       "sigma": -0.35562530943596726,
+       "amplitude": 1.2188097661330362,
+       "amplitude_rel": 0.2611403761244324,
+       "ratio_to_fundamental": 1.664913207462337,
+       "possible_harmonic": false
+      }
+     ],
+     "energy_cut_excess_J": 0.08002621489550041
+    }
+   }
+  }
+ },
+ "interpretation": {
+  "mode2_in_reference_angles": {
+   "0.1": {
+    "f_hz": 1.6326064958467246,
+    "shape_abs": 2.708949868664985,
+    "shape_phase_deg": -179.30305434482494,
+    "amplitude_rank": 1,
+    "below_model_pct": 26.764043439810592,
+    "theta2_abs_p95_deg": 84.28940678731374
+   },
+   "0.05": {
+    "f_hz": 1.7622221654148673,
+    "shape_abs": 2.7993242728913224,
+    "shape_phase_deg": -179.5588719537165,
+    "amplitude_rank": 1,
+    "below_model_pct": 20.94970448540797,
+    "theta2_abs_p95_deg": 71.5650410999269
+   },
+   "0.025": {
+    "f_hz": 1.8063949171932467,
+    "shape_abs": 2.837167234706084,
+    "shape_phase_deg": -179.51970095301823,
+    "amplitude_rank": 1,
+    "below_model_pct": 18.968189810184512,
+    "theta2_abs_p95_deg": 61.38952902510597
+   }
+  },
+  "embedding_fundamental_hz_range": [
+   1.0657580631404366,
+   1.0950519387217148
+  ],
+  "harmonic_band_hz": [
+   2.067570642492447,
+   2.2558069937667327
+  ],
+  "text": "Mode 2 IS present: in the reference-angle DMD the largest anti-phase mode (shape close to the model's theta2/theta1 = -2.90) sits at 1.63/1.76/1.81 Hz for the 10 %/5 %/2.5 % lowest-energy windows, i.e. 27/21/19 % below the model's 2.23 Hz (amplitude softening; |theta2| still reaches 60-85 deg). The ~2.15-2.19 Hz line in the embedding fits is 2x the fundamental (a harmonic), not mode 2. Caveat: the +-3 % harmonic band around 2 f0 (2.07-2.26 Hz over all fits' fundamentals; 2.09-2.21 Hz around 2 x 1.075 Hz) includes the model's 2.23 Hz, so frequency alone cannot separate a harmonic from an unsoftened mode 2; the mode SHAPE in the angles does."
+ },
+ "runtime_s": 1.1714589595794678
+}

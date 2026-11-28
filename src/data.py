@@ -100,9 +100,11 @@ _REGISTRY = {
         # arm-1 frequency in low-energy windows is 0.0181 cycles/frame = 1.08 Hz at 60 fps, vs. a
         # 1.02 Hz lowest normal mode for the lab's rod model (rules out 30 fps).
         n_traj=1100, n_frames=60, fps=60.0, image_shape=(128, 128, 3),
-        # No simulator ground truth. phys_vars.npy holds the lab's *image-estimated* angles in a
-        # pickle; it is deliberately not loaded here (pending a decision on how to handle it).
-        state_names=(), angle_cols=(),
+        # No simulator ground truth. load_states() returns the lab's IMAGE-ESTIMATED reference values
+        # from phys_vars.npy (see load_reference_states), NaN on rejected frames; user decision
+        # (Phase 0): use them as reference angles, never call them ground truth. theta2 is absolute
+        # (angle of arm 2 from the downward vertical), not relative to arm 1.
+        state_names=("theta1", "theta2", "omega1", "omega2"), angle_cols=(0, 1),
         params={},
     ),
 }
@@ -161,8 +163,17 @@ def load_frames(
 
 # --- ground truth -----------------------------------------------------------
 def load_states(name: str) -> Optional[np.ndarray]:
-    """Ground-truth states (n_traj, n_frames, state_dim), or None if not saved."""
+    """Ground-truth states (n_traj, n_frames, state_dim), or None if not saved.
+
+    double_pendulum: the lab's image-estimated REFERENCE values (theta1, theta2, omega1, omega2),
+    float64, NaN where the lab rejected the frame (10.5 %) or could not compute a velocity
+    (another ~4 %). Callers must mask NaNs (evaluate.r2_scores does this per target).
+    """
     info = get_info(name)
+    if name == "double_pendulum":
+        ref = load_reference_states(name)
+        return np.stack([ref["theta_1"], ref["theta_2"], ref["vel_theta_1"], ref["vel_theta_2"]],
+                        axis=-1).astype(np.float64)
     if not info.has_states:
         return None
     states = np.load(info.root / "states.npy", allow_pickle=False)
@@ -285,6 +296,38 @@ def load_split(name: str, seed: int) -> dict:
     path = get_info(name).root / "datainfo" / f"data_split_dict_{seed}.json"
     with open(path) as f:
         return {k: [int(i) for i in v] for k, v in json.load(f).items()}
+
+
+RECORDING_SPLIT_COUNTS = (80, 10, 10)    # double pendulum: train / val / test RECORDINGS (of 100)
+
+
+def recording_split(name: str = "double_pendulum", seed: int = 1,
+                    counts: tuple = RECORDING_SPLIT_COUNTS) -> dict:
+    """Train/val/test split by RECORDING (all 11 clips of a recording go to the same subset).
+
+    The lab's own double-pendulum split is by clip, so a test clip can be the next second of a
+    training clip; splitting by recording avoids that (user decision, Phase 0). Returns clip-id
+    lists under "train"/"val"/"test" (same format as load_split) plus the recording ids under
+    "train_recordings"/... . Deterministic for a given seed.
+    """
+    recs = recording_clips(name)
+    if sum(counts) != len(recs):
+        raise ValueError(f"counts {counts} do not add up to {len(recs)} recordings")
+    perm = np.random.default_rng(seed).permutation(len(recs))
+    bounds = np.cumsum((0,) + tuple(counts))
+    out = {}
+    for sub, a, b in zip(("train", "val", "test"), bounds[:-1], bounds[1:]):
+        r = sorted(int(i) for i in perm[a:b])
+        out[f"{sub}_recordings"] = r
+        out[sub] = sorted(c for i in r for c in recs[i])
+    return out
+
+
+def get_split(name: str, seed: int) -> dict:
+    """The split every experiment should use: by recording for the double pendulum, else the lab's."""
+    if name == "double_pendulum":
+        return recording_split(name, seed)
+    return load_split(name, seed)
 
 
 def verify_on_disk(name: str) -> dict:

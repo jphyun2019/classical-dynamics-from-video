@@ -1,0 +1,9 @@
+lag 4 n 2000: asym 0.204 pure top20 4 (1 s)
+lag 4 n 4000: asym 0.146 pure top20 6 (3 s)
+lag 4 n 8000: asym 0.103 pure top20 10 (5 s)
+lag 4 n 16000: asym 0.071 pure top20 14 (7 s)
+lag 8 n 2000: asym 0.231 pure top20 4 (8 s)
+lag 8 n 4000: asym 0.176 pure top20 3 (9 s)
+lag 8 n 8000: asym 0.123 pure top20 11 (11 s)
+lag 8 n 16000: asym 0.084 pure top20 15 (13 s)
+done in 13 s; slope lag4 -0.51

@@ -1,0 +1,23 @@
+reference angles, lowest 10.0%: cut 0.144 J, 27/37 windows, |th1|95 33 |th2|95 84: 1.63 Hz (a 1.00, shape 2.71@-179deg); 1.07 Hz (a 0.94, shape 2.20@-2deg); 2.10 Hz (a 0.26, shape 3.02@174deg); 5.16 Hz (a 0.04, shape 1.67@167deg)
+reference angles, lowest 5.0%: cut 0.109 J, 13/19 windows, |th1|95 29 |th2|95 72: 1.76 Hz (a 1.00, shape 2.80@-180deg); 1.08 Hz (a 0.90, shape 2.20@-0deg); 4.47 Hz (a 0.06, shape 2.06@-180deg)
+reference angles, lowest 2.5%: cut 0.081 J, 8/10 windows, |th1|95 25 |th2|95 61: 1.81 Hz (a 1.00, shape 2.84@-180deg); 1.08 Hz (a 0.88, shape 2.01@-3deg); 4.61 Hz (a 0.05, shape 2.26@173deg)
+lag 4 PCA-15 lowest 10.0%: f0 1.0790136579204044; top 1.08, 2.15(h), 7.33(h), 7.31, 0.61, 3.22(h)
+lag 4 PCA-15 lowest 5.0%: f0 1.0801077358710043; top 0.00, 1.08, 2.16(h), 1.12, 3.22(h), 0.97
+lag 4 PCA-15 lowest 2.5%: f0 1.0840390961831494; top 3.43, 1.08, 3.45, 0.02, 2.16(h), 3.71
+lag 4 Isomap-k5-8 lowest 10.0%: f0 1.0657580631404366; top 1.07, 2.18(h), 0.65, 4.69, 4.69, 1.10
+lag 4 Isomap-k5-8 lowest 5.0%: f0 1.0696718779611865; top 0.29, 0.53, 1.07, 3.32, 2.24, 3.21(h)
+lag 4 Isomap-k5-8 lowest 2.5%: f0 1.07675403303604; top 0.59, 1.08, 1.15, 1.53, 2.24, 1.81
+lag 4 DM-8 lowest 10.0%: f0 1.0895069621949771; top 0.11, 1.09, 2.46, 2.19(h), 2.99, 1.07
+lag 4 DM-8 lowest 5.0%: f0 1.0813859146486162; top 3.96, 1.08, 1.72, 1.56, 0.92, 0.12
+lag 4 DM-8 lowest 2.5%: f0 1.0843507854255314; top 1.08, 1.74, 4.39(h), 4.15, 2.19(h), 3.21(h)
+lag 8 PCA-20 lowest 10.0%: f0 1.0698644715012577; top 1.07, 1.10, 3.32, 2.15(h), 0.17, 3.56
+lag 8 PCA-20 lowest 5.0%: f0 1.088512539813443; top 1.09, 1.08, 2.16(h), 3.21(h), 1.74, 4.30(h)
+lag 8 PCA-20 lowest 2.5%: f0 1.082079733457577; top 0.01, 1.08, 1.11, 2.16(h), 0.77, 3.21(h)
+lag 8 Isomap-k10-8 lowest 10.0%: f0 1.0854093176947328; top 0.21, 1.09, 2.18(h), 1.32, 1.90, 1.29
+lag 8 Isomap-k10-8 lowest 5.0%: f0 1.0745365841502967; top 1.07, 1.50, 1.71, 2.16(h), 0.63, 0.47
+lag 8 Isomap-k10-8 lowest 2.5%: f0 1.0786170154070711; top 1.08, 2.17(h), 1.25, 1.74, 0.42, 3.33
+lag 8 DM-8 lowest 10.0%: f0 1.0950519387217148; top 0.03, 1.10, 2.16(h), 3.16, 0.91, 2.70
+lag 8 DM-8 lowest 5.0%: f0 1.0826288715109764; top 1.08, 2.18(h), 3.19(h), 3.19(h), 1.75, 4.28(h)
+lag 8 DM-8 lowest 2.5%: f0 1.0813913062006513; top 1.08, 2.17(h), 3.16(h), 3.77, 3.54, 1.33
+Mode 2 IS present: in the reference-angle DMD the largest anti-phase mode (shape close to the model's theta2/theta1 = -2.90) sits at 1.63/1.76/1.81 Hz for the 10 %/5 %/2.5 % lowest-energy windows, i.e. 27/21/19 % below the model's 2.23 Hz (amplitude softening; |theta2| still reaches 60-85 deg). The ~2.15-2.19 Hz line in the embedding fits is 2x the fundamental (a harmonic), not mode 2. Caveat: the +-3 % harmonic band around 2 f0 (2.07-2.26 Hz over all fits' fundamentals; 2.09-2.21 Hz around 2 x 1.075 Hz) includes the model's 2.23 Hz, so frequency alone cannot separate a harmonic from an unsoftened mode 2; the mode SHAPE in the angles does.
+done in 1 s

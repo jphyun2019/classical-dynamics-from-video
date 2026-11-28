@@ -1,0 +1,21 @@
+[    0.4 s] re-used cached trajectories
+[    0.6 s] read-out PCA-20 on TEST recordings: theta1 R2 0.941, theta2 R2 0.713, omega1 R2 0.896, omega2 R2 0.561
+[    1.0 s] read-out Isomap-k10-8 on TEST recordings: theta1 R2 0.886, theta2 R2 0.503, omega1 R2 0.819, omega2 R2 0.401
+[    1.2 s] read-out DM-8 on TEST recordings: theta1 R2 0.912, theta2 R2 0.547, omega1 R2 0.849, omega2 R2 0.397
+[   71.1 s] pooled PCA-20: plain r=21 unstable=0 f1=0.01Hz; hankel_q2 r=19 unstable=0 f1=0.35Hz; hankel_q4 r=34 unstable=0 f1=3.01Hz; hankel_q8 r=70 unstable=0 f1=1.13Hz; hankel_q15 r=130 unstable=0 f1=0.17Hz; hankel_q30 r=253 unstable=0 f1=2.43Hz; hankel_q45 r=374 unstable=0 f1=0.02Hz; hankel_q60 r=493 unstable=0 f1=4.86Hz; hankel_q90 r=725 unstable=0 f1=1.66Hz
+[   85.9 s] pooled Isomap-k10-8: plain r=9 unstable=0 f1=0.99Hz; hankel_q2 r=9 unstable=0 f1=1.07Hz; hankel_q4 r=13 unstable=0 f1=0.89Hz; hankel_q8 r=22 unstable=0 f1=1.12Hz; hankel_q15 r=40 unstable=0 f1=1.11Hz; hankel_q30 r=75 unstable=0 f1=1.10Hz; hankel_q45 r=108 unstable=0 f1=0.13Hz; hankel_q60 r=144 unstable=0 f1=1.15Hz; hankel_q90 r=207 unstable=0 f1=4.14Hz
+[  102.0 s] pooled DM-8: plain r=9 unstable=0 f1=0.19Hz; hankel_q2 r=9 unstable=0 f1=0.26Hz; hankel_q4 r=15 unstable=0 f1=2.53Hz; hankel_q8 r=28 unstable=0 f1=1.14Hz; hankel_q15 r=52 unstable=0 f1=3.87Hz; hankel_q30 r=100 unstable=0 f1=2.11Hz; hankel_q45 r=151 unstable=0 f1=1.07Hz; hankel_q60 r=198 unstable=0 f1=1.09Hz; hankel_q90 r=293 unstable=0 f1=1.08Hz
+[  104.0 s] validation PCA-20: plain 0.879, hankel_q2 0.909, hankel_q4 0.819, hankel_q8 0.712, hankel_q15 0.581, hankel_q30 0.465, hankel_q45 0.457, hankel_q60 0.441, hankel_q90 0.431 -> pick hankel_q90
+[  104.4 s] validation Isomap-k10-8: plain 0.849, hankel_q2 0.880, hankel_q4 0.805, hankel_q8 0.717, hankel_q15 0.611, hankel_q30 0.513, hankel_q45 0.507, hankel_q60 0.489, hankel_q90 0.485 -> pick hankel_q90
+[  104.8 s] validation DM-8: plain 0.841, hankel_q2 0.868, hankel_q4 0.793, hankel_q8 0.615, hankel_q15 0.524, hankel_q30 0.413, hankel_q45 0.403, hankel_q60 0.390, hankel_q90 0.378 -> pick hankel_q90
+[  121.8 s] test PCA-20: first h with emb NRMSE > 0.5: plain 2; hankel_q2 1; hankel_q4 2; hankel_q8 3; hankel_q15 4; hankel_q30 10; hankel_q45 10; hankel_q60 11; hankel_q90 11; persistence 2; analog 22 | theta1 > 0.5 spread: hankel_q90 32; hankel_q30 34; persistence 5; analog 61
+[  133.4 s] test Isomap-k10-8: first h with emb NRMSE > 0.5: plain 2; hankel_q2 2; hankel_q4 2; hankel_q8 3; hankel_q15 3; hankel_q30 7; hankel_q45 10; hankel_q60 11; hankel_q90 12; persistence 2; analog 12 | theta1 > 0.5 spread: hankel_q90 48; hankel_q30 36; persistence 5; analog 38
+[  144.8 s] test DM-8: first h with emb NRMSE > 0.5: plain 3; hankel_q2 2; hankel_q4 3; hankel_q8 4; hankel_q15 5; hankel_q30 12; hankel_q45 13; hankel_q60 15; hankel_q90 22; persistence 2; analog 24 | theta1 > 0.5 spread: hankel_q90 33; hankel_q30 33; persistence 5; analog 61
+[  145.2 s] low-energy PCA-20 plain: top f (Hz) 1.11, 0.58, 0.67, 1.24; closest to 1.02: 0.93 (rank 8), to 2.23: 1.49
+[  145.2 s] low-energy PCA-20 hankel_q15: top f (Hz) 1.07, 1.10, 3.32, 2.15; closest to 1.02: 1.07 (rank 1), to 2.23: 2.15
+[  145.2 s] low-energy Isomap-k10-8 plain: top f (Hz) 1.04, 0.26, 1.45; closest to 1.02: 1.04 (rank 1), to 2.23: 1.45
+[  145.2 s] low-energy Isomap-k10-8 hankel_q15: top f (Hz) 0.21, 1.09, 2.18, 1.32; closest to 1.02: 1.09 (rank 2), to 2.23: 2.18
+[  145.2 s] low-energy DM-8 plain: top f (Hz) 1.08, 1.42, 1.08, 0.05; closest to 1.02: 1.08 (rank 1), to 2.23: 1.42
+[  145.2 s] low-energy DM-8 hankel_q15: top f (Hz) 0.03, 1.10, 2.16, 3.16; closest to 1.02: 1.04 (rank 8), to 2.23: 2.16
+[  145.2 s] low-energy reference angles hankel_q15: top f (Hz) 1.65, 1.07, 1.88, 4.98; closest to 1.02: 1.07 (rank 2), to 2.23: 1.88
+[  146.8 s] done; runtime 147 s

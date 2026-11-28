@@ -44,9 +44,28 @@ def _r2(y_true, y_pred):
 
 
 def r2_scores(Y: np.ndarray, T: np.ndarray, labels: list[str], n_neighbors: int = 10, seed: int = 0) -> dict:
-    """Cross-validated R^2 of each target column of T predicted from embedding Y."""
+    """Cross-validated R^2 of each target column of T predicted from embedding Y.
+
+    NaN targets (double-pendulum frames without a reference value) are handled per column: each
+    target is scored only on the rows where it is finite, and "n_valid" reports how many that was.
+    Without NaNs the original all-columns-at-once path runs, so earlier results are unchanged.
+    """
     cv = KFold(5, shuffle=True, random_state=seed)
     Ys = (Y - Y.mean(0)) / (Y.std(0) + 1e-12)        # kNN needs comparable axis scales
+    if np.isnan(T).any():
+        lin, knn, n_valid = [], [], []
+        for j in range(T.shape[1]):
+            m = np.isfinite(T[:, j])
+            t = T[m, j]
+            lin.append(_r2(t, cross_val_predict(LinearRegression(), Y[m], t, cv=cv)))
+            knn.append(_r2(t, cross_val_predict(KNeighborsRegressor(n_neighbors=n_neighbors), Ys[m], t, cv=cv)))
+            n_valid.append(int(m.sum()))
+        lin, knn = np.array(lin), np.array(knn)
+        return {
+            "linear": {l: float(v) for l, v in zip(labels, lin)}, "linear_mean": float(lin.mean()),
+            "knn": {l: float(v) for l, v in zip(labels, knn)}, "knn_mean": float(knn.mean()),
+            "n_valid": {l: v for l, v in zip(labels, n_valid)},
+        }
     pred_lin = cross_val_predict(LinearRegression(), Y, T, cv=cv)
     pred_knn = cross_val_predict(KNeighborsRegressor(n_neighbors=n_neighbors), Ys, T, cv=cv)
     lin, knn = _r2(T, pred_lin), _r2(T, pred_knn)

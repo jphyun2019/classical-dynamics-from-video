@@ -1,0 +1,15 @@
+[   13.5 s] PCA n=4000: {0.9: 148, 0.95: 229, 0.99: 462}; sum/diff/mixed 2/1/17; swap asymmetry 0.1761
+[   19.1 s] dim n=4000: pairs TwoNN 5.75 MLE [6.54, 7.39, 8.45, 9.57, 10.75] | other-rec TwoNN 6.54 MLE [7.14, 8.0, 9.05, 10.08, 11.16] | states TwoNN 3.77 MLE [3.77, 3.77, 3.79, 3.74, 3.72] | nn same rec 0.15 (6 s)
+[   30.7 s] dim n=8000: pairs TwoNN 5.43 MLE [5.95, 6.61, 7.46, 8.52, 9.6] | other-rec TwoNN 6.19 MLE [6.65, 7.29, 8.11, 9.12, 10.12] | states TwoNN 3.83 MLE [3.77, 3.77, 3.8, 3.78, 3.75] | nn same rec 0.20 (12 s)
+[   94.2 s] dim n=16000: pairs TwoNN 5.11 MLE [5.49, 6.0, 6.6, 7.45, 8.52] | other-rec TwoNN 5.75 MLE [6.15, 6.66, 7.24, 8.1, 9.13] | states TwoNN 3.86 MLE [3.8, 3.79, 3.8, 3.79, 3.78] | nn same rec 0.24 (64 s)
+[  122.8 s] PCA metrics: d2 0.239, d3 0.413, d4 0.469, d6 0.509, d8 0.530, d10 0.542, d15 0.573, d20 0.594
+[  140.7 s] Isomap k=5 (1 graph components): residual variance [0.565, 0.47, 0.381, 0.319, 0.286, 0.271, 0.246, 0.233, 0.222, 0.212]; kNN mean4 d2 0.264, d4 0.448, d6 0.504, d8 0.525, d10 0.537 (18 s)
+[  163.5 s] Isomap k=10 (1 graph components): residual variance [0.584, 0.483, 0.397, 0.32, 0.285, 0.268, 0.249, 0.238, 0.231, 0.223]; kNN mean4 d2 0.265, d4 0.465, d6 0.515, d8 0.537, d10 0.545 (23 s)
+[  186.7 s] t-SNE: kNN mean4 0.538, trust 0.984 (23 s)
+[  267.2 s] DM: eps 21.6; selected {4: [1, 2, 3, 4], 6: [1, 2, 3, 4, 5, 13], 8: [1, 2, 3, 4, 5, 6, 7, 13]}; kNN mean4 d4 0.478, d6 0.513, d8 0.534 (80 s)
+[  275.4 s] density n=2000: PCA-20 kNN {'theta1': 0.867, 'theta2': 0.389, 'rel_angle': 0.296, 'omega1': 0.756, 'omega2': 0.156} by-rec {'theta1': 0.86, 'theta2': 0.356, 'rel_angle': 0.258, 'omega1': 0.756, 'omega2': 0.148} | Isomap-8 kNN {'theta1': 0.775, 'theta2': 0.355, 'rel_angle': 0.253, 'omega1': 0.594, 'omega2': 0.137} (8 s)
+[  319.0 s] density n=4000: PCA-20 kNN {'theta1': 0.892, 'theta2': 0.437, 'rel_angle': 0.353, 'omega1': 0.808, 'omega2': 0.241} by-rec {'theta1': 0.888, 'theta2': 0.424, 'rel_angle': 0.334, 'omega1': 0.802, 'omega2': 0.2} | Isomap-8 kNN {'theta1': 0.813, 'theta2': 0.402, 'rel_angle': 0.304, 'omega1': 0.67, 'omega2': 0.216} (44 s)
+[  494.4 s] density n=8000: PCA-20 kNN {'theta1': 0.905, 'theta2': 0.518, 'rel_angle': 0.444, 'omega1': 0.836, 'omega2': 0.302} by-rec {'theta1': 0.899, 'theta2': 0.492, 'rel_angle': 0.412, 'omega1': 0.832, 'omega2': 0.275} | Isomap-8 kNN {'theta1': 0.829, 'theta2': 0.476, 'rel_angle': 0.399, 'omega1': 0.713, 'omega2': 0.267} (175 s)
+[  530.1 s] density n=16000: PCA-20 kNN {'theta1': 0.918, 'theta2': 0.567, 'rel_angle': 0.496, 'omega1': 0.847, 'omega2': 0.343} by-rec {'theta1': 0.908, 'theta2': 0.524, 'rel_angle': 0.444, 'omega1': 0.841, 'omega2': 0.307} (36 s)
+[  530.1 s] dynamics choice: PCA-20, Isomap k10 d8, DM-8 [1, 2, 3, 4, 5, 6, 7, 13]
+[  533.2 s] done; runtime 533 s
